@@ -85,7 +85,8 @@ Outros achados:
 
 ## P03 — Projeção financeira (versão conservadora, 22/11) — Ano 1 / 2 / 3
 **Premissas**
-- Ticket: R$ 600 / 700 / 750 por escola por mês (~250 alunos a R$ 2,50–3,00).
+- Ticket: R$ 600 / 700 / 750 por escola por mês, para uma escola de ~250 alunos.
+- **Preço de referência: R$ 2,40 por aluno/mês** (R$ 600 ÷ 250 alunos, Ano 1). Decisão do grupo em 06/12/2026; substitui a faixa "R$ 2,50–3,00" citada antes. Nos anos 2 e 3 o ticket equivale a R$ 2,80 e R$ 3,00 por aluno.
 - Escolas novas por mês: 1 / 2 / 3. Churn mensal: 2% / 1,5% / 1,5%.
 - Custos mensais: Pessoal R$ 2.000 / 5.000 / 9.000 · Marketing R$ 1.000 / 1.500 / 2.500 · Vendas R$ 600 / 1.400 / 2.100 · Tecnologia R$ 600 / 900 / 1.300 · Administrativo R$ 400 / 500 / 700.
 - Impostos 6%; COGS 20% / 18% / 18%.

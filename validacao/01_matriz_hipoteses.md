@@ -99,7 +99,7 @@ Contexto declarado (não é critério, só ajuda a interpretar): "Em que momento
 
 | | |
 |---|---|
-| **Hipótese** | Escolas privadas de ensino fundamental (100 a 800 alunos) aceitam pagar cerca de **R$ 600/mês por escola** (premissa do Ano 1 no P03, para ~250 alunos, ≈ **R$ 2,40/aluno/mês**; o P03 cita a faixa de R$ 2,50–3,00/aluno). |
+| **Hipótese** | Escolas privadas de ensino fundamental (100 a 800 alunos) aceitam pagar cerca de **R$ 600/mês por escola** (premissa do Ano 1 no P03, para ~250 alunos, = **R$ 2,40/aluno/mês**, preço de referência definido pelo grupo em 06/12/2026). |
 | **Por que importa** | O ticket é a premissa que mais mexe na projeção (receita de R$ 39 mil / 131 mil / 266 mil). Concorrentes de agenda/gestão cobram de ~R$ 1,37 a ~R$ 2,90 por aluno ou valores fixos de R$ 179 a 379/mês (Skolar) e R$ 300/mês (Sculi), e o e-DUC provavelmente seria um **custo adicional** a eles. |
 | **Como testar** | Roteiro 03, bloco de preço: (1) quanto pagam hoje por sistemas; (2) 4 perguntas de faixa no estilo Van Westendorp simplificado, **antes** de revelar qualquer preço; (3) reação ao preço de referência; (4) pedido de compromisso. |
 | **Métricas** | Para cada decisora, converter as respostas para **R$/aluno/mês** (dividir pelo nº de alunos da escola dela). Registrar: "barato demais", "bom negócio", "caro mas consideraria", "caro demais". Reação literal ao preço de referência. Compromisso aceito. |
