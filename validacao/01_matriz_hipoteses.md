@@ -11,7 +11,7 @@
 - Sempre como **"x de n"** (ex.: "3 de 4 professoras"), nunca como porcentagem solta. Com n ≤ 8, porcentagem passa uma falsa precisão.
 - Três saídas possíveis por hipótese: **Sucesso** (sustenta a tese), **Inconclusivo** (ajustar e retestar com 2–3 pessoas) e **Fracasso** (a tese ou o produto muda). A decisão de cada saída está escrita abaixo, antes do teste.
 - **Comportamento observado** (concluiu, quanto tempo levou, onde travou, o que lembrou, que compromisso aceitou) pesa mais que **opinião declarada** ("gostei", "usaria"). Opinião entra como contexto, nunca sozinha como critério.
-- Conversão "80%" para amostras pequenas: n=5 → 4 · n=4 → 3 · n=3 → 3. "60%": n=5 → 3 · n=4 → 3 · n=3 → 2 · n=8 → 5 · n=10 → 6.
+- Conversão para amostras pequenas (arredonde sempre para cima): "80%": n=5 → 4 · n=4 → 4 · n=3 → 3. "60%": n=5 → 3 · n=4 → 3 · n=3 → 2 · n=8 → 5 · n=10 → 6. "40%": n=5 → 2 · n=8 → 4 · n=10 → 4.
 - **Ajuda** = qualquer indicação do moderador sobre onde tocar ou o que fazer. Devolver a pergunta ("o que você faria agora?") não conta como ajuda. Desistir ou passar de 2 min travada = não concluiu.
 
 ---
