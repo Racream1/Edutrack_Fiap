@@ -185,7 +185,7 @@ pres.addSection({ title: "Pitch" });
     { text: "Camila Telles", options: { breakLine: true } },
     { text: "FIAP · MBA Startup One (Live) · Empreendedorismo & Inovação 2026", options: {} },
   ], { x: MX + 0.1, y: 5.5, w: 12, h: 1.2, fontSize: 14, color: "DDE2EA", paraSpaceAfter: 4 });
-  s.addNotes("Abertura (15 s). Somos o grupo do e-DUC. Em vez de começar pelo produto, vamos começar por uma coisa que acontece todo começo de ano em quase toda escola: a escola esquece o que sabia sobre cada aluno.");
+  s.addNotes("Abertura (15 s). Somos o grupo do e-DUC. Em vez de começar pelo produto, vamos começar por uma coisa que as professoras que entrevistamos descreveram e que acontece todo começo de ano: a escola esquece o que sabia sobre cada aluno.");
 }
 
 // 2 · Problema ---------------------------------------------------------
@@ -309,8 +309,8 @@ pres.addSection({ title: "Pitch" });
   txt(s, "No fechamento, a síntese vira devolutiva para a família.", { x: px + 0.3, y: 3.95, w: pw - 0.6, h: 0.8, fontSize: 15 });
   tag(s, "HIPÓTESES H2 E H3", px + 0.3, 4.85, "hip", 2.1);
   txt(s, "Em teste: o dossiê é útil na troca de turma? A síntese poupa tempo?", { x: px + 0.3, y: 5.25, w: pw - 0.6, h: 0.9, fontSize: 14, color: GRAY });
-  foot(s, "Telas reais do protótipo (dados fictícios). Síntese, devolutiva e dossiê são montados por regras e modelos de texto, sem IA, e sempre pedem revisão da professora.");
-  s.addNotes("Continuação da demo. Linha do tempo do Lucas: três anos, três professoras, a alergia a amendoim na ficha de atenções. Fechamento: a síntese é sugerida a partir de 10 registros, a professora edita e gera a devolutiva para a família. Passagem: Minha turma de 2027 → dossiê do Theo, com diabetes tipo 1: a professora sabe antes do primeiro dia. Esta é a dor principal e o nosso diferencial. Honestidade: no protótipo, a síntese é texto montado por regras, sem IA.");
+  foot(s, "Telas reais do protótipo (dados fictícios). Síntese, devolutiva e dossiê: textos escritos de antemão para os alunos principais (como o Lucas) e montados por regras para os demais; sem IA. Sempre pedem revisão da professora.");
+  s.addNotes("Continuação da demo. Linha do tempo do Lucas: três anos, três professoras, a alergia a amendoim na ficha de atenções. Fechamento: a síntese aparece como baseada em 10 registros, a professora edita e gera a devolutiva para a família. Passagem: Minha turma de 2027 → dossiê do Theo, com diabetes tipo 1: a professora sabe antes do primeiro dia. Esta é a dor principal e o nosso diferencial. Honestidade: no protótipo, a síntese do Lucas foi escrita de antemão a partir dos registros dele (para os demais alunos, o texto é montado por regras); não há IA.");
 }
 
 // 7 · Demo: Agir (gestão + LGPD) ------------------------------------------
@@ -337,7 +337,7 @@ pres.addSection({ title: "Pitch" });
 // 8 · Funcionalidades x dor x valor -----------------------------------------
 {
   const s = newSlide("Conteudo", "Pitch");
-  head(s, "FUNCIONALIDADES-CHAVE", "Cada funcionalidade responde a uma dor ouvida no P01");
+  head(s, "FUNCIONALIDADES-CHAVE", "Cada funcionalidade responde a uma dor do P01 ou a um feedback");
   const rows = [
     ["Registrar", "Registro rápido (3 toques) e em lote", "Até 5 h/semana registrando fora da sala", "Registro feito na aula"],
     ["Preservar", "Linha do tempo plurianual e ficha de atenções", "“Conversa de corredor” (2 de 2 professoras); ficha de saúde em pasta", "Histórico que não depende da memória"],
@@ -371,7 +371,7 @@ pres.addSection({ title: "Pitch" });
   const items = [
     ["TAM", "24,7 mil escolas privadas com ensino fundamental", "≈ R$ 137 mi/ano", "4,77 mi de matrículas × R$ 2,40 × 12", "Dado oficial (INEP 2025)", "evid"],
     ["SAM", "≈ 13 mil escolas de 100 a 800 alunos", "≈ R$ 93 mi/ano", "12.950 escolas × R$ 600 × 12", "ESTIMATIVA do grupo", "est"],
-    ["SOM", "59 escolas no fim do Ano 3 (P03)", "0,46% do SAM", "≈ 14,7 mil alunos", "Meta do P03", "hip"],
+    ["SOM", "59 escolas no fim do Ano 3 (P03)", "0,46% do SAM", "≈ 14,8 mil alunos (59 × 250)", "Meta do P03", "hip"],
   ];
   items.forEach(([k, a, big, conta, src, kind], i) => {
     const y = 1.85 + i * 1.55;
@@ -436,9 +436,9 @@ pres.addSection({ title: "Pitch" });
     valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, valAxisMaxVal: 650, valAxisMinVal: 0,
   });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MX + 4.9, y: 5.65, w: CW - 4.9, h: 0.8, rectRadius: 0.08, fill: { color: AMBER_T }, line: { color: AMBER, width: 1 } });
-  txt(s, "1,5 a 2,5× as alternativas com preço público. Validar com 5 a 10 decisoras (H5) antes de fixar o preço.", { x: MX + 5.15, y: 5.65, w: CW - 5.4, h: 0.8, fontSize: 15, bold: true, color: AMBER_D, valign: "middle" });
+  txt(s, "1,4 a 2,4× as alternativas com preço público. Validar com 5 a 10 decisoras (H5) antes de fixar o preço.",{ x: MX + 5.15, y: 5.65, w: CW - 5.4, h: 0.8, fontSize: 15, bold: true, color: AMBER_D, valign: "middle" });
   foot(s, "Preços públicos conferidos nos sites dos fornecedores em 06/12/2026; conta do grupo para 250 alunos (ClipEscola: promoção dos 12 primeiros meses; Sineta: sem desconto do plano anual; SIS: plano anual). Decisão do grupo sobre o preço: 06/12/2026.", 6.55);
-  s.addNotes("Modelo de negócio (30 s). Cobramos SaaS por aluno: o preço de referência é R$ 2,40 por aluno por mês, cerca de R$ 600 para uma escola de 250 alunos. Quem paga é a escola; quem usa é a professora; a família recebe sem pagar. Somos transparentes: isso é 1,5 a 2,5 vezes o que custam as alternativas com preço público, e seríamos um custo a mais, não uma troca. A aposta é que a trajetória e o dossiê, que ninguém entrega, justificam o valor. É exatamente isso que vamos testar com as decisoras na hipótese H5; se não se sustentar, o preço cai e o P03 é refeito.");
+  s.addNotes("Modelo de negócio (30 s). Cobramos SaaS por aluno: o preço de referência é R$ 2,40 por aluno por mês, cerca de R$ 600 para uma escola de 250 alunos. Quem paga é a escola; quem usa é a professora; a família recebe sem pagar. Somos transparentes: isso é 1,4 a 2,4 vezes o que custam as alternativas com preço público, e seríamos um custo a mais, não uma troca. A aposta é que a trajetória e o dossiê, que ninguém entrega, justificam o valor. É exatamente isso que vamos testar com as decisoras na hipótese H5; se não se sustentar, o preço cai e o P03 é refeito.");
 }
 
 // 12 · Viabilidade -------------------------------------------------------------
@@ -484,24 +484,24 @@ pres.addSection({ title: "Pitch" });
 // 13 · Validação: o que já aprendemos -----------------------------------------
 {
   const s = newSlide("Conteudo", "Pitch");
-  head(s, "VALIDAÇÕES E APRENDIZADOS", "O que já ouvimos mudou o projeto: 9 entrevistas, três viradas");
-  tag(s, "EVIDÊNCIA P01 · 9 PESSOAS", MX, 1.8, "evid", 2.7);
+  head(s, "VALIDAÇÕES E APRENDIZADOS", "As entrevistas e os feedbacks já mudaram o projeto três vezes");
+  tag(s, "P01 · 9 ENTREVISTAS + FEEDBACK", MX, 1.8, "evid", 3.2);
   const vir = [
-    ["Pais não pagariam", "Modelo B2B: a escola paga"],
-    ["Quatro dores, uma sem substituto", "Foco na perda do histórico na troca de turma"],
-    ["EduTrack era amplo demais", "e-DUC: gestão do desenvolvimento do aluno"],
+    ["Depois das entrevistas, os pais deixaram de ser clientes", "Modelo B2B: a escola paga"],
+    ["Quatro dores mapeadas; feedback: priorizar uma", "Foco na perda do histórico na troca de turma"],
+    ["EduTrack: comunicação, desenvolvimento e administrativo", "e-DUC: gestão do desenvolvimento do aluno"],
   ];
   vir.forEach(([a, b], i) => {
     const y = 2.3 + i * 1.33;
     card(s, MX, y, 6.0, 1.15);
     circleNum(s, i + 1, MX + 0.25, y + 0.3, 0.55, TEAL, WHITE);
-    txt(s, a, { x: MX + 1.05, y: y + 0.14, w: 4.8, h: 0.4, fontSize: 14, color: GRAY });
+    txt(s, a, { x: MX + 1.05, y: y + 0.14, w: 4.8, h: 0.4, fontSize: 13, color: GRAY });
     txt(s, b, { x: MX + 1.05, y: y + 0.52, w: 4.8, h: 0.5, fontSize: 17, bold: true });
   });
   const rx = MX + 6.4, rw = CW - 6.4;
   tag(s, "FEEDBACK DO PROFESSOR → RESPOSTA", rx, 1.8, "demo", 3.5);
   const fb = [
-    ["Concorrentes com nome", "Matriz com 5 nomes; 15 no apêndice"],
+    ["Concorrentes com nome", "4 nomes + substituto informal; 15 no apêndice"],
     ["LGPD e dados de crianças", "Risco declarado e privacidade no protótipo"],
     ["Amostra pequena", "Testes H1–H5 e 5 a 10 decisoras"],
     ["Texto demais, numeração", "Títulos-mensagem, apêndice, numeração"],
@@ -512,8 +512,8 @@ pres.addSection({ title: "Pitch" });
     txt(s, a, { x: rx + 0.3, y, w: rw - 0.6, h: 0.35, fontSize: 14, color: GRAY });
     txt(s, "→ " + b, { x: rx + 0.3, y: y + 0.35, w: rw - 0.6, h: 0.4, fontSize: 16, bold: true, color: TEAL });
   });
-  foot(s, "Validação do protótipo com professoras e decisoras: em andamento (próximo slide). Histórico completo das mudanças no apêndice.");
-  s.addNotes("Validações (30 s). O que já é evidência: as 9 entrevistas do P01 mudaram o projeto três vezes. Os pais não pagariam, então viramos B2B. De quatro dores, priorizamos a única sem substituto no mercado, a perda do histórico na troca de turma. E o EduTrack, amplo demais, virou e-DUC. Também respondemos a cada feedback do professor: concorrentes com nome, LGPD como risco, slides enxutos com apêndice e numeração. A amostra continua pequena; por isso o próximo slide é o plano de testes.");
+  foot(s, "Validação do protótipo com professoras e decisoras: plano, critérios e resultados no próximo slide. Histórico completo das mudanças no apêndice.");
+  s.addNotes("Validações (30 s). O que já é evidência: as 9 entrevistas do P01 e os feedbacks do professor mudaram o projeto três vezes. Depois das entrevistas, os pais deixaram de ser clientes e viramos B2B: quem paga é a escola. Das quatro dores mapeadas, e seguindo o feedback de priorizar uma, ficamos com a que o mercado não resolve, a perda do histórico na troca de turma. E o EduTrack, que juntava comunicação, desenvolvimento e administrativo, virou e-DUC. Também respondemos a cada feedback do professor: concorrentes com nome, LGPD como risco, slides enxutos com apêndice e numeração. A amostra continua pequena; por isso o próximo slide é o plano de testes.");
 }
 
 // 14 · Plano de testes + A PREENCHER --------------------------------------------
@@ -549,12 +549,12 @@ pres.addSection({ title: "Pitch" });
 // 15 · Riscos -----------------------------------------------------------------
 {
   const s = newSlide("Conteudo", "Pitch");
-  head(s, "RISCOS E MITIGAÇÃO", "Os maiores riscos são adoção e preço; cada risco tem um teste ou uma defesa");
+  head(s, "RISCOS E MITIGAÇÃO", "Adoção, LGPD e preço são os maiores riscos; cada um tem teste ou defesa");
   const risks = [
     ["Professora não registrar na aula", "Hipótese crítica", "Registro em 3 toques; teste H1; depois, piloto em sala", RED],
     ["LGPD e dados de crianças", "Regulatório", "Privacidade no desenho do produto; análise jurídica antes do piloto", RED],
     ["Amostra pequena; decisora é hipótese", "Evidência", "Ouvir 5 a 10 decisoras (H4); mapear quem decide", AMBER],
-    ["Preço acima das alternativas", "Comercial", "Validar R$ 2,40 (H5); plano de entrada se falhar", AMBER],
+    ["Preço acima das alternativas", "Comercial", "Validar R$ 2,40 (H5); plano de entrada se falhar", RED],
     ["Cópia por um concorrente grande", "Competitivo", "Foco na passagem de turma, base acumulada e integração", AMBER],
   ];
   risks.forEach(([r, cat, m, c], i) => {
@@ -569,7 +569,7 @@ pres.addSection({ title: "Pitch" });
     { text: "●  ", options: { color: RED } }, { text: "impacto alto, ainda não testado      " },
     { text: "●  ", options: { color: AMBER } }, { text: "impacto médio ou mitigação já desenhada" },
   ], { x: MX, y: 6.62, w: CW, h: 0.3, fontSize: 11, color: GRAY });
-  s.addNotes("Riscos (30 s). O maior risco é a adoção: se a professora não registrar na aula, o produto não gera valor; por isso H1 é o primeiro teste e depois vem um piloto em sala. Segundo, LGPD: concentramos dados de crianças, inclusive de saúde; o protótipo já tem perfis de acesso, dado sensível oculto e registro de acessos, e vamos buscar análise jurídica antes de qualquer piloto. Terceiro, a amostra é pequena e a decisora ainda é hipótese. Quarto, o preço está acima das alternativas. Quinto, cópia: nenhuma funcionalidade isolada é barreira; nossa defesa é foco, base acumulada ao longo dos anos, método pedagógico e integração com o sistema que a escola já tem.");
+  s.addNotes("Riscos (30 s). O maior risco é a adoção: se a professora não registrar na aula, o produto não gera valor; por isso H1 é o primeiro teste e depois vem um piloto em sala. Segundo, LGPD: concentramos dados de crianças, inclusive de saúde; o protótipo já mostra perfis de acesso (simulados, sem login), dado sensível oculto e registro de acessos, e vamos buscar análise jurídica antes de qualquer piloto. Terceiro, a amostra é pequena e a decisora ainda é hipótese. Quarto, o preço: está acima das alternativas, é a premissa que mais pesa no P03 e ainda não foi testado. Quinto, cópia: nenhuma funcionalidade isolada é barreira; nossa defesa é foco, base acumulada ao longo dos anos, método pedagógico e integração com o sistema que a escola já tem.");
 }
 
 // 16 · Próximos passos ---------------------------------------------------------
@@ -613,7 +613,7 @@ pres.addSection({ title: "Pitch" });
   txt(s, [{ text: "Link: ", options: { bold: true, color: AMBER } }, { text: "[a preencher pelo grupo após publicar]", options: { color: WHITE } }], { x: lx + 0.3, y: 4.85, w: lw - 0.6, h: 0.85, fontSize: 16, valign: "middle" });
   const dw = CW - lw - 0.5;
   desk(s, "d06_prof_desktop.png", lx + lw + 0.5, 2.05, dw, "Protótipo no computador: perfil Professora com roteiro de demonstração");
-  s.addNotes("Fechamento (10 s). O protótipo é um arquivo único, e-DUC_prototipo.html, que abre com duplo clique. [Grupo: colar aqui o link público depois de publicar.] Encerrar: todo ano a escola esquece o que sabia sobre o aluno; o e-DUC faz o registro caber na aula e entrega a trajetória a quem recebe o aluno. Obrigado, e ficamos abertos às perguntas.");
+  s.addNotes("Fechamento (15 s). O protótipo é um arquivo único, e-DUC_prototipo.html, que abre com duplo clique. [Grupo: colar aqui o link público depois de publicar.] Encerrar: todo ano a escola esquece o que sabia sobre o aluno; o e-DUC faz o registro caber na aula e entrega a trajetória a quem recebe o aluno. Obrigado, e ficamos abertos às perguntas.");
 }
 
 // =====================================================================
@@ -689,7 +689,7 @@ pres.addSection({ title: "Apêndice" });
     ]);
   });
   s.addTable(data, Object.assign({}, TB, { x: MX, y: 1.55, w: CW, colW: [3.1, 5.2, 1.8, 2.03], rowH: [0.4, 0.5, 0.45, 0.5, 0.5, 0.45, 0.5, 0.62, 0.48] }));
-  foot(s, "Preços conferidos nos sites dos fornecedores em 06/12/2026. Custo para 250 alunos é conta do grupo (Sineta: faixas lidas como marginais). Leitura: o e-DUC custaria 1,5 a 2,5× as alternativas com preço público e seria custo adicional ao sistema atual.", 6.55);
+  foot(s, "Preços conferidos nos sites dos fornecedores em 06/12/2026. Custo para 250 alunos é conta do grupo (Sineta: faixas lidas como marginais). Leitura: a R$ 600, o e-DUC custaria 1,4 a 2,4× as alternativas com preço público e seria custo adicional ao sistema atual.", 6.55);
   s.addNotes("Preços. Se a banca perguntar por que pagar mais: a aposta é que ninguém entrega trajetória e dossiê; mas isso é hipótese (H5). Se as decisoras não aceitarem, o plano é testar preço de entrada, preço por escola ou cobrar implantação à parte, e refazer o P03.");
 }
 
@@ -855,13 +855,13 @@ const HIP = [
   const s = newSlide("Apendice", "Apêndice");
   head(s, "APÊNDICE · EVOLUÇÃO", "Como cada aprendizado e cada feedback foi respondido desde o P01");
   const rows = [
-    ["P01", "Entrevistas: pais não seriam clientes", "Modelo B2B: a escola paga"],
-    ["P01", "Feedback: priorizar uma dor principal", "Perda do histórico na troca de turma, a única sem substituto"],
+    ["P01", "Depois das entrevistas, os pais deixaram de ser clientes", "Modelo B2B: a escola paga"],
+    ["P01", "Feedback: priorizar uma dor principal", "Perda do histórico na troca de turma, que o mercado não resolve"],
     ["P01", "Feedback: usar slides", "Entregas em slides, com roteiro de fala"],
-    ["P02", "Concorrência com 3 a 5 nomes reais", "Matriz com 5 nomes no corpo e 15 alternativas no apêndice"],
-    ["P02", "Amostra de 9 pessoas é pequena", "Testes H1–H5 e meta de 5 a 10 decisoras (em andamento)"],
+    ["P02", "Concorrência com 3 a 5 nomes reais", "Matriz com 4 concorrentes e o substituto informal no corpo; 15 alternativas no apêndice"],
+    ["P02", "Amostra de 9 pessoas é pequena", "Testes H1–H5 e meta de 5 a 10 decisoras (resultados no slide 14)"],
     ["P02", "Numeração fora de ordem; texto demais", "Numeração sequencial; títulos-mensagem; detalhe no apêndice"],
-    ["P02", "LGPD e dados de crianças como risco", "Risco declarado; perfis de acesso, dado oculto e registro de acessos no protótipo"],
+    ["P02", "LGPD e dados de crianças como risco", "Risco declarado; perfis de acesso (simulados), dado oculto e registro de acessos no protótipo"],
     ["P02", "Tese “o ERP registra a operação” não validada", "Pesquisa mostrou ERPs com registro pedagógico; posicionamento ajustado para a continuidade"],
     ["P03", "Versão agressiva pouco realista", "Versão conservadora, sem captação; preço de referência R$ 2,40"],
   ];

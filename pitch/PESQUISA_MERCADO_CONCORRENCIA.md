@@ -53,6 +53,7 @@ Ticket do P03: R$ 600 a R$ 750 por escola por mês, ou seja, **R$ 7.200 a R$ 9.0
 - 24.683 escolas × R$ 7.200 = **R$ 177,7 milhões/ano** (ticket de R$ 600)
 - 24.683 escolas × R$ 9.000 = **R$ 222,1 milhões/ano** (ticket de R$ 750)
 - Checagem por aluno (modelo "SaaS por aluno/mês" do Canvas): 4.771.965 matrículas de EF × R$ 2,50–3,00 × 12 = **R$ 143,2 a R$ 171,8 milhões/ano**. A conta por aluno sai menor e é a mais prudente para o slide, porque escolas pequenas não pagariam R$ 600.
+- *Atualização (06/12/2026):* com o preço de referência decidido pelo grupo, R$ 2,40 por aluno/mês, a conta por aluno fica em 4.771.965 × R$ 2,40 × 12 ≈ **R$ 137,4 milhões/ano**, que é o número usado no deck.
 
 **SAM: escolas privadas com EF e 100 a 800 alunos** [ESTIMATIVA, porque não existe dado oficial por porte]
 - Premissa 1: a fatia de escolas de 101 a 800 alunos é a mesma no total da rede privada e nas escolas com EF.
@@ -139,7 +140,7 @@ Preços conferidos em 06/12/2026 nos sites dos fornecedores, via busca. "Confirm
 | Skolar | sob consulta (o plano Pro, até 200 alunos, custa R$ 379) | — |
 | **e-DUC (P03)** | **R$ 600–750** | — |
 
-**Leitura honesta:** o e-DUC sairia **1,5 a 2,5 vezes mais caro que um sistema de gestão completo e barato** como o Sineta ou o SIS Educação, e o dobro de uma agenda simples. Ou o valor percebido do histórico e do dossiê justifica isso, ou o ticket precisa cair. **Esse é o ponto mais importante a validar nas entrevistas com 5 a 10 decisores.**
+**Leitura honesta:** o e-DUC sairia **1,5 a 2,5 vezes mais caro que um sistema de gestão completo e barato** como o Sineta ou o SIS Educação, e o dobro de uma agenda simples (só com o ticket do Ano 1, R$ 600, a razão vai de 1,4× o Sineta a 2,4× a promoção do ClipEscola; é esse intervalo que o deck usa). Ou o valor percebido do histórico e do dossiê justifica isso, ou o ticket precisa cair. **Esse é o ponto mais importante a validar nas entrevistas com 5 a 10 decisores.**
 
 ### 3.2 Avaliação por critério
 
