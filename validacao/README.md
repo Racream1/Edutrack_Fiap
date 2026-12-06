@@ -74,7 +74,7 @@ O modo teste mede o tempo de cada registro feito no protótipo (evidência de H1
 ## Antes de começar · confiram
 
 - [ ] **O protótipo existe e tem tudo que os roteiros usam.** Ele está sendo construído em paralelo, e este kit foi escrito a partir da espec (`docs/ESPEC_PROTOTIPO.md`). Ao abrir a versão pronta, confiram: nomes dos alunos (Lucas no 4º B), registro em lote, linha do tempo de 2024, fechamento com síntese, dossiê do 5º A, painel da gestão, tela de LGPD, modo teste e o botão de restaurar dados. Ajustem os cenários dos roteiros se algo mudou.
-- [ ] **Como o modo teste mede o tempo:** de quando a quando o cronômetro conta (ao tocar no aluno? ao abrir a tela?) e se o lote conta como um registro. Isso muda a leitura do limiar de 15 s.
+- [x] **Como o modo teste mede o tempo:** conferido no protótipo em 06/12/2026 — o cronômetro conta do toque no aluno até o registro salvo; o resumo do modo teste considera só os registros individuais (o lote não entra na média).
 - [ ] **Link público** para abrir no celular da participante (ex.: GitHub Pages ou Netlify com o arquivo único `prototipo/e-DUC_prototipo.html`). Abrir um `.html` recebido pelo WhatsApp no celular costuma falhar. Link: ______
 - [ ] **Gabarito da T5** (aluno + 3 pontos-chave) anotado em `01`.
 - [x] **Preço de referência:** definido pelo grupo em 06/12/2026 — **R$ 2,40 por aluno/mês** (R$ 600/mês para ~250 alunos). É o número usado em `01` e `03`.
