@@ -28,6 +28,8 @@ Guia oficial: `docs/Guia_FIAP_Entregavel_Parcial_04.pdf` · Contexto do projeto:
 | **5. Banca simulada** | Estressar a narrativa: inconsistências e perguntas difíceis, com respostas sugeridas | Agente | `pitch/BANCA_SIMULADA.md` + correções aplicadas |
 | **6. Fechamento** | Revisão final contra o checklist do guia, README de entrega, commit e push | Orquestrador | Checklist preenchido em `docs/CHECKLIST_P04.md` |
 
+**Situação em 06/12/2026:** etapas 0 a 6 concluídas. O que resta depende do grupo e está em `docs/CHECKLIST_P04.md`.
+
 ## Regras que valem para todas as etapas
 1. **Nada de validação inventada.** Evidência = entrevistas reais do P01 (9 pessoas). Resultados de testes do protótipo só entram depois que o grupo testar com pessoas reais; até lá ficam marcados como "a preencher".
 2. **Números = P03 conservador** (receita R$ 39 mil / 131 mil / 266 mil; 11 / 31 / 59 escolas; EBITDA −27 mil / −12 mil / +15 mil).
