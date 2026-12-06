@@ -77,7 +77,7 @@ O modo teste mede o tempo de cada registro feito no protótipo (evidência de H1
 - [ ] **Como o modo teste mede o tempo:** de quando a quando o cronômetro conta (ao tocar no aluno? ao abrir a tela?) e se o lote conta como um registro. Isso muda a leitura do limiar de 15 s.
 - [ ] **Link público** para abrir no celular da participante (ex.: GitHub Pages ou Netlify com o arquivo único `prototipo/e-DUC_prototipo.html`). Abrir um `.html` recebido pelo WhatsApp no celular costuma falhar. Link: ______
 - [ ] **Gabarito da T5** (aluno + 3 pontos-chave) anotado em `01`.
-- [ ] **Preço de referência:** o P03 diz R$ 600/mês para ~250 alunos (≈ R$ 2,40/aluno) e cita a faixa de R$ 2,50–3,00/aluno. O kit usa **R$ 2,40/aluno**; se o grupo preferir outro número, troquem em `01` e `03` **antes** do primeiro teste.
+- [x] **Preço de referência:** definido pelo grupo em 06/12/2026 — **R$ 2,40 por aluno/mês** (R$ 600/mês para ~250 alunos). É o número usado em `01` e `03`.
 - [ ] **Compromisso que o grupo pode honrar** (piloto? carta de intenção?) combinado entre os três antes das conversas com decisoras.
 - [ ] **Onde guardar as fichas:** se o repositório for público, mantenham só fichas anonimizadas nele (ver `07`).
 
