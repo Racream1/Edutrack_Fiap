@@ -3,6 +3,7 @@
 // Como regenerar (a partir da raiz do repositório):
 //   npm install pptxgenjs            (uma vez, em qualquer pasta; depois aponte NODE_PATH para ela)
 //   NODE_PATH=<pasta>/node_modules node pitch/build/build_deck.js
+//   python3 pitch/build/aplicar_tema.py pitch/e-DUC_Entregavel_Parcial_04_Pitch.pptx
 //   soffice --headless --convert-to pdf --outdir pitch pitch/e-DUC_Entregavel_Parcial_04_Pitch.pptx
 //
 // O texto de cada slide e as notas do apresentador estão neste arquivo. As capturas de tela vêm de

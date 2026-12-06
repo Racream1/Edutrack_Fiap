@@ -45,7 +45,7 @@
       var media4 = S.serieSemanas.slice(-4).reduce(function (s, d) { return s + d.regs; }, 0) / 4;
       var varPct = Math.round((regs / media4 - 1) * 100);
       var b = gHead('Painel da gestão', 'Semana de 30/11 a 04/12/2026 · Colégio Horizonte · 12 turmas · ' + totAl + ' alunos', 'painel');
-      b += hipStrip('Agir', 'H4', 'a gestão enxerga valor suficiente para pagar: indicadores pedagógicos que hoje “não existem de forma formal”.');
+      b += hipStrip('Agir', 'H4', 'a gestão enxerga valor suficiente para pagar: indicadores pedagógicos, onde hoje “não tem nada formal”.');
       b += '<div class="kpis">';
       b += '<div class="kpi-card"><div class="kc-lbl">' + U.icon('users', 'ic-xs') + 'Adoção na semana</div><div class="kc-val">' + Math.round(ativas.length / ts.length * 100) + '%</div><div class="kc-sub">' + ativas.length + ' de ' + ts.length + ' professoras registraram</div>' + E.charts.barra(ativas.length / ts.length, 'teal') +
         (paradas.length ? '<div class="kc-alert">' + U.icon('alert', 'ic-xs') + 'Sem registros: ' + paradas.map(function (t) { return t.nome; }).join(', ') + '</div>' : '') + '</div>';
