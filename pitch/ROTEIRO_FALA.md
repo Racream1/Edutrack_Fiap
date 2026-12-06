@@ -12,7 +12,7 @@
 ---
 
 ## Slide 1 · Capa (0:15, acumulado 0:15)
-"Somos o grupo do e-DUC: Douglas, Juan e Marcelo, com orientação da professora Camila Telles. Em vez de começar pelo produto, vamos começar por uma coisa que acontece todo começo de ano, em quase toda escola: a escola esquece o que sabia sobre cada aluno."
+"Somos o grupo do e-DUC: Douglas, Juan e Marcelo, com orientação da professora Camila Telles. Em vez de começar pelo produto, vamos começar por uma coisa que as professoras que entrevistamos descreveram e que acontece todo começo de ano: a escola esquece o que sabia sobre cada aluno."
 
 ## Slide 2 · Problema e contexto (0:45, acumulado 1:00)
 "Em dezembro, a professora conhece cada aluno: o que funciona, as dificuldades, os cuidados de saúde. Em fevereiro, quem recebe a turma recomeça do zero. O que passa adiante é o que as duas professoras que entrevistamos chamaram de 'conversa de corredor'.
@@ -34,7 +34,7 @@ Não fazemos financeiro, matrícula nem chat: complementamos o sistema que a esc
 1. **Minha turma** (`#/turma`), 15 s: "Este é o início do dia da professora. Oito alunos ainda não receberam nenhum registro nesta semana: o ponto âmbar avisa."
 2. **Registro rápido** (botão + ao lado do Lucas → Aprendizagem → avanço), 25 s: "Três toques, sem digitar. Aqui mora a nossa hipótese crítica: se a professora não registrar durante a aula, nada do resto gera valor. O cronômetro mede o tempo de cada registro para o teste." Mostrar rapidamente o **registro em lote** (`#/lote`): "a turma toda de uma vez, mais as exceções."
 3. **Linha do tempo do Lucas** (`#/aluno/lucas`), 25 s: "Três anos, três professoras. A alergia a amendoim está na ficha de atenções e acompanha o aluno nas trocas de turma."
-4. **Fechamento** (`#/fechamento/lucas`), 20 s: "A síntese do trimestre é sugerida a partir dos registros; a professora edita e gera a devolutiva para a família. No protótipo esse texto é montado por regras, sem IA."
+4. **Fechamento** (`#/fechamento/lucas`), 20 s: "A síntese do trimestre aparece como ponto de partida, baseada nos registros; a professora edita e gera a devolutiva para a família. Honestidade: no protótipo, o texto do Lucas foi escrito de antemão a partir dos registros dele (para os outros alunos, é montado por regras). Não há IA."
 5. **Minha turma de 2027 → dossiê do Theo** (`#/passagem/2027`), 30 s: "Esta é a dor principal. Antes do primeiro dia de aula, a professora que recebe a turma sabe que três alunos têm cuidados de saúde, e que o Theo tem diabetes tipo 1. No lugar da conversa de corredor, o que funciona, as atenções e as pendências, por escrito."
 6. **Gestão** (botão no topo → `#/gestao`), 35 s: "A diretora vê a adoção dos registros por turma, os alunos com sinais de atenção e os fechamentos pendentes. Clicando no 4º B e no Lucas, o dado de saúde fica oculto; para ver, ela precisa clicar, e o acesso fica registrado na tela de Privacidade e LGPD. Os dados são todos fictícios."
 
@@ -53,13 +53,13 @@ O que não encontramos em nenhuma delas é a trajetória de vários anos, juntan
 
 ## Slide 11 · Modelo de negócio (0:30, acumulado 6:30)
 "Cobramos SaaS por aluno. O preço de referência é R$ 2,40 por aluno por mês, cerca de R$ 600 para uma escola de 250 alunos. Quem paga é a escola; quem usa é a professora; a família recebe sem pagar.
-É 1,5 a 2,5 vezes o que custam as alternativas com preço público, e seríamos um custo a mais, não uma troca. A aposta é que a trajetória e o dossiê justificam o valor. É exatamente o que vamos testar com as decisoras na hipótese H5. Se o preço não se sustentar, ele cai e o P03 é refeito."
+É 1,4 a 2,4 vezes o que custam as alternativas com preço público, e seríamos um custo a mais, não uma troca. A aposta é que a trajetória e o dossiê justificam o valor. É exatamente o que vamos testar com as decisoras na hipótese H5. Se o preço não se sustentar, ele cai e o P03 é refeito."
 
 ## Slide 12 · Viabilidade (0:35, acumulado 7:05)
 "Estes são os números do P03, versão conservadora. Receita de R$ 39 mil, R$ 131 mil e R$ 266 mil nos três anos; 11, 31 e 59 escolas ativas; EBITDA de menos R$ 27 mil, menos R$ 12 mil e mais R$ 15 mil no Ano 3. O caixa fica sempre positivo, com investimento inicial de R$ 21 mil e R$ 75 mil dos próprios sócios, sem captação externa. Ticket de R$ 600, R$ 700 e R$ 750 por escola, churn de 2%, 1,5% e 1,5% ao mês. Descartamos a versão agressiva do começo do projeto. A premissa que mais mexe nesse resultado é o ticket."
 
 ## Slide 13 · Validações e aprendizados (0:30, acumulado 7:35)
-"O que já é evidência: as 9 entrevistas do P01 mudaram o projeto três vezes. Os pais não pagariam, então viramos B2B. Das quatro dores, priorizamos a única sem substituto no mercado, a perda do histórico na troca de turma. E o EduTrack, amplo demais, virou e-DUC.
+"O que já é evidência: as 9 entrevistas do P01 e os feedbacks do professor mudaram o projeto três vezes. Depois das entrevistas, os pais deixaram de ser clientes e viramos B2B: quem paga é a escola. Das quatro dores mapeadas, e seguindo o feedback de priorizar uma, ficamos com a que o mercado não resolve, a perda do histórico na troca de turma. E o EduTrack, que juntava comunicação, desenvolvimento e administrativo, virou e-DUC.
 Também respondemos a cada feedback do professor: concorrentes com nome, LGPD como risco, slides enxutos com apêndice e numeração. A amostra continua pequena, por isso o próximo passo é testar o protótipo."
 
 ## Slide 14 · Validação do protótipo (0:35, acumulado 8:10)
@@ -67,9 +67,10 @@ Também respondemos a cada feedback do professor: concorrentes com nome, LGPD co
 O quadro da direita fica em branco até termos sessões reais. Não vamos apresentar ensaio do grupo nem resposta de IA como validação. E um limite: o teste mostra se a professora consegue registrar rápido; se ela vai registrar ao longo de semanas, só um piloto mostra."
 
 > **Quando houver resultados:** trocar o quadro "A PREENCHER" pelo resultado de cada hipótese em "x de n" (inclusive os negativos) e dizer o que mudou no protótipo por causa deles.
+> **Perguntas difíceis da banca:** ver `pitch/BANCA_SIMULADA.md` (banca simulada com IA, com respostas sugeridas e as armadilhas a evitar).
 
 ## Slide 15 · Riscos e mitigação (0:30, acumulado 8:40)
-"O maior risco é a adoção: se a professora não registrar na aula, o produto não gera valor; por isso H1 vem primeiro e depois um piloto em sala. Segundo, LGPD: vamos concentrar dados de crianças, inclusive de saúde. O protótipo já tem perfis de acesso, dado sensível oculto e registro de acessos, e vamos buscar análise jurídica antes de qualquer piloto. Terceiro, a amostra é pequena e a decisora ainda é hipótese. Quarto, o preço está acima das alternativas. Quinto, cópia: nenhuma funcionalidade isolada é barreira. Nossa defesa é foco na passagem de turma, a base que se acumula ao longo dos anos, o método pedagógico e a integração com o sistema que a escola já tem."
+"O maior risco é a adoção: se a professora não registrar na aula, o produto não gera valor; por isso H1 vem primeiro e depois um piloto em sala. Segundo, LGPD: vamos concentrar dados de crianças, inclusive de saúde. O protótipo já mostra perfis de acesso (simulados, ainda sem login), dado sensível oculto e registro de acessos, e vamos buscar análise jurídica antes de qualquer piloto. Terceiro, a amostra é pequena e a decisora ainda é hipótese. Quarto, o preço: está acima das alternativas, é a premissa que mais pesa no P03 e ainda não foi testado. Quinto, cópia: nenhuma funcionalidade isolada é barreira. Nossa defesa é foco na passagem de turma, a base que se acumula ao longo dos anos, o método pedagógico e a integração com o sistema que a escola já tem."
 
 ## Slide 16 · Próximos passos (0:20, acumulado 9:00)
 "Até a entrega final: testar o protótipo com professoras, incluindo três novas; ouvir de 5 a 10 decisoras sobre valor, quem decide e preço; ajustar o protótipo e, se o preço mudar, refazer o P03. Com isso fechamos os quatro materiais do TCC: Business Deck, Business Plan, Pitch Investor e o vídeo de até 5 minutos."
@@ -88,6 +89,6 @@ Para fechar: todo ano a escola esquece o que sabia sobre o aluno. O e-DUC faz o 
 | "Por que a escola pagaria mais que uma agenda completa?" | É a hipótese H5; se não se sustentar, o preço cai e o P03 é refeito. | Slides 11 e 14; apêndice, slides 20 e 23 |
 | "De onde vem o SAM?" | Estimativa nossa sobre estudo da Lumni com microdados do Censo; o INEP não publica escolas por porte. | Apêndice, slide 22 |
 | "9 entrevistas bastam?" | Não: são sinal. Por isso os testes H1 a H5 e as 5 a 10 decisoras. | Slides 13 e 14; apêndice, slides 24 e 25 |
-| "E a LGPD?" | Risco declarado; perfis de acesso, dado sensível oculto e registro de acessos no protótipo; análise jurídica antes do piloto. | Slides 7 e 15; apêndice, slide 21 |
-| "A síntese usa IA?" | No protótipo, não: o texto é montado por regras e sempre revisado pela professora. | Slide 6 |
+| "E a LGPD?" | Risco declarado; perfis de acesso (simulados), dado sensível oculto e registro de acessos no protótipo; análise jurídica antes do piloto. | Slides 7 e 15; apêndice, slide 21 |
+| "A síntese usa IA?" | No protótipo, não: o texto foi escrito de antemão para os alunos principais (como o Lucas) e é montado por regras para os demais; sempre revisado pela professora. Como seria gerado no produto real ainda é decisão em aberto. | Slide 6 |
 | "O que mudou desde o P02?" | Cada feedback tem uma resposta registrada. | Apêndice, slide 27 |
