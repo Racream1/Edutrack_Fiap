@@ -52,7 +52,10 @@
     var t = md <= '05-15' ? 1 : (md <= '08-15' ? 2 : 3);
     return { ano: +iso.slice(0, 4), t: t, chave: iso.slice(0, 4) + '-' + t };
   };
-  U.primeiro = function (nome) { return nome.split(' ')[0]; };
+  U.primeiro = function (nome) {
+    var p = nome.split(' ');
+    return p.length > 2 && ['Ana', 'João', 'Pedro', 'Maria'].indexOf(p[0]) >= 0 ? p[0] + ' ' + p[1] : p[0];
+  };
   U.iniciais = function (nome) { var p = nome.split(' '); return (p[0][0] + (p[p.length - 1][0] || '')).toUpperCase(); };
   U.plural = function (n, um, varios) { return n + ' ' + (n === 1 ? um : varios); };
   U.lista = function (arr) {

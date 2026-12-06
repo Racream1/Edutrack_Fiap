@@ -45,7 +45,7 @@
   /* Linhas: % de registros positivos por dimensão (gestão) */
   C.linhas = function (dados, opt) {
     opt = opt || {};
-    var W = 560, H = 250, m = { t: 16, r: 112, b: 30, l: 40 };
+    var W = 580, H = 250, m = { t: 16, r: 140, b: 30, l: 40 };
     var iw = W - m.l - m.r, ih = H - m.t - m.b;
     var ymin = 40, ymax = 80;
     var n = dados.rotulos.length;

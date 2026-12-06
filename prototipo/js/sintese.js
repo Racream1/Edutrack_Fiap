@@ -41,7 +41,7 @@
   var TEMAS_APR = ['leitura', 'escrita', 'matemática'];
   var FRASE_COM_POS = { 'colaborou': 'colaborou bem com os colegas', 'liderança': 'mostrou liderança' };
   var FRASE_COM_ATT = { 'conflito': 'conflitos', 'desatenção': 'desatenção' };
-  var FRASE_SOC_POS = { 'confiante': 'mostrou-se mais confiante', 'empático': 'demonstrou empatia com os colegas' };
+  var FRASE_SOC_POS = { 'confiante': 'ficou mais confiante', 'empático': 'demonstrou empatia com os colegas' };
   var FRASE_SOC_ATT = { 'ansioso': 'ansiedade', 'isolado': 'isolamento' };
   var PASSO = {
     'matemática': 'continuar o apoio em matemática com material concreto',
@@ -64,16 +64,18 @@
     'isolado': 'incentivar encontros com colegas fora da escola pode ajudar'
   };
 
+  var NOME_TEMA = { 'participação': 'participação nas aulas', 'ansioso': 'ansiedade', 'isolado': 'isolamento', 'conflito': 'conflitos', 'desatenção': 'desatenção' };
+  function nt(arr) { return arr.map(function (t) { return NOME_TEMA[t] || t; }); }
   function uniq(a) { var o = []; a.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
   function analisar(regs) {
-    var r = { apr: { P: [], A: [] }, com: { P: [], A: [], ultimoPos: null }, soc: { P: [], A: [], ultimoPos: null }, fam: { n: 0, combinado: false }, temasAtt: [] };
+    var hist = {};
+    var r = { apr: { P: [], A: [], M: [] }, com: { P: [], A: [], ultimoPos: null }, soc: { P: [], A: [], ultimoPos: null }, fam: { n: 0, combinado: false }, temasAtt: [] };
     regs.slice().reverse().forEach(function (x) { // cronológico
       var tom = Q.tom(x);
       if (x.dim === 'apr') {
         var t = x.marc.filter(function (m) { return TEMAS_APR.indexOf(m) >= 0; });
         if (!t.length) t = x.marc.indexOf('participação') >= 0 ? ['participação'] : [];
-        if (tom === 'positivo') r.apr.P = r.apr.P.concat(t);
-        if (tom === 'atencao') { r.apr.A = r.apr.A.concat(t); r.temasAtt = r.temasAtt.concat(t); }
+        if (tom !== 'neutro') t.forEach(function (tema) { (hist[tema] = hist[tema] || []).push(tom); });
       } else if (x.dim === 'com' || x.dim === 'soc') {
         var o = r[x.dim];
         x.marc.forEach(function (m) {
@@ -85,8 +87,14 @@
         r.fam.n++; if (x.marc.indexOf('combinado') >= 0) r.fam.combinado = true;
       }
     });
+    // por tema: só positivos = avanço; atenção seguida de positivo = melhora; último de atenção = precisa de apoio
+    Object.keys(hist).forEach(function (tema) {
+      var h = hist[tema], ult = h[h.length - 1];
+      if (h.indexOf('atencao') < 0) r.apr.P.push(tema);
+      else if (ult === 'positivo') r.apr.M.push(tema);
+      else { r.apr.A.push(tema); r.temasAtt.unshift(tema); }
+    });
     ['apr', 'com', 'soc'].forEach(function (k) { r[k].P = uniq(r[k].P); r[k].A = uniq(r[k].A); });
-    r.apr.P = r.apr.P.filter(function (t) { return true; });
     r.temasAtt = uniq(r.temasAtt);
     return r;
   }
@@ -96,10 +104,11 @@
     if (!regs.length) return 'Ainda não há registros de ' + nome + ' neste trimestre. Registre algumas observações antes de concluir o fechamento.';
     var a = analisar(regs);
     var partes = ['No 3º trimestre, ' + nome + ' teve ' + U.plural(regs.length, 'registro', 'registros') + '.'];
-    var P = a.apr.P, A = a.apr.A.filter(function (t) { return P.indexOf(t) < 0 || true; });
-    if (P.length && A.length) partes.push('Na aprendizagem, mostrou avanços em ' + U.lista(P) + ' e ainda precisa de apoio em ' + U.lista(A) + '.');
-    else if (P.length) partes.push('Na aprendizagem, mostrou avanços em ' + U.lista(P) + '.');
-    else if (A.length) partes.push('Na aprendizagem, precisa de apoio em ' + U.lista(A) + '.');
+    var P = a.apr.P, A = a.apr.A, M = a.apr.M, fr = [];
+    if (P.length) fr.push('mostrou avanços em ' + U.lista(nt(P)));
+    if (M.length) fr.push('superou' + ' dificuldades do início do trimestre em ' + U.lista(nt(M)));
+    if (A.length) fr.push((fr.length ? 'ainda ' : '') + 'precisa de apoio em ' + U.lista(nt(A)));
+    if (fr.length) partes.push('Na aprendizagem, ' + (fr.length > 1 ? fr.slice(0, -1).join(', ') + ' e ' + fr[fr.length - 1] : fr[0]) + '.');
     var apr = regs.filter(function (r) { return r.dim === 'apr' && r.nota; })[0];
     if (apr) partes.push('Destaque: “' + U.semPonto(apr.nota) + '” (' + U.dataCurta(apr.data) + ').');
     function bloco(rotulo, o, mp, ma) {
@@ -128,11 +137,12 @@
     var txt = 'Olá, ' + resp + '! Aqui é a Helena, professora ' + doa + ' ' + nome + ' no 4º ano B.\n\n';
     txt += 'Compartilho um resumo do 3º trimestre ' + doa + ' ' + nome + '. ';
     var pos = [];
-    if (a.apr.P.length) pos.push('mostrou avanços em ' + U.lista(a.apr.P));
+    var avancos = a.apr.P.concat(a.apr.M);
+    if (avancos.length) pos.push('mostrou avanços em ' + U.lista(nt(avancos)));
     a.com.P.forEach(function (m) { pos.push(FRASE_COM_POS[m]); });
     a.soc.P.forEach(function (m) { pos.push(FRASE_SOC_POS[m]); });
     if (pos.length) txt += ele + ' ' + U.lista(pos) + '.';
-    else txt += ele + ' teve um trimestre tranquilo, sem pontos de atenção registrados.';
+    else txt += 'Acompanhei-' + (aluno.sexo === 'F' ? 'a' : 'o') + ' de perto ao longo do trimestre.';
     var momento = regs.filter(function (r) { return Q.tom(r) === 'positivo' && r.nota; })[0];
     if (momento) txt += '\n\nUm momento que vale destacar (' + U.dataCurta(momento.data) + '): “' + U.semPonto(momento.nota) + '”.';
     var att = a.temasAtt.filter(function (t) { return DICA[t]; });
@@ -196,10 +206,10 @@
       var pend = a.temasAtt.map(function (t) { return PASSO[t] ? U.minuscula1(PASSO[t]) : null; }).filter(Boolean)
         .map(function (p) { return p.charAt(0).toUpperCase() + p.slice(1) + ' no início do 5º ano.'; });
       r26.filter(function (r) { return r.dim === 'fam' && r.marc.indexOf('combinado') >= 0; }).slice(0, 1).forEach(function (r) { pend.push('Combinado com a família: ' + fmt(r)); });
-      var fortes = uniq(a.apr.P.concat(a.com.P.map(function (m) { return m === 'colaborou' ? 'colaboração' : m; })));
+      var fortes = uniq(a.apr.P.concat(a.apr.M).concat(a.com.P.map(function (m) { return m === 'colaborou' ? 'colaboração' : m; })));
       var resumo = aluno.nome + (aluno.desde < 2026 ? ' está na escola desde ' + aluno.desde + '.' : ' chegou à escola em 2026 (sem histórico anterior).') +
-        (fortes.length ? ' Pontos fortes no trimestre: ' + U.lista(fortes) + '.' : '') +
-        (a.temasAtt.length ? ' Pede atenção em: ' + U.lista(a.temasAtt) + '.' : ' Sem pontos de atenção no trimestre.');
+        (fortes.length ? ' Pontos fortes no trimestre: ' + U.lista(nt(fortes)) + '.' : '') +
+        (a.temasAtt.length ? ' Pede atenção em: ' + U.lista(nt(a.temasAtt)) + '.' : ' Sem pontos de atenção no trimestre.');
       return { resumo: resumo, funciona: funciona, atencoes: atencoes, pendencias: pend, saude: saude || null, fontes: fontes };
     }
   };
