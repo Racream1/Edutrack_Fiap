@@ -1,0 +1,40 @@
+# Publica o protótipo do e-DUC no GitHub Pages.
+# Só a pasta prototipo/ vai para o site; o restante do repositório não é publicado.
+# Pré-requisito (uma vez): Settings → Pages → Source: "GitHub Actions".
+name: Publicar protótipo no GitHub Pages
+
+on:
+  push:
+    branches: ["main", "claude/friendly-dirac-qj0ffd"]
+    paths: ["prototipo/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar o site (somente o protótipo)
+        run: |
+          mkdir -p _site
+          cp prototipo/index.html _site/
+          cp -r prototipo/css prototipo/js _site/
+          cp prototipo/e-DUC_prototipo.html _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
