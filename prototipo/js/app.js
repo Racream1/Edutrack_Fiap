@@ -121,7 +121,12 @@
     document.title = (out.doc || out.titulo || 'e-DUC').replace(/<[^>]+>/g, '') + ' · e-DUC (protótipo)';
     document.body.setAttribute('data-perfil', perfil);
     if (v.mount) v.mount(stage, scrollEl);
+    var sc = scrollEl ? scrollEl.scrollTop : 0;
+    stage.querySelectorAll('textarea.autogrow').forEach(ajustar);
+    if (scrollEl) scrollEl.scrollTop = sc;
   };
+
+  function ajustar(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
 
   app.toast = function (msg, tipo) {
     var area = document.querySelector('.toast-area');
@@ -140,7 +145,7 @@
     perfil: function (el) {
       var p = el.getAttribute('data-p');
       if (p === 'gestao') app.go('#/gestao');
-      else app.go(app.ultimoProf && app.ultimoProf.indexOf('#/') === 0 ? app.ultimoProf : '#/turma');
+      else { var u = app.ultimoProf && app.ultimoProf.indexOf('#/') === 0 ? app.ultimoProf : '#/turma'; app.go(u.indexOf('#/registrar/') === 0 ? '#/registrar' : u); }
     },
     restaurar: function () {
       if (!window.confirm('Restaurar os dados originais do protótipo?\n\nRegistros, fechamentos, dossiês e tempos feitos nesta demonstração serão apagados.')) return;
@@ -163,16 +168,17 @@
       if (GLOBAL[act]) { e.preventDefault(); GLOBAL[act](el, e); }
     });
     document.addEventListener('input', function (e) {
+      if (e.target.classList && e.target.classList.contains('autogrow')) ajustar(e.target);
       var el = e.target.closest('[data-in]');
       if (!el || !app.view || !app.view.input) return;
       var f = app.view.input[el.getAttribute('data-in')];
       if (f) f.call(app.view, el, e);
     });
     document.addEventListener('keydown', function (e) {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-act][role="button"]')) { e.preventDefault(); e.target.click(); }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-act][tabindex]')) { e.preventDefault(); e.target.click(); }
     });
     window.addEventListener('hashchange', function () { app.render(); });
-    if (!location.hash) history.replaceState(null, '', '#/turma');
+    if (!location.hash) { try { history.replaceState(null, '', '#/turma'); } catch (err) { /* file:// em alguns navegadores */ } }
     app.render();
   }
 
