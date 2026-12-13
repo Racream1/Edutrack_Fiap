@@ -3,7 +3,15 @@
   'use strict';
   var E = window.EDUC, U = E.u, Q = E.q, ui = E.ui, S = E.SEED;
   var V = E.views = E.views || {};
-  var TURMA = '4B';
+  function docente() { return E.auth.sessao().user; }
+  function turma() { return docente().turma; }
+  function nomeTurma() { return Q.turma(turma()).nome; }
+  E.limparDocente = function () {
+    RF = LS = null;
+    turmaUI = { filtro:'todos', busca:'' };
+    tlFiltro = { id:null, f:'todas', respTexto:'' };
+    E.pres.limpar();
+  };
   function st() { return E.store.state; }
   function save() { E.store.save(); }
   function nomeCurto(a) { var p = a.nome.split(' '); return p.length > 2 && p[1].length > 3 ? p[0] + ' ' + p[1] : p[0] + ' ' + p[p.length - 1][0] + '.'; }
@@ -13,26 +21,26 @@
   V.turma = {
     perfil: 'prof', tab: 'turma',
     render: function () {
-      var alunos = Q.alunosTurma(TURMA), w = S.escola.semana;
-      var regsW = Q.regsTurmaPeriodo(TURMA, w.ini, w.fim);
+      var alunos = Q.alunosTurma(turma()), w = S.escola.semana;
+      var regsW = Q.regsTurmaPeriodo(turma(), w.ini, w.fim);
       var com = {}; regsW.forEach(function (r) { com[r.aluno] = 1; });
       var nCom = Object.keys(com).length, sem = alunos.length - nCom;
       var b = '';
       b += '<section class="card sum">';
       b += '<div class="sum-row"><div><div class="kpi">' + regsW.length + '</div><div class="kpi-lbl">registros esta semana</div></div>' +
-        '<div class="sum-side"><b>' + nCom + '</b> de ' + alunos.length + ' alunos<br><span class="muted">com registro (' + U.dataCurta(w.ini) + ' a ' + U.dataCurta(w.fim) + ')</span></div></div>';
+        '<div class="sum-side"><b>' + nCom + '</b> de ' + alunos.length + ' alunos<br><span class="muted">com registro</span></div></div>';
       b += E.charts.barra(nCom / alunos.length, 'teal');
       if (sem) b += '<button type="button" class="alert-line" data-act="soSem">' + U.icon('alert') + '<span><b>' + U.plural(sem, 'aluno ainda sem registro', 'alunos ainda sem registro') + '</b> esta semana</span>' + U.icon('chev') + '</button>';
       b += '</section>';
-      var ph = Q.resumoPresencaDia(S.HOJE, TURMA);
+      var ph = Q.resumoPresencaDia(S.HOJE, turma());
       var phTxt = ph.salva
         ? '<b>' + ph.presentes + '/' + ph.total + ' presentes</b>' + (ph.faltas ? ' · ' + U.plural(ph.faltas, 'falta', 'faltas') : '') + (ph.atrasos ? ' · ' + U.plural(ph.atrasos, 'atraso', 'atrasos') : '') + (ph.justificadas ? ' · ' + U.plural(ph.justificadas, 'justificada', 'justificadas') : '')
         : '<b>Chamada pendente</b> · toque para registrar em segundos';
       b += '<a class="pres-banner ' + (ph.salva ? 'ok' : 'pend') + '" href="#/presenca">' +
         '<span class="pb-ic">' + U.icon('calendar') + '</span>' +
-        '<span class="pb-txt"><small>Presença de hoje (' + U.dataDia(S.HOJE) + ')</small><span>' + phTxt + '</span></span>' +
+        '<span class="pb-txt"><small>Presença de hoje</small><span>' + phTxt + '</span></span>' +
         U.icon('chev', 'chev') + '</a>';
-      var postsProf = Q.postsVisiveis({ role: 'professora', id: 'helena' });
+      var postsProf = Q.postsVisiveis({ role: 'professora', id: docente().id }, {turmaId:turma()});
       var postsFam = postsProf.filter(function (p) { return p.author_role === 'responsavel'; }).length;
       b += '<a class="pres-banner ok mural-banner" href="#/mural">' +
         '<span class="pb-ic">' + U.icon('feed') + '</span>' +
@@ -47,8 +55,8 @@
         var regs = Q.regsAluno(a.id), ult = regs[0];
         var semReg = !com[a.id];
         var dot = semReg ? '<i class="dot-att" title="Sem registro esta semana"></i>' : '';
-        var sub = semReg ? '<span class="t-att-txt">Sem registro esta semana</span>' + (ult ? ' · último ' + U.dataCurta(ult.data) : '') :
-          'Último: ' + U.dataCurta(ult.data) + ' · ' + E.DIM[ult.dim].nome;
+        var sub = semReg ? '<span class="t-att-txt">Sem registro na semana</span>' :
+          (ult.data === S.HOJE ? 'Hoje' : U.dataCurta(ult.data)) + ' · ' + E.DIM[ult.dim].nome;
         var stHoje = ph.salva ? Q.statusPresenca(S.HOJE, a.id).s : 'P';
         var pTag = stHoje === 'F' ? '<span class="pres-pill st-F" title="Falta hoje">Falta</span>'
           : (stHoje === 'A' ? '<span class="pres-pill st-A" title="Atraso hoje">Atraso</span>'
@@ -61,7 +69,7 @@
       });
       b += '</ul><p class="empty hidden" id="alistEmpty">Nenhum aluno encontrado.</p>';
       return {
-        titulo: '4º ano B', sub: 'Prof.ª Helena Duarte · 2026 · ' + U.dataDia(S.HOJE), body: b,
+        titulo: nomeTurma(), sub: docente().nome + ' · 2026 · ' + U.dataDia(S.HOJE), body: b,
         explain: { passo: 'Registrar', titulo: 'Minha turma', texto: 'O ponto de partida do dia: a professora vê quem ainda não recebeu nenhum registro na semana e registra com um toque no <b>+</b>. Tocar no nome abre a linha do tempo do aluno.' }
       };
     },
@@ -122,7 +130,7 @@
       var ex = { passo: 'Registrar', hip: ['H1 (crítica)', 'a professora registra durante a aula, se o registro couber em poucos segundos.'], titulo: 'Registro rápido', texto: 'Três toques, sem digitar: <b>aluno → dimensão → marcador</b>. O cronômetro mede cada registro e alimenta o modo teste. Nota e ditado são opcionais.' };
       if (RF.step === 'done') return this.feito(a, ex);
       b += progresso(RF.step);
-      b += '<div class="rf-aluno">' + U.avatar(a, 'lg') + '<div><b>' + U.esc(a.nome) + '</b><small>4º ano B' + (a.atencoes.length ? ' · <span class="t-sens-txt">' + U.icon('cross', 'ic-xs') + ' ' + U.esc(a.atencoes[0].tipo) + '</span>' : '') + '</small></div>' +
+      b += '<div class="rf-aluno">' + U.avatar(a, 'lg') + '<div><b>' + U.esc(a.nome) + '</b><small>' + nomeTurma() + (a.atencoes.length ? ' · <span class="t-sens-txt">' + U.icon('cross', 'ic-xs') + ' ' + U.esc(a.atencoes[0].tipo) + '</span>' : '') + '</small></div>' +
         '<a class="link sm" href="#/registrar" data-act="trocarAluno">Trocar</a></div>';
       if (RF.step === 'dim') {
         b += '<h2 class="rf-q">O que você observou?</h2><div class="dim-grid">';
@@ -155,7 +163,7 @@
       return { titulo: 'Registro rápido', sub: 'Durante a aula', back: '#/turma', body: b, bodyClass: 'rf', explain: ex };
     },
     grade: function () {
-      var alunos = Q.alunosTurma(TURMA), w = S.escola.semana;
+      var alunos = Q.alunosTurma(turma()), w = S.escola.semana;
       var b = '<p class="lead">Toque no aluno para começar. <b>3 toques, sem digitar.</b></p>';
       b += '<a class="lote-cta" href="#/lote">' + U.icon('layers') + '<span><b>A turma toda</b><small>Registro em lote com exceções</small></span>' + U.icon('chev') + '</a>';
       b += '<div class="agrid">';
@@ -163,7 +171,7 @@
         var semReg = !Q.regsSemanaAluno(a.id).length;
         b += '<a class="atile" href="#/registrar/' + a.id + '" data-act="startFlow" data-id="' + a.id + '">' + U.avatar(a, 'lg', semReg ? '<i class="dot-att"></i>' : '') + '<span>' + U.esc(nomeCurto(a)) + '</span></a>';
       });
-      b += '</div><p class="legend-line"><i class="dot-att static"></i> sem registro esta semana (' + U.dataCurta(w.ini) + ' a ' + U.dataCurta(w.fim) + ')</p>';
+      b += '</div><p class="legend-line"><i class="dot-att static"></i> sem registro esta semana</p>';
       return {
         titulo: 'Registro rápido', sub: 'Quem você quer registrar?', body: b,
         explain: { passo: 'Registrar', hip: ['H1 (crítica)', 'a professora registra durante a aula, se o registro couber em poucos segundos.'], titulo: 'Registro rápido: escolher o aluno', texto: 'O cronômetro começa no toque no aluno. Os pontos âmbar mostram quem ainda não tem registro na semana, para a atenção ficar bem distribuída pela turma.' }
@@ -241,7 +249,7 @@
     var dur = tempo();
     var id = E.store.novoId();
     var nota = (RF.nota || '').trim();
-    var reg = { id: id, aluno: RF.aluno, data: S.HOJE, hora: U.agoraHora(), autora: 'helena', dim: RF.dim, marc: RF.sel.slice(), nota: nota, tom: null, origem: 'rapido' };
+    var reg = { id: id, aluno: RF.aluno, data: S.HOJE, hora: U.agoraHora(), autora: docente().id, dim: RF.dim, marc: RF.sel.slice(), nota: nota, tom: null, origem: 'rapido' };
     st().registros.push(reg);
     st().testLog.push({
       regId: id, aluno: Q.aluno(RF.aluno).nome, quando: new Date().toISOString(), duracao_ms: Math.round(dur), toques: RF.taps,
@@ -256,7 +264,7 @@
   var LS = null;
   function novoLote() {
     var exc = {};
-    var pHoje = Q.presencaDia(S.HOJE);
+    var pHoje = Q.presencaDia(S.HOJE, turma());
     if (pHoje && pHoje.salva && pHoje.registros) {
       Object.keys(pHoje.registros).forEach(function (id) {
         var s = pHoje.registros[id] && pHoje.registros[id].s;
@@ -271,7 +279,7 @@
     render: function () {
       if (!LS) LS = novoLote();
       var ex = { passo: 'Registrar', hip: ['H1 (crítica)', 'registrar a turma inteira de uma vez reduz o trabalho fora da sala.'], titulo: 'Registro em lote', texto: 'Para atividades coletivas: um registro para <b>a turma toda</b>, marcando só as exceções. Cada aluno recebe o registro na própria linha do tempo.' };
-      var alunos = Q.alunosTurma(TURMA);
+      var alunos = Q.alunosTurma(turma());
       if (LS.feito) {
         var f = LS.feito;
         var bd = '<div class="done"><div class="done-ic">' + U.icon('check') + '</div><h2>' + f.n + ' registros em ' + U.seg(f.dur) + ' s</h2><p>' + (f.n - f.e) + ' com “' + U.esc(f.marc) + '” · ' + U.plural(f.e, 'exceção', 'exceções') + (f.aus ? ' · ' + f.aus + ' sem registro' : '') + '</p></div>' +
@@ -305,11 +313,11 @@
       b += '</ul><p class="hint">1º toque: exceção · 2º toque: ausente · 3º toque: volta ao padrão.</p></section>';
       var n = alunos.length - nAus;
       b += '<div class="sticky-save"><div><b>' + n + ' registros</b><small>' + (n - nExc) + ' padrão · ' + U.plural(nExc, 'exceção', 'exceções') + (nAus ? ' · ' + nAus + ' ausente' + (nAus > 1 ? 's' : '') : '') + '</small></div><button type="button" class="btn primary" data-act="salvarLote">' + U.icon('check') + 'Salvar</button></div>';
-      return { titulo: 'Registro em lote', sub: 'A turma toda · 4º ano B', back: '#/registrar', body: b, bodyClass: 'has-sticky', explain: ex };
+      return { titulo: 'Registro em lote', sub: 'A turma toda · ' + nomeTurma(), back: '#/registrar', body: b, bodyClass: 'has-sticky', explain: ex };
     },
     on: {
       ativ: function (el) { LS.taps++; LS.atividade = el.getAttribute('data-t'); E.app.render({ keepScroll: true }); },
-      loteDim: function (el) { LS.taps++; LS.dim = el.getAttribute('data-k'); LS.marc = E.DIM[LS.dim].marc.filter(function (m) { return E.MARC_TOM[m] === 'positivo'; })[0] || E.DIM[LS.dim].marc[0]; LS.excMarc = EXC_PADRAO[LS.dim]; LS.exc = {}; E.app.render({ keepScroll: true }); },
+      loteDim: function (el) { LS.taps++; LS.dim = el.getAttribute('data-k'); LS.marc = E.DIM[LS.dim].marc.filter(function (m) { return E.MARC_TOM[m] === 'positivo'; })[0] || E.DIM[LS.dim].marc[0]; LS.excMarc = EXC_PADRAO[LS.dim]; E.app.render({ keepScroll: true }); },
       loteMarc: function (el) { LS.taps++; LS.marc = el.getAttribute('data-m'); if (LS.excMarc === LS.marc) LS.excMarc = E.DIM[LS.dim].marc.filter(function (m) { return m !== LS.marc; })[0]; E.app.render({ keepScroll: true }); },
       excMarc: function (el) { LS.taps++; LS.excMarc = el.getAttribute('data-m'); E.app.render({ keepScroll: true }); },
       toggleExc: function (el) {
@@ -320,13 +328,13 @@
         E.app.render({ keepScroll: true });
       },
       salvarLote: function () {
-        var dur = performance.now() - LS.t0, alunos = Q.alunosTurma(TURMA), n = 0, e = 0, aus = 0, hora = U.agoraHora();
+        var dur = performance.now() - LS.t0, alunos = Q.alunosTurma(turma()), n = 0, e = 0, aus = 0, hora = U.agoraHora();
         alunos.forEach(function (a) {
           var s = LS.exc[a.id] || 'ok';
           if (s === 'aus') { aus++; return; }
           var m = s === 'exc' ? LS.excMarc : LS.marc;
           if (s === 'exc') e++;
-          st().registros.push({ id: E.store.novoId(), aluno: a.id, data: S.HOJE, hora: hora, autora: 'helena', dim: LS.dim, marc: [m], nota: LS.atividade + (s === 'exc' ? ' — exceção' : ''), tom: null, origem: 'lote' });
+          st().registros.push({ id: E.store.novoId(), aluno: a.id, data: S.HOJE, hora: hora, autora: docente().id, dim: LS.dim, marc: [m], nota: LS.atividade + (s === 'exc' ? ' — exceção' : ''), tom: null, origem: 'lote' });
           n++;
         });
         st().testLog.push({ regId: 'lote', aluno: 'Turma toda (' + n + ' alunos)', quando: new Date().toISOString(), duracao_ms: Math.round(dur), toques: LS.taps + 1, modo: 'lote', dimensao: E.DIM[LS.dim].nome, marcadores: LS.marc + ' / exceções: ' + LS.excMarc, com_nota: !!LS.atividade, ditado: false, participante: st().participante || '', qtd: n });
@@ -341,13 +349,52 @@
   };
 
   /* ================= 4. Aluno · linha do tempo ================= */
-  var tlFiltro = { id: null, f: 'todas', respTexto: '' };
+  var tlFiltro = { id: null, ano: '', f: 'todas', respTexto: '' };
+
+  function resumoPedagogico(a, regs, minha) {
+    var validados = E.talentos.listar(a.id).itens.filter(function (t) { return t.validado; });
+    var desafio = regs.find(function (r) { return r.dim !== 'sau' && Q.tom(r) === 'atencao'; });
+    var html = '<section class="card perfil-resumo" aria-label="Resumo pedagógico">' +
+      '<h3>' + U.icon('spark', 'ic-xs') + 'Resumo pedagógico</h3>' +
+      '<h4>Competências validadas</h4>';
+    if (validados.length) {
+      html += validados.map(function (t) {
+        return '<p><b>' + U.esc(t.titulo) + '</b><small>' + U.esc(t.fonte || t.categoria) + '</small></p>';
+      }).join('');
+    } else {
+      html += '<p>Nenhuma competência validada pela equipe até agora.</p>';
+    }
+    html += '<a class="link sm" data-act="perfilFinal" href="#/aluno/' + a.id + '/fechamento">' +
+      (minha ? 'Revisar no fechamento final' : 'Ver fechamento final') + U.icon('chev', 'ic-xs') + '</a>';
+    html += '<h4>Último desafio observado</h4>';
+    if (desafio) {
+      html += '<p>' + U.esc(desafio.nota || desafio.marc.join(' · ')) + '<small>' +
+        U.dataBR(desafio.data) + ' · ' + U.esc(Q.prof(desafio.autora).nome) + '</small></p>';
+    } else {
+      html += '<p>Sem registro pedagógico de atenção.</p>';
+    }
+    if (a.funciona && a.funciona.length) {
+      html += '<h4>O que funciona com ' + U.esc(U.primeiro(a.nome)) + '</h4><ul>' +
+        a.funciona.map(function (item) { return '<li>' + U.esc(item) + '</li>'; }).join('') + '</ul>';
+    }
+    return html + '</section>';
+  }
+
+  function historicoAnual(regs) {
+    return tlFiltro.ano ? regs.filter(function (r) { return r.data.slice(0, 4) === tlFiltro.ano; }) : regs;
+  }
+
+  function atualizarHistorico() {
+    var a = Q.aluno(tlFiltro.id), regs = historicoAnual(Q.regsAluno(a.id));
+    document.getElementById('tlFiltros').innerHTML = ui.filtros(regs, tlFiltro.f);
+    document.getElementById('tlList').innerHTML = ui.timelineLista(a, regs, tlFiltro.f);
+  }
+
   var fechProfHandlers = E.fechamentoUI.handlers(function () {
-    var ses = E.auth && E.auth.sessao ? E.auth.sessao() : null;
     return {
       alunoId: E.app.params[0],
       role: 'professora',
-      actorName: (ses && ses.user && ses.user.nome) || 'Prof.ª Helena Duarte'
+      actorName: docente().nome
     };
   });
   var bolProfHandlers = E.notasUI.boletimHandlers(function () { return E.app.params[0]; });
@@ -357,15 +404,15 @@
     render: function (id, subTab) {
       var a = Q.aluno(id);
       if (!a) return { titulo: 'Aluno não encontrado', back: '#/turma', body: '<p class="empty">Aluno não encontrado.</p>' };
-      if (tlFiltro.id !== id) tlFiltro = { id: id, f: 'todas', respTexto: '' };
+      if (tlFiltro.id !== id) tlFiltro = { id: id, ano: '', f: 'todas', respTexto: '' };
       var regs = Q.regsAluno(id);
-      var profs = {}; regs.forEach(function (r) { if (r.autora !== 'carla') profs[r.autora] = 1; });
-      var minha = a.turma === TURMA;
+      var regentes = new Set(a.hist.map(function (h) { return h.prof; }));
+      var minha = a.turma === turma();
       var aba = subTab === 'fechamento' ? 'fechamento' : (subTab === 'notas' ? 'notas' : 'visao');
       var fStatus = E.fechamento.get(a.id).status;
 
       var riscoPerfilHtml = E.risco && E.risco.renderBadgeProf ? E.risco.renderBadgeProf(a.id, 'perfil') : '';
-      var b = '<section class="card prof-card prof-card-col"><div class="prof-card-top">' + U.avatar(a, 'xl') + '<div class="pc-txt"><h2>' + U.esc(a.nome) + '</h2><p>' + (minha ? '4º ano B' : '4º ano A → <b>5º ano A em 2027</b>') + ' · ' + (a.desde < 2026 ? 'na escola desde ' + a.desde : 'chegou em 2026') + '</p>' +
+      var b = '<section class="card prof-card prof-card-col"><div class="prof-card-top">' + U.avatar(a, 'xl') + '<div class="pc-txt"><h2>' + U.esc(a.nome) + '</h2><p>' + U.esc(Q.turma(a.turma).nome) + ' · ' + (a.desde < 2026 ? 'na escola desde ' + a.desde : 'chegou em 2026') + '</p>' +
         '<p class="muted sm">Responsável: ' + U.esc(a.resp) + ' (' + a.respRel + ')</p></div></div>' + riscoPerfilHtml + '</section>';
 
       // Navegação interna do Perfil do Aluno em Grid 2x2 (Geral | Notas | Fechamento | Mural)
@@ -393,13 +440,11 @@
       }
 
       if (aba === 'fechamento') {
-        var sesProf = E.auth && E.auth.sessao ? E.auth.sessao() : null;
-        var nomeProf = (sesProf && sesProf.user && sesProf.user.nome) || 'Prof.ª Helena Duarte';
-        b += E.fechamentoUI.render(a.id, { role: 'professora', actorName: nomeProf, canEdit: minha });
+        b += E.fechamentoUI.render(a.id, { role: 'professora', actorName: docente().nome, canEdit: minha });
         return {
           titulo: U.esc(a.nome),
           sub: 'Fechamento & Dossiê · 2026',
-          back: '#/turma',
+          back: minha ? '#/turma' : '#/passagem/2027',
           body: b,
           explain: {
             passo: 'Interpretar',
@@ -410,12 +455,13 @@
         };
       }
 
-      b += '<div class="stat-row"><div><b>' + regs.length + '</b><span>registros</span></div><div><b>' + a.hist.length + '</b><span>' + (a.hist.length > 1 ? 'anos' : 'ano') + '</span></div><div><b>' + Object.keys(profs).length + '</b><span>professoras</span></div></div>';
+      b += '<div class="stat-row"><div><b>' + regs.length + '</b><span>registros</span></div><div><b>' + a.hist.length + '</b><span>' + (a.hist.length > 1 ? 'anos' : 'ano') + '</span></div><div><b>' + regentes.size + '</b><span>' + (regentes.size === 1 ? 'regente' : 'regentes') + '</span></div></div>';
       if (minha) {
         b += '<div class="qa qa-single"><a class="btn primary block" href="#/registrar/' + a.id + '" data-act="startFlow" data-id="' + a.id + '">' + U.icon('plus') + 'Registrar</a></div>';
       } else {
         b += '<div class="note-info">' + U.icon('eye') + '<span>Acesso de leitura liberado pela coordenação para a passagem de turma 2027.</span></div>';
       }
+      b += resumoPedagogico(a, regs, minha);
       b += ui.atencoesCard(a);
       if (minha) {
         var pa = Q.resumoPresencaAluno(a.id);
@@ -424,12 +470,11 @@
           b += '<section class="card pres-al-card"><div class="card-h"><h3>' + U.icon('calendar') + 'Frequência</h3><a class="link sm" href="#/presenca">Abrir chamada</a></div>' +
             '<div class="pres-al-top"><div><b class="' + (pct < 80 ? 't-att-txt' : '') + '">' + pct + '%</b><span class="muted sm"> em ' + U.plural(pa.dias, 'dia registrado', 'dias registrados') + '</span></div>' +
             '<span class="muted sm">' + pa.presentes + ' P · ' + pa.faltas + ' F · ' + pa.atrasos + ' A' + (pa.justificadas ? ' · ' + pa.justificadas + ' J' : '') + '</span></div>' +
-            '<div class="pres-hist">' + pa.hist.slice(0, 6).map(function (h) {
+            '<details class="pres-recent"><summary>Últimas chamadas</summary><div class="pres-hist">' + pa.hist.slice(0, 6).map(function (h) {
               return '<a class="ph-chip st-' + h.s + '" href="#/presenca/' + h.data + '" title="' + U.esc(E.PRES_STATUS[h.s].nome + (h.obs ? ' — ' + h.obs : '')) + '"><span>' + U.dataCurta(h.data) + '</span><b>' + h.s + '</b></a>';
-            }).join('') + '</div></section>';
+            }).join('') + '</div></details></section>';
         }
       }
-      b += ui.funcionaCard(a);
       var respsAl = Q.responsaveisDoAluno(a.id);
       var intsAl = Q.interacoesAluno(a.id);
       if (respsAl.length || intsAl.length) {
@@ -456,25 +501,41 @@
         }
         b += '</section>';
       }
-      b += '<section class="card"><div class="card-h"><h3>Evolução por dimensão</h3><span class="muted sm">por trimestre</span></div>' + E.charts.evolucaoAluno(a, regs) + '</section>';
-      b += '<h3 class="sec-title">Linha do tempo</h3>';
-      b += '<div id="tlFiltros">' + ui.filtros(regs, tlFiltro.f) + '</div>';
-      b += '<div id="tlList">' + ui.timelineLista(a, regs, tlFiltro.f) + '</div>';
+      b += '<section class="card"><div class="card-h"><h3>Evolução por dimensão</h3><span class="muted sm">por bimestre</span></div>' + E.charts.evolucaoAluno(a, regs) + '</section>';
+      var anos = new Set(a.hist.map(function (h) { return String(h.ano); }));
+      regs.forEach(function (r) { anos.add(r.data.slice(0, 4)); });
+      var filtrados = historicoAnual(regs);
+      b += '<h3 class="sec-title">Linha do tempo</h3><div class="perfil-anos" role="group" aria-label="Filtrar registros por ano">' +
+        [''].concat(Array.from(anos).sort().reverse()).map(function (ano) {
+          return '<button type="button" class="fchip" data-act="perfilAno" data-ano="' + ano +
+            '" aria-pressed="' + (ano === tlFiltro.ano) + '">' + (ano || 'Todos os anos') + '</button>';
+        }).join('') + '</div>';
+      b += '<div id="tlFiltros">' + ui.filtros(filtrados, tlFiltro.f) + '</div>';
+      b += '<div id="tlList" aria-live="polite">' + ui.timelineLista(a, filtrados, tlFiltro.f) + '</div>';
       return {
         titulo: U.esc(a.nome), sub: 'Perfil do aluno · ' + a.hist[0].ano + '–2026', back: minha ? '#/turma' : '#/passagem/2027', body: b,
-        explain: { passo: 'Preservar', hip: ['H2', 'o histórico preservado é útil quando o aluno muda de turma e de professora.'], titulo: 'Perfil do aluno e abas internas', texto: 'Tudo do aluno fica concentrado aqui: <b>Visão geral</b> (linha do tempo, frequência e interações da família), <b>Fechamento</b> (edição e publicação do 3º trimestre) e <b>Mural</b> privado.' }
+        explain: { passo: 'Preservar', hip: ['H2', 'o histórico preservado é útil quando o aluno muda de turma e de professora.'], titulo: 'Perfil do aluno e abas internas', texto: 'Tudo do aluno fica concentrado aqui: <b>Visão geral</b> (linha do tempo, frequência e interações da família), <b>Fechamento</b> (edição e publicação do 4º bimestre) e <b>Mural</b> privado.' }
       };
     },
     on: Object.assign({
+      perfilFinal: function () {
+        E.fechamentoUI.selecionarBimestre(tlFiltro.id, 'professora', 'FINAL');
+      },
+      perfilAno: function (el) {
+        tlFiltro.ano = el.getAttribute('data-ano');
+        el.parentNode.querySelectorAll('button').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(el === btn));
+        });
+        atualizarHistorico();
+      },
       filtro: function (el) {
         tlFiltro.f = el.getAttribute('data-f');
-        var a = Q.aluno(tlFiltro.id), regs = Q.regsAluno(a.id);
-        document.getElementById('tlFiltros').innerHTML = ui.filtros(regs, tlFiltro.f);
-        document.getElementById('tlList').innerHTML = ui.timelineLista(a, regs, tlFiltro.f);
+        atualizarHistorico();
+        document.querySelector('#tlFiltros [aria-pressed="true"]').focus({ preventScroll: true });
       },
       startFlow: function (el) { E.reg.start(el.getAttribute('data-id')); },
       profRespEnviar: function () {
-        var r = E.auth.enviarDaEscola(tlFiltro.id, 'mensagem', null, tlFiltro.respTexto, 'helena');
+        var r = E.auth.enviarDaEscola(tlFiltro.id, 'mensagem', null, tlFiltro.respTexto, docente().id);
         if (!r.ok) { E.app.toast(U.icon('alert') + ' Escreva uma mensagem para enviar.'); return; }
         tlFiltro.respTexto = '';
         E.app.toast(U.icon('check') + ' Mensagem enviada aos responsáveis vinculados.');
@@ -487,22 +548,37 @@
   };
 
   /* ================= 6. Passagem de turma ================= */
-  function dossieDe(id) { return S.dossies2027[id]; }
+  var transicao = E.fechamento;
+  function dossieDe(id) { return transicao.getDossie(id); }
+  function pronto(d) { return d.ciclo_status !== 'em_preparacao'; }
+  function linhas(texto) { return texto.split('\n').map(function (v) { return v.trim(); }).filter(Boolean); }
+  function cuidados(d) { return d.saude.trim() && !/^nenhum cuidado/i.test(d.saude.trim()); }
+  function recebimento() {
+    var origem = transicao.turmaRecebida(docente().id);
+    var todos = Q.alunosTurma(origem);
+    var itens = todos.map(function (a) { return { aluno: a, d: dossieDe(a.id) }; })
+      .filter(function (x) { return pronto(x.d); });
+    return {
+      meta: transicao.transicaoTurma(origem), itens: itens,
+      pendentes: todos.length - itens.length,
+      lidos: itens.filter(function (x) { return x.d.ciclo_status === 'recebido'; }).length,
+      saude: itens.filter(function (x) { return cuidados(x.d); })
+    };
+  }
+
   V.passagem = {
     perfil: 'prof', tab: 'passagem',
     render: function () {
-      var al4B = Q.alunosTurma(TURMA), al5A = Q.alunosTurma('4A');
-      var prontos = al4B.filter(function (a) { return Q.dossiePrep(a.id).status === 'pronto'; }).length;
-      var lidos = al5A.filter(function (a) { return st().lidos2027[a.id]; }).length;
-      var saude = al5A.filter(function (a) { return dossieDe(a.id).saude; }).length;
-      var b = '<p class="lead">O histórico não se perde na troca de turma: quem entrega prepara o dossiê; quem recebe lê antes do primeiro dia de aula.</p>';
-      b += '<a class="pcard" href="#/passagem/preparar"><div class="pc-ic out">' + U.icon('send') + '</div><div class="pc-body"><span class="kicker">Entregar · 4º ano B → 2027</span><b>Preparar dossiês da minha turma</b><small>Rascunhos gerados a partir de 3 anos de registros. A Prof.ª Patrícia Nunes assume esta turma no 5º ano B.</small>' +
-        E.charts.barra(prontos / al4B.length, 'teal') + '<small><b>' + prontos + ' de ' + al4B.length + '</b> dossiês prontos · prazo 18/12</small></div>' + U.icon('chev', 'chev') + '</a>';
-      b += '<a class="pcard" href="#/passagem/2027"><div class="pc-ic in">' + U.icon('inbox') + '</div><div class="pc-body"><span class="kicker">Receber · 2027</span><b>Minha turma de 2027 — 5º ano A</b><small>24 dossiês preparados pela Prof.ª Patrícia Nunes (atual 4º ano A).</small>' +
-        '<div class="chips wrap"><span class="mini-chip sens">' + U.icon('cross', 'ic-xs') + saude + ' com cuidados de saúde</span><span class="mini-chip">' + lidos + ' de ' + al5A.length + ' lidos</span></div></div>' + U.icon('chev', 'chev') + '</a>';
+      var al = Q.alunosTurma(turma()), envio = transicao.transicaoTurma(turma()), rec = recebimento();
+      var prontos = al.filter(function (a) { return pronto(dossieDe(a.id)); }).length;
+      var b = '<p class="lead">Prepare a passagem da turma atual e confira os dossiês que você receberá para 2027.</p>';
+      b += '<a class="pcard" href="#/passagem/preparar"><div class="pc-ic out">' + U.icon('send') + '</div><div class="pc-body"><span class="kicker">Entregar · ' + U.esc(envio.origemTurma) + '</span><b>Preparar dossiês da minha turma</b><small>' + U.esc(envio.profRecebe) + ' assume o ' + U.esc(envio.destinoTurma) + '.</small>' +
+        E.charts.barra(prontos / al.length, 'teal') + '<small><b>' + prontos + ' de ' + al.length + '</b> dossiês prontos</small></div>' + U.icon('chev', 'chev') + '</a>';
+      b += '<a class="pcard" href="#/passagem/2027"><div class="pc-ic in">' + U.icon('inbox') + '</div><div class="pc-body"><span class="kicker">Receber · 2027</span><b>Minha turma · ' + U.esc(rec.meta.destinoTurma) + '</b><small>' + U.esc(rec.meta.profEntrega) + ' · ' + U.esc(rec.meta.origemTurma) + '</small>' +
+        '<div class="chips wrap"><span class="mini-chip sens">' + U.icon('cross', 'ic-xs') + rec.saude.length + ' com cuidados de saúde</span><span class="mini-chip">' + rec.lidos + ' de ' + rec.itens.length + ' lidos</span></div></div>' + U.icon('chev', 'chev') + '</a>';
       return {
         titulo: 'Passagem de turma', sub: 'Fim de 2026 → início de 2027', body: b,
-        explain: { passo: 'Interpretar', hip: ['H2', 'o histórico preservado é útil na troca de turma.'], titulo: 'Passagem de turma', texto: 'Hoje a passagem é “conversa de corredor”. No e-DUC, a professora que entrega revisa um dossiê pronto e a que recebe sabe, antes do 1º dia, o que funciona com cada aluno, as atenções e as pendências.' }
+        explain: { passo: 'Interpretar', titulo: 'Passagem de turma', texto: 'O dossiê do fechamento anual acompanha o estudante até a próxima professora. A regente de destino confirma a leitura após a consolidação.' }
       };
     }
   };
@@ -510,87 +586,94 @@
   V.prepLista = {
     perfil: 'prof', tab: 'passagem',
     render: function () {
-      var al = Q.alunosTurma(TURMA);
-      var prontos = al.filter(function (a) { return Q.dossiePrep(a.id).status === 'pronto'; }).length;
-      var b = '<section class="card sum"><div class="sum-row"><div><div class="kpi">' + prontos + '<span class="kpi-of">/' + al.length + '</span></div><div class="kpi-lbl">dossiês prontos</div></div><div class="sum-side">Para: <b>Prof.ª Patrícia Nunes</b><br><span class="muted">5º ano B · 2027</span></div></div>' + E.charts.barra(prontos / al.length, 'teal') + '</section>';
-      b += '<p class="lead sm">Cada rascunho já vem preenchido com o que os registros mostram. Revise, complete e marque como pronto.</p><ul class="alist">';
+      var al = Q.alunosTurma(turma()), envio = transicao.transicaoTurma(turma());
+      var prontos = al.filter(function (a) { return pronto(dossieDe(a.id)); }).length;
+      var b = '<section class="card sum"><div class="sum-row"><div><div class="kpi">' + prontos + '<span class="kpi-of">/' + al.length + '</span></div><div class="kpi-lbl">dossiês prontos</div></div><div class="sum-side">Para <b>' + U.esc(envio.profRecebe) + '</b><br><span class="muted">' + U.esc(envio.destinoTurma) + '</span></div></div>' + E.charts.barra(prontos / al.length, 'teal') + '</section>';
+      b += '<p class="lead sm">Revise cada rascunho antes de liberar a leitura para a próxima regente.</p><ul class="alist">';
       al.forEach(function (a) {
-        var d = Q.dossiePrep(a.id), n = Q.regsAluno(a.id).length;
-        b += '<li class="arow"><a class="arow-main" href="#/passagem/preparar/' + a.id + '">' + U.avatar(a) + '<span class="arow-txt"><b>' + U.esc(a.nome) + '</b><small>' + U.plural(n, 'registro', 'registros') + ' desde ' + a.desde + (a.atencoes.length ? ' · <span class="t-sens-txt">saúde</span>' : '') + '</small></span>' + ui.status(d.status) + U.icon('chev', 'chev') + '</a></li>';
+        var d = dossieDe(a.id), n = Q.regsAluno(a.id).length;
+        var status = d.ciclo_status === 'recebido' ? 'lido' : (pronto(d) ? 'pronto' : 'rascunho');
+        b += '<li class="arow"><a class="arow-main" href="#/passagem/preparar/' + a.id + '">' + U.avatar(a) + '<span class="arow-txt"><b>' + U.esc(a.nome) + '</b><small>' + U.plural(n, 'registro', 'registros') + ' desde ' + a.desde + '</small></span>' + ui.status(status) + U.icon('chev', 'chev') + '</a></li>';
       });
-      b += '</ul>';
       return {
-        titulo: 'Preparar dossiês', sub: '4º ano B → 2027', back: '#/passagem', body: b,
-        explain: { passo: 'Interpretar', hip: ['H2', 'o histórico preservado é útil na troca de turma.'], titulo: 'Preparar o dossiê da turma', texto: 'A professora que entrega a turma não escreve do zero: o rascunho reúne o que funciona, as atenções e as pendências que aparecem nos registros. Abra o do <b>Lucas</b>.' }
+        titulo: 'Preparar dossiês', sub: nomeTurma() + ' → 2027', back: '#/passagem', body: b + '</ul>',
+        explain: { passo: 'Interpretar', titulo: 'Dossiês da turma', texto: 'Cada aluno tem um dossiê compartilhado com o fechamento anual. Um dossiê lido já foi confirmado pela regente de destino.' }
       };
     }
   };
+
+  function concluirAcao(res, mensagem) {
+    E.app.toast(U.icon(res.ok ? 'check' : 'alert') + ' ' + U.esc(res.ok ? mensagem : res.erro));
+    if (res.ok) E.app.render({ keepScroll: true });
+  }
+  function regente() { return { role: 'professora', nome: docente().nome }; }
 
   V.prepAluno = {
     perfil: 'prof', tab: 'passagem',
     render: function (id) {
       var a = Q.aluno(id);
-      if (!a) return { titulo: '—', back: '#/passagem/preparar', body: '' };
-      var d = Q.dossiePrep(id), r = E.sintese.dossieRascunho(id);
-      var v = function (k, arr) { return d[k] != null ? d[k] : (Array.isArray(arr) ? arr.join('\n') : (arr || '')); };
-      var pronto = d.status === 'pronto';
-      var b = '<div class="rf-aluno">' + U.avatar(a, 'lg') + '<div><b>' + U.esc(a.nome) + '</b><small>Dossiê para o 5º ano B (2027)</small></div>' + ui.status(d.status) + '</div>';
-      b += '<p class="src">' + U.icon('spark', 'ic-xs') + ' Rascunho gerado a partir de <b>' + r.fontes.n + ' registros</b> (' + r.fontes.anos.join(', ') + ') de ' + U.plural(r.fontes.profs, 'professora', 'professoras') + '. Revise e complete.</p>';
-      function campo(k, rot, cls, val, rows) {
-        return '<section class="card dz ' + cls + '"><label class="dz-h" for="dz_' + k + '">' + rot + '</label><textarea class="autogrow" id="dz_' + k + '" data-in="dz" data-k="' + k + '" rows="' + (rows || 4) + '" ' + (pronto ? 'readonly' : '') + '>' + U.esc(val) + '</textarea></section>';
+      if (!a || a.turma !== turma()) return { titulo: 'Dossiê indisponível', back: '#/passagem/preparar', body: '' };
+      var d = dossieDe(id), fechado = pronto(d);
+      var b = '<div class="rf-aluno">' + U.avatar(a, 'lg') + '<div><b>' + U.esc(a.nome) + '</b><small>Dossiê para o ' + U.esc(d.meta.destinoTurma) + '</small></div>' + ui.status(fechado ? 'pronto' : 'rascunho') + '</div>';
+      b += '<p class="src">' + U.icon('spark', 'ic-xs') + ' Histórico de <b>' + U.plural(d.fontes.n, 'registro', 'registros') + '</b> (' + d.fontes.anos.join(', ') + ').</p>';
+      function campo(k, rot, cls, rows) {
+        return '<section class="card dz ' + cls + '"><label class="dz-h" for="dz_' + k + '">' + rot + '</label><textarea class="autogrow" id="dz_' + k + '" data-in="dz" data-k="' + k + '" rows="' + rows + '" ' + (fechado ? 'readonly' : '') + '>' + U.esc(d[k]) + '</textarea></section>';
       }
-      b += campo('resumo', 'Resumo da trajetória', '', v('resumo', r.resumo), 3);
-      b += campo('funciona', U.icon('check', 'ic-xs') + 'O que funciona', 'ok', v('funciona', r.funciona), 5);
-      b += campo('atencoes', U.icon('alert', 'ic-xs') + 'Pontos de atenção', 'att', v('atencoes', r.atencoes), 4);
-      b += campo('pendencias', U.icon('clip', 'ic-xs') + 'Pendências para 2027', 'pend', v('pendencias', r.pendencias), 4);
-      b += campo('saude', U.icon('lock', 'ic-xs') + 'Saúde e cuidados <span class="sens">dado sensível</span>', 'sau', v('saude', r.saude || 'Nenhum cuidado de saúde registrado.'), 3);
-      b += '<p class="hint">Uma linha por item. A linha do tempo completa segue junto com o dossiê.</p>';
-      if (pronto) b += '<div class="banner ok">' + U.icon('check') + '<span>Dossiê pronto para a Prof.ª Patrícia Nunes.</span><button type="button" class="link sm" data-act="editarDz">Editar</button></div>';
-      else b += '<button type="button" class="btn primary block" data-act="prontoDz">' + U.icon('check') + 'Marcar como pronto</button>';
+      b += campo('resumo', 'Resumo da trajetória', '', 3);
+      b += campo('funciona', U.icon('check', 'ic-xs') + 'O que funciona', 'ok', 5);
+      b += campo('atencoes', U.icon('alert', 'ic-xs') + 'Pontos de atenção', 'att', 4);
+      b += campo('pendencias', U.icon('clip', 'ic-xs') + 'Pendências para 2027', 'pend', 4);
+      b += campo('saude', U.icon('lock', 'ic-xs') + 'Saúde e cuidados <span class="sens">dado sensível</span>', 'sau', 3);
+      if (fechado) {
+        var estado = d.ciclo_status === 'recebido' ? 'Recebimento confirmado por ' : 'Pronto para ';
+        b += '<div class="banner ok">' + U.icon('check') + '<span>' + estado + U.esc(d.meta.profRecebe) + '.</span><button type="button" class="link sm" data-act="editarDz">Reabrir</button></div>';
+      } else {
+        b += '<p class="hint">O rascunho é salvo nesta sessão. Marcar como pronto libera o dossiê para ' + U.esc(d.meta.profRecebe) + '.</p>';
+        b += '<button type="button" class="btn primary block" data-act="prontoDz">' + U.icon('check') + 'Marcar como pronto</button>';
+      }
       b += '<a class="btn ghost block" href="#/aluno/' + a.id + '">' + U.icon('timeline') + 'Ver linha do tempo</a>';
       return {
         titulo: 'Dossiê de passagem', sub: U.esc(a.nome), back: '#/passagem/preparar', body: b,
-        explain: { passo: 'Interpretar', hip: ['H2', 'o histórico preservado é útil na troca de turma.'], titulo: 'Dossiê de passagem (entregar)', texto: 'O rascunho vem dos registros de três anos e de três professoras. A professora ajusta o que achar necessário. Cuidados de saúde aparecem destacados como dado sensível.' }
+        explain: { passo: 'Interpretar', titulo: 'Dossiê de passagem', texto: 'Revise as estratégias e os próximos passos antes da entrega. Ao reabrir, a versão revisada precisará de nova confirmação.' }
       };
     },
     on: {
       prontoDz: function () {
-        var id = E.app.params[0], r = E.sintese.dossieRascunho(id);
-        var d = st().dossiesPrep[id] = st().dossiesPrep[id] || {};
-        document.querySelectorAll('[data-in="dz"]').forEach(function (t) { d[t.getAttribute('data-k')] = t.value; });
-        d.status = 'pronto'; d.data = S.HOJE; save();
-        E.app.toast(U.icon('check') + ' Dossiê de ' + U.primeiro(Q.aluno(id).nome) + ' pronto.');
-        E.app.render({ keepScroll: true });
+        var dados = {};
+        document.querySelectorAll('[data-in="dz"]').forEach(function (t) { dados[t.dataset.k] = t.value; });
+        concluirAcao(transicao.consolidarDossie(E.app.params[0], dados, regente()), 'Dossiê pronto.');
       },
-      editarDz: function () { var d = st().dossiesPrep[E.app.params[0]]; d.status = 'rascunho'; save(); E.app.render({ keepScroll: true }); }
+      editarDz: function () { concluirAcao(transicao.reabrirDossie(E.app.params[0], regente()), 'Dossiê reaberto.'); }
     },
     input: {
-      dz: function (el) { var id = E.app.params[0]; var d = st().dossiesPrep[id] = st().dossiesPrep[id] || { status: 'rascunho' }; d[el.getAttribute('data-k')] = el.value; save(); }
+      dz: function (el) {
+        var dados = {};
+        dados[el.dataset.k] = el.value;
+        var res = transicao.salvarDossie(E.app.params[0], dados, regente());
+        if (!res.ok) concluirAcao(res);
+      }
     }
   };
 
   V.turma2027 = {
     perfil: 'prof', tab: 'passagem',
     render: function () {
-      var al = Q.alunosTurma('4A');
-      var saude = al.filter(function (a) { return dossieDe(a.id).saude; });
-      var att = al.filter(function (a) { return dossieDe(a.id).atencoes.length; });
-      var pend = al.filter(function (a) { return dossieDe(a.id).pendencias.length; });
-      var lidos = al.filter(function (a) { return st().lidos2027[a.id]; }).length;
+      var rec = recebimento();
+      var att = rec.itens.filter(function (x) { return linhas(x.d.atencoes).length; });
+      var pend = rec.itens.filter(function (x) { return linhas(x.d.pendencias).length; });
       var b = '<section class="card brief"><div class="card-h"><h3>Antes do primeiro dia de aula</h3></div><div class="brief-grid">' +
-        '<div class="bg-sau"><b>' + saude.length + '</b><span>com cuidados de saúde</span></div><div class="bg-att"><b>' + att.length + '</b><span>com pontos de atenção</span></div><div class="bg-pend"><b>' + pend.length + '</b><span>com pendências</span></div></div>' +
-        '<p class="muted sm">Saúde: ' + saude.map(function (a) { return a.nome; }).join(', ') + '.</p></section>';
-      b += '<div class="row-between"><h3 class="sec-title">24 alunos · dossiês da Prof.ª Patrícia Nunes</h3><span class="muted sm">' + lidos + '/24 lidos</span></div><ul class="alist">';
-      al.forEach(function (a) {
-        var d = dossieDe(a.id), lido = st().lidos2027[a.id];
-        var tags = (d.saude ? '<span class="mini-badge sens" title="Cuidados de saúde">' + U.icon('cross', 'ic-xs') + '</span>' : '') + (d.atencoes.length ? '<span class="mini-badge att" title="Pontos de atenção">' + U.icon('alert', 'ic-xs') + '</span>' : '');
-        var resumo = d.resumo || d.funciona[0];
+        '<div class="bg-sau"><b>' + rec.saude.length + '</b><span>com cuidados de saúde</span></div><div class="bg-att"><b>' + att.length + '</b><span>com pontos de atenção</span></div><div class="bg-pend"><b>' + pend.length + '</b><span>com pendências</span></div></div>';
+      if (rec.pendentes) b += '<p class="muted sm">Aguardando consolidação de ' + U.plural(rec.pendentes, 'dossiê', 'dossiês') + ' da turma.</p>';
+      b += '</section><div class="row-between"><h3 class="sec-title">Dossiês de ' + U.esc(rec.meta.profEntrega) + '</h3><span class="muted sm">' + rec.lidos + '/' + rec.itens.length + ' lidos</span></div><ul class="alist">';
+      rec.itens.forEach(function (x) {
+        var a = x.aluno, d = x.d, lido = d.ciclo_status === 'recebido';
+        var tags = (cuidados(d) ? '<span class="mini-badge sens" title="Cuidados de saúde">' + U.icon('cross', 'ic-xs') + '</span>' : '') + (linhas(d.atencoes).length ? '<span class="mini-badge att" title="Pontos de atenção">' + U.icon('alert', 'ic-xs') + '</span>' : '');
+        var resumo = d.resumo || linhas(d.funciona)[0] || 'Consultar dossiê';
         b += '<li class="arow"><a class="arow-main" href="#/dossie/' + a.id + '">' + U.avatar(a) + '<span class="arow-txt"><b>' + U.esc(a.nome) + '</b><small class="clamp">' + U.esc(resumo) + '</small></span>' + tags + (lido ? '<span class="lido" title="Lido">' + U.icon('check', 'ic-xs') + '</span>' : '<span class="nao-lido" title="Não lido"></span>') + '</a></li>';
       });
-      b += '</ul>';
       return {
-        titulo: 'Minha turma de 2027', sub: '5º ano A · vindos do 4º ano A', back: '#/passagem', body: b,
-        explain: { passo: 'Interpretar', hip: ['H2', 'o histórico preservado é útil na troca de turma.'], titulo: 'Receber a turma de 2027', texto: 'A dor principal do projeto, resolvida pelo lado de quem recebe: em dezembro a professora já sabe quem precisa de cuidados de saúde, quem pede atenção e o que funciona com cada um. Veja o <b>Theo</b> (diabetes) e a <b>Mariana</b>.' }
+        titulo: 'Minha turma de 2027', sub: rec.meta.destinoTurma + ' · origem ' + rec.meta.origemTurma, back: '#/passagem', body: b + '</ul>',
+        explain: { passo: 'Interpretar', titulo: 'Receber a turma de 2027', texto: 'A lista mostra somente os dossiês consolidados para a próxima regente. Confirme a leitura de cada um.' }
       };
     }
   };
@@ -598,16 +681,18 @@
   V.dossie = {
     perfil: 'prof', tab: 'passagem',
     render: function (id) {
-      var a = Q.aluno(id), d = dossieDe(id);
-      if (!a || !d) return { titulo: '—', back: '#/passagem/2027', body: '' };
+      var a = Q.aluno(id), d = a && dossieDe(id);
+      if (!d || !d.meta.isRecebimentoProfAtual || !pronto(d)) {
+        return { titulo: 'Dossiê indisponível', back: '#/passagem/2027', body: '<p class="empty">Confira os dossiês já liberados para a sua turma de 2027.</p>' };
+      }
       var regs = Q.regsAluno(id);
-      var lido = st().lidos2027[id];
-      var b = '<section class="card prof-card">' + U.avatar(a, 'xl') + '<div class="pc-txt"><h2>' + U.esc(a.nome) + '</h2><p>5º ano A em 2027 · vem do 4º ano A</p><p class="muted sm">Preparado por Prof.ª Patrícia Nunes em 27/11/2026</p></div></section>';
+      var lido = d.ciclo_status === 'recebido';
+      var b = '<section class="card prof-card">' + U.avatar(a, 'xl') + '<div class="pc-txt"><h2>' + U.esc(a.nome) + '</h2><p>' + U.esc(d.meta.origemTurma) + ' → ' + U.esc(d.meta.destinoTurma) + '</p><p class="muted sm">Preparado por ' + U.esc(d.consolidado_por) + (d.consolidado_em ? ' em ' + U.dataBR(d.consolidado_em) : '') + '</p></div></section>';
       if (d.resumo) b += '<p class="dz-resumo">' + U.esc(d.resumo) + '</p>';
-      if (d.saude) b += '<section class="card dz-read sau"><h3>' + U.icon('lock', 'ic-xs') + 'Saúde e cuidados <span class="sens">dado sensível</span></h3><p>' + U.esc(d.saude) + '</p></section>';
-      b += '<section class="card dz-read ok"><h3>' + U.icon('check', 'ic-xs') + 'O que funciona</h3>' + ui.lista(d.funciona) + '</section>';
-      b += '<section class="card dz-read att"><h3>' + U.icon('alert', 'ic-xs') + 'Pontos de atenção</h3>' + ui.lista(d.atencoes, 'Sem pontos de atenção registrados.') + '</section>';
-      b += '<section class="card dz-read pend"><h3>' + U.icon('clip', 'ic-xs') + 'Pendências</h3>' + ui.lista(d.pendencias, 'Sem pendências.') + '</section>';
+      if (cuidados(d)) b += '<section class="card dz-read sau"><h3>' + U.icon('lock', 'ic-xs') + 'Saúde e cuidados <span class="sens">dado sensível</span></h3><p>' + U.esc(d.saude) + '</p></section>';
+      b += '<section class="card dz-read ok"><h3>' + U.icon('check', 'ic-xs') + 'O que funciona</h3>' + ui.lista(linhas(d.funciona)) + '</section>';
+      b += '<section class="card dz-read att"><h3>' + U.icon('alert', 'ic-xs') + 'Pontos de atenção</h3>' + ui.lista(linhas(d.atencoes), 'Sem pontos de atenção registrados.') + '</section>';
+      b += '<section class="card dz-read pend"><h3>' + U.icon('clip', 'ic-xs') + 'Pendências</h3>' + ui.lista(linhas(d.pendencias), 'Sem pendências.') + '</section>';
       b += '<section class="card"><div class="card-h"><h3>Trajetória</h3><span class="muted sm">' + U.plural(regs.length, 'registro', 'registros') + ' desde ' + a.hist[0].ano + '</span></div>';
       b += '<ul class="traj">' + a.hist.map(function (h) {
         var n = regs.filter(function (r) { return +r.data.slice(0, 4) === h.ano; }).length;
@@ -624,11 +709,7 @@
     },
     on: {
       lido: function () {
-        var id = E.app.params[0];
-        st().lidos2027[id] = true;
-        E.store.logAcesso('Leu o dossiê de passagem', Q.aluno(id).nome, !!dossieDe(id).saude, 'Prof.ª Helena Duarte', 'Professora');
-        E.app.toast(U.icon('check') + ' Dossiê marcado como lido.');
-        E.app.render({ keepScroll: true });
+        concluirAcao(transicao.receberDossie(E.app.params[0]), 'Recebimento confirmado.');
       }
     }
   };
@@ -645,7 +726,7 @@
   };
   function presDraft(iso) {
     if (!presUI.drafts[iso]) {
-      var d = Q.presencaDia(iso);
+      var d = Q.presencaDia(iso, turma());
       presUI.drafts[iso] = U.clone(d.registros || {});
     }
     return presUI.drafts[iso];
@@ -679,29 +760,27 @@
   V.presenca = {
     perfil: 'prof', tab: 'presenca',
     render: function (dataParam) {
-      if (dataParam) presUI.data = dataParam;
-      var iso = presUI.data || S.HOJE;
-      var alunos = Q.alunosTurma(TURMA);
-      var diaSalvo = Q.presencaDia(iso);
+      var iso = dataParam && dataParam <= S.HOJE && !isNaN(Date.parse(dataParam)) &&
+        U.parse(dataParam).getDate() === Number(dataParam.slice(-2)) ? dataParam : S.HOJE;
+      presUI.data = iso;
+      var alunos = Q.alunosTurma(turma());
+      var diaSalvo = Q.presencaDia(iso, turma());
       var cnt = presCounts(iso, alunos);
       var dirty = !!presUI.dirty[iso];
-      var dias = Q.diasPresenca();
-      if (dias.indexOf(iso) < 0) dias = dias.concat([iso]).sort();
-
-      var b = '';
-      // Seletor de data (chips da semana + seletor livre)
-      b += '<div class="pres-dates"><div class="chips scroll-x" role="group" aria-label="Escolher data da chamada">';
+      var dias = Q.diasPresenca(turma());
+      var hoje = iso === S.HOJE;
+      var b = '<details class="pres-dates"><summary>' + U.icon('calendar') +
+        '<span><small>' + (hoje ? 'Hoje' : 'Chamada anterior') + '</small><b>' + U.diaMes(iso) + '</b></span>' +
+        '<strong>Alterar data</strong></summary>' +
+        '<label class="lbl">Escolha uma data<input class="inp" type="date" value="' + iso + '" max="' + S.HOJE + '" data-chg="presPick"></label>' +
+        '<div class="chips" role="group" aria-label="Hoje e chamadas registradas">';
       dias.forEach(function (d) {
-        var info = Q.presencaDia(d);
         var isHoje = d === S.HOJE;
-        var dt = U.parse(d);
-        var ds = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][dt.getDay()];
-        b += '<button type="button" class="pday' + (d === iso ? ' on' : '') + (info.salva ? ' saved' : '') + '" data-act="presDia" data-d="' + d + '" aria-pressed="' + (d === iso) + '">' +
-          '<small>' + (isHoje ? 'hoje' : ds) + '</small><b>' + U.dataCurta(d) + '</b>' +
-          '<i class="pday-dot" title="' + (info.salva ? 'Chamada salva' : 'Chamada pendente') + '"></i></button>';
+        b += '<button type="button" class="pday' + (d === iso ? ' on' : '') + '" data-act="presDia" data-d="' + d + '" aria-pressed="' + (d === iso) + '" aria-label="' + U.dataLonga(d) + '">' +
+          '<b>' + (isHoje ? 'Hoje' : U.dataDia(d)) + '</b></button>';
       });
-      b += '<label class="pday pday-pick" title="Escolher outra data">' + U.icon('calendar', 'ic-xs') + '<small>outra</small><input type="date" value="' + iso + '" data-chg="presPick" aria-label="Escolher outra data"></label>';
-      b += '</div></div>';
+      b += '</div></details>';
+      if (!hoje) b += '<a class="pres-return" href="#/presenca">Voltar para hoje</a>';
 
       // Cartão resumo do dia
       var pct = Math.round(cnt.taxa * 100);
@@ -709,15 +788,16 @@
         ? '<span class="status s-rev">Alterado</span>'
         : (diaSalvo.salva ? '<span class="status s-ok">Salva' + (diaSalvo.hora ? ' · ' + diaSalvo.hora : '') + '</span>' : '<span class="status s-pend">Pendente</span>');
       b += '<section class="card sum pres-sum">';
-      b += '<div class="sum-row"><div><div class="kpi">' + cnt.p + '<span class="kpi-of">/' + cnt.total + '</span></div><div class="kpi-lbl">presentes · ' + U.dataDia(iso) + '</div></div>' +
+      b += '<div class="sum-row"><div><div class="kpi">' + cnt.p + '<span class="kpi-of">/' + cnt.total + '</span></div><div class="kpi-lbl">presentes</div></div>' +
         '<div class="sum-side">' + stBadge + '<div class="muted sm" style="margin-top:4px">' + pct + '% de frequência</div></div></div>';
       b += E.charts.barra(cnt.taxa, cnt.taxa < 0.85 ? 'amber' : 'teal');
-      b += '<div class="pres-kpis">' +
+      if (cnt.exc) b += '<div class="pres-kpis">' +
         '<span class="pk st-P"><b>' + cnt.p + '</b> presentes</span>' +
         '<span class="pk st-F"><b>' + cnt.f + '</b> ' + (cnt.f === 1 ? 'falta' : 'faltas') + '</span>' +
         '<span class="pk st-A"><b>' + cnt.a + '</b> ' + (cnt.a === 1 ? 'atraso' : 'atrasos') + '</span>' +
         '<span class="pk st-J"><b>' + cnt.j + '</b> ' + (cnt.j === 1 ? 'justif.' : 'justif.') + '</span>' +
-        '</div></section>';
+        '</div>';
+      b += '</section>';
 
       // Busca, filtro e ação rápida "todos presentes"
       b += '<div class="search">' + U.icon('search') + '<input type="search" data-in="presBusca" placeholder="Buscar aluno na chamada" aria-label="Buscar aluno na chamada" value="' + U.esc(presUI.busca) + '"></div>';
@@ -767,13 +847,13 @@
           (cnt.a ? U.plural(cnt.a, 'atraso', 'atrasos') : '') +
           (cnt.a && cnt.j ? ' · ' : '') +
           (cnt.j ? U.plural(cnt.j, 'justificada', 'justificadas') : '')
-        : 'Todos os ' + cnt.total + ' alunos presentes';
+        : 'Todos presentes';
       var btnTxt = diaSalvo.salva ? (dirty ? 'Salvar alterações' : 'Chamada salva') : 'Salvar chamada';
-      b += '<div class="sticky-save"><div><b>' + cnt.p + ' de ' + cnt.total + ' presentes</b><small>' + resumoBarra + '</small></div>' +
+      b += '<div class="sticky-save pres-save"><div><b>' + (hoje ? 'Hoje' : U.dataDia(iso)) + '</b><small>' + resumoBarra + '</small></div>' +
         '<button type="button" class="btn primary" data-act="salvarPres">' + U.icon('check') + btnTxt + '</button></div>';
 
       return {
-        titulo: 'Presença', sub: '4º ano B · ' + U.dataDia(iso), body: b, bodyClass: 'has-sticky',
+        titulo: 'Presença', sub: nomeTurma(), body: b, bodyClass: 'has-sticky',
         explain: {
           passo: 'Registrar',
           hip: ['H1 (crítica)', 'a chamada cabe no início da aula quando todos começam presentes e a professora toca apenas nas exceções.'],
@@ -790,6 +870,10 @@
       },
       presPick: function (el) {
         if (!el.value) return;
+        if (el.value > S.HOJE) {
+          el.value = presUI.data;
+          return E.app.toast('Selecione hoje ou uma data anterior.');
+        }
         presUI.data = el.value;
         E.app.go('#/presenca/' + presUI.data);
       },
@@ -831,7 +915,7 @@
       },
       salvarPres: function () {
         var iso = presUI.data || S.HOJE;
-        var alunos = Q.alunosTurma(TURMA);
+        var alunos = Q.alunosTurma(turma());
         var dr = presDraft(iso);
         var limpo = {};
         Object.keys(dr).forEach(function (id) {
@@ -839,8 +923,9 @@
             limpo[id] = { s: dr[id].s, obs: (dr[id].obs || '').trim() };
           }
         });
-        st().presencas = st().presencas || {};
-        st().presencas[iso] = { salva: true, hora: U.agoraHora(), registros: limpo };
+        if (iso > S.HOJE) return E.app.toast('Escolha um dia até ' + U.dataBR(S.HOJE) + '.');
+        LS = null;
+        Q.chamadas(turma())[iso] = { salva: true, autora: docente().id, hora: U.agoraHora(), registros: limpo };
         presUI.drafts[iso] = U.clone(limpo);
         presUI.dirty[iso] = false;
         save();

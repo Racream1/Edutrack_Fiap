@@ -116,19 +116,7 @@
       ht += '</optgroup>';
       return ht;
     }
-    var al4B = Q.alunosTurma('4B');
-    var al4A = Q.alunosTurma('4A');
-    var h = '<optgroup label="4º ano B · Prof.ª Helena Duarte">';
-    al4B.forEach(function (a) {
-      h += '<option value="' + a.id + '"' + (a.id === selecionado ? ' selected' : '') + '>' + U.esc(a.nome) + ' (4º B)</option>';
-    });
-    h += '</optgroup>';
-    h += '<optgroup label="4º ano A · Prof.ª Patrícia Moura">';
-    al4A.forEach(function (a) {
-      h += '<option value="' + a.id + '"' + (a.id === selecionado ? ' selected' : '') + '>' + U.esc(a.nome) + ' (4º A)</option>';
-    });
-    h += '</optgroup>';
-    return h;
+    return ['4B','4A'].map(tid => opcoesAlunos('professora', selecionado, tid)).join('');
   }
 
   /* ---------- Componente 1: Formulário Adaptável de Criação de Post ---------- */
@@ -169,7 +157,7 @@
           (respsAlvo.length ? ' (' + respsAlvo.map(function (x) { return U.esc(U.primeiro(x.responsavel.nome)) + ' · ' + U.esc(x.vinculo.parentesco); }).join(', ') + ')' : '') +
           ', Professora e Gestão. Outras famílias nunca visualizam.</span></div>';
       } else {
-        h += '<div class="scope-hint pub">' + U.icon('globe', 'ic-xs') + '<span>Visível para todos os professores, gestão e <b>todos os responsáveis</b> ' +
+        h += '<div class="scope-hint pub">' + U.icon('globe', 'ic-xs') + '<span>Visível para a equipe escolar e os <b>responsáveis</b> ' +
           (role === 'gestao' ? 'da escola.' : 'dos alunos do ' + U.esc(turmaNome) + '.') + '</span></div>';
       }
       h += '</div>';
@@ -220,10 +208,10 @@
     // Assinatura automática de autoria
     if (isResp) {
       h += '<div class="sig-preview">' + U.icon('shield', 'ic-xs') +
-        '<span>Autoria registrada: <b>Postado por: ' + U.esc(ctx.ses.responsavel.nome) + ' — ' + U.esc(ctx.ses.vinculo.parentesco) + '</b> <code class="sig-id">' + U.esc(ctx.ses.responsavel.id) + '</code></span></div>';
+        '<span><b>' + U.esc(ctx.ses.responsavel.nome) + ' — ' + U.esc(ctx.ses.vinculo.parentesco) + '</b></span></div>';
     } else {
-      var autNome = role === 'gestao' ? 'Marta Azevedo (Direção)' : 'Prof.ª Helena Duarte (Professora)';
-      h += '<div class="sig-preview esc">' + U.icon('user', 'ic-xs') + '<span>Publicando como: <b>' + autNome + '</b></span></div>';
+      var autNome = U.esc(E.auth.sessao().user.nome);
+      h += '<div class="sig-preview esc">' + U.icon('user', 'ic-xs') + '<span>Publicando como <b>' + autNome + '</b></span></div>';
     }
 
     h += '<button type="button" class="btn primary block" data-act="muralPublicar">' + U.icon('send') + 'Publicar no mural</button>';
@@ -245,11 +233,11 @@
     var roleCls = post.author_role === 'responsavel' ? 'is-resp' : (post.author_role === 'gestao' ? 'is-gestao' : 'is-prof');
     var autorHtml;
     if (post.author_role === 'responsavel') {
-      autorHtml = 'Postado por: <b>' + U.esc(post.author_name) + ' — ' + U.esc(post.author_parentesco || 'Responsável') + '</b> <code class="sig-id">' + U.esc(post.author_id) + '</code>';
+      autorHtml = 'Por <b>' + U.esc(post.author_name) + ' — ' + U.esc(post.author_parentesco || 'Responsável') + '</b>';
     } else if (post.author_role === 'gestao') {
-      autorHtml = 'Postado por: <b>' + U.esc(post.author_name) + '</b> · Direção';
+      autorHtml = 'Por <b>' + U.esc(post.author_name) + '</b> · Gestão';
     } else {
-      autorHtml = 'Postado por: <b>' + U.esc(post.author_name) + '</b> · Professora';
+      autorHtml = 'Por <b>' + U.esc(post.author_name) + '</b> · Professora';
     }
 
     var turmaPost = post.turma_id && post.turma_id !== 'escola' ? Q.turma(post.turma_id) : null;
@@ -379,11 +367,23 @@
     return {
       on: {
         muralScope: function (el) {
-          muralUI.drafts[role].scope = el.getAttribute('data-scope');
+
+          var d = muralUI.drafts[role], next = el.getAttribute('data-scope');
+          if (next !== d.scope && (d.texto || d.anexos.length)) {
+            if (!confirm('Descartar o rascunho e os anexos para mudar o público?')) return;
+            d.texto = ''; d.anexos = [];
+          }
+          d.scope = next;
           E.app.render({ keepScroll: true });
         },
         muralAlvo: function (el) {
-          muralUI.drafts[role].targetStudentId = el.value;
+
+          var d = muralUI.drafts[role];
+          if ((d.texto || d.anexos.length) && !confirm('Descartar o rascunho para mudar o aluno?')) {
+            el.value = d.targetStudentId; return;
+          }
+          d.texto = ''; d.anexos = [];
+          d.targetStudentId = el.value;
           E.app.render({ keepScroll: true });
         },
         muralUpload: function (el) { processarUpload(role, el); },
@@ -453,7 +453,7 @@
       var turmaLabel = turmaObj ? turmaObj.nome : '4º ano B';
       var profNome = profObj ? profObj.nome : 'Prof.ª Helena Duarte';
 
-      if (alunoId !== muralUI.ultimoParamProf) {
+      if ((alunoId || null) !== muralUI.ultimoParamProf) {
         muralUI.ultimoParamProf = alunoId || null;
         if (alunoId && Q.aluno(alunoId)) {
           muralUI.drafts.professora.scope = 'STUDENT_SPECIFIC';

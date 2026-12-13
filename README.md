@@ -11,7 +11,7 @@ Este repositório reúne o material do **Entregável Parcial 04 — Protótipo +
 | Item | Arquivo |
 |---|---|
 | Pitch Deck | `pitch/e-DUC_Entregavel_Parcial_04_Pitch.pptx` (ou o `.pdf`) |
-| Protótipo | `prototipo/e-DUC_prototipo.html` (abre com duplo clique) e, se publicado, o link no slide 17 |
+| Protótipo | [Apresentação guiada](prototipo/Guia-e-DUC.html) · [Navegação livre](prototipo/e-DUC_prototipo.html) · [Roteiro e testes](prototipo/README.md) |
 | Evidências de teste (complementar) | `validacao/06_aprendizados_e_decisoes.md` e a planilha preenchidas, depois dos testes |
 
 ## Antes de enviar

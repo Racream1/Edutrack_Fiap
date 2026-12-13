@@ -42,24 +42,24 @@
 
     h += '<div class="pid-resp">' +
       '<div class="pid-resp-info">' + U.icon('shield', 'ic-xs') +
-      '<div><small>Responsável logado na sessão</small><b>' + U.esc(resp.nome) + ' · ' + U.esc(vinc.parentesco) + '</b><span class="pid-code">ID: ' + U.esc(resp.id) + '</span></div></div>' +
+      '<div><b>' + U.esc(resp.nome) + ' · ' + U.esc(vinc.parentesco) + '</b></div></div>' +
       '<button type="button" class="btn ghost sm" data-act="portalTrocarResp">' + U.icon('logout', 'ic-xs') + 'Trocar</button>' +
       '</div>';
 
     if (ses.alunosVinculados.length > 1) {
-      h += '<div class="pid-switch"><small>Alternar aluno vinculado (mantém ' + U.esc(U.primeiro(resp.nome)) + ' logada):</small><div class="chips wrap">';
+      h += '<div class="pid-switch"><div class="chips wrap" role="group" aria-label="Trocar aluno">';
       ses.alunosVinculados.forEach(function (x) {
         var on = x.aluno.id === al.id;
         var t = Q.turma(x.aluno.turma);
         h += '<button type="button" class="fchip' + (on ? ' on' : '') + '" data-act="portalSelAluno" data-id="' + x.aluno.id + '" aria-pressed="' + on + '">' +
-          U.esc(U.primeiro(x.aluno.nome)) + ' · ' + U.esc(t ? t.nome : x.aluno.turma) + ' (' + U.esc(x.vinculo.parentesco) + ')</button>';
+          U.esc(U.primeiro(x.aluno.nome)) + ' · ' + U.esc(t ? t.nome : x.aluno.turma) + '</button>';
       });
       h += '</div></div>';
     }
 
     if (outros.length) {
-      h += '<div class="pid-outros">' + U.icon('users', 'ic-xs') + '<span>Outros responsáveis de ' + U.esc(U.primeiro(al.nome)) + ': ' +
-        outros.map(function (o) { return '<b>' + U.esc(o.responsavel.nome) + '</b> (' + U.esc(o.vinculo.parentesco) + ')'; }).join(', ') + '.</span></div>';
+      h += '<details class="pid-more"><summary>Outros responsáveis</summary><div class="pid-outros">' + U.icon('users', 'ic-xs') + '<span>Outros responsáveis de ' + U.esc(U.primeiro(al.nome)) + ': ' +
+        outros.map(function (o) { return '<b>' + U.esc(o.responsavel.nome) + '</b> (' + U.esc(o.vinculo.parentesco) + ')'; }).join(', ') + '.</span></div></details>';
     }
     h += '</section>';
     return h;
@@ -80,7 +80,7 @@
     h += '<p class="chat-txt">' + U.esc(item.texto) + '</p>';
 
     if (daFamilia) {
-      h += '<div class="chat-sig">' + U.icon('shield', 'ic-xs') + '<span>Enviado por: <b>' + U.esc(item.responsavel_nome) + '</b> — ' + U.esc(item.parentesco) + ' de ' + U.esc(al.nome) + ' <code class="sig-id">' + U.esc(item.responsavel_id) + '</code></span></div>';
+      h += '<div class="chat-sig">' + U.icon('shield', 'ic-xs') + '<span>Enviado por: <b>' + U.esc(item.responsavel_nome) + '</b> — ' + U.esc(item.parentesco) + ' de ' + U.esc(al.nome) + '</span></div>';
     } else {
       h += '<div class="chat-sig esc">' + U.icon('user', 'ic-xs') + '<span>' + U.esc(item.autora_nome || 'Escola') + '</span></div>';
       if (item.tipo === 'comunicado') {
@@ -181,7 +181,7 @@
       var al = ses.aluno, resp = ses.responsavel, vinc = ses.vinculo;
       var ints = Q.interacoesAluno(al.id);
       var naoLidos = Q.naoLidosComunicados(al.id, resp.id);
-      var pa = al.turma === '4B' ? Q.resumoPresencaAluno(al.id) : null;
+      var pa = Q.resumoPresencaAluno(al.id);
 
       var b = portalBanner(ses);
 
@@ -219,7 +219,7 @@
       // Resumo de frequência (para 4º B)
       if (pa && pa.dias) {
         var faltasPend = pa.hist.filter(function (h) { return h.s === 'F'; });
-        b += '<section class="card"><div class="card-h"><h3>' + U.icon('calendar') + 'Frequência na semana</h3><a class="link sm" href="#/portal/frequencia">Ver detalhes</a></div>' +
+        b += '<section class="card"><div class="card-h"><h3>' + U.icon('calendar') + 'Frequência registrada</h3><a class="link sm" href="#/portal/frequencia">Ver detalhes</a></div>' +
           '<div class="pres-hist">' + pa.hist.slice(0, 6).map(function (h) {
             return '<span class="ph-chip st-' + h.s + '"><span>' + U.dataCurta(h.data) + '</span><b>' + h.s + '</b></span>';
           }).join('') + '</div>';
@@ -350,7 +350,7 @@
       }
       b += '<label class="lbl" for="compTxt">' + (isJust ? 'Motivo / justificativa' : 'Mensagem') + '</label>' +
         '<textarea id="compTxt" class="inp-ta" rows="3" maxlength="400" data-in="compTxt" placeholder="' + (isJust ? 'Ex.: Consulta médica pela manhã; levaremos o atestado.' : 'Escreva para a professora ou coordenação...') + '">' + U.esc(portalUI.compTexto) + '</textarea>' +
-        '<div class="sig-preview">' + U.icon('shield', 'ic-xs') + '<span>Assinatura automática: <b>Enviado por: ' + U.esc(ses.assinatura) + '</b> <code class="sig-id">' + U.esc(resp.id) + '</code></span></div>' +
+        '<div class="sig-preview">' + U.icon('shield', 'ic-xs') + '<span>Assinatura automática: <b>Enviado por: ' + U.esc(ses.assinatura) + '</b></span></div>' +
         '<button type="button" class="btn primary block" data-act="enviarChat">' + U.icon('send') + (isJust ? 'Enviar justificativa assinada' : 'Enviar mensagem assinada') + '</button></section>';
 
       return {
@@ -402,9 +402,9 @@
       var al = ses.aluno, resp = ses.responsavel, vinc = ses.vinculo;
       var b = portalBanner(ses);
 
-      if (al.turma !== '4B') {
+      if (!Q.resumoPresencaAluno(al.id).dias) {
         b += '<section class="card"><div class="card-h"><h3>' + U.icon('calendar') + 'Frequência</h3></div>' +
-          '<p class="muted">Neste protótipo, a chamada diária ao vivo está disponível para a turma 4º ano B. Para alunos do 4º ano A, você pode enviar avisos ou justificativas de ausência pelo chat.</p>' +
+          '<p class="muted">Ainda não há chamadas para esta turma. Você pode enviar um aviso à escola pelo chat.</p>' +
           '<button type="button" class="btn primary block" data-act="irJustificar" data-d="' + S.HOJE + '">' + U.icon('send') + 'Enviar justificativa de ausência</button></section>';
       } else {
         var pa = Q.resumoPresencaAluno(al.id);
@@ -413,7 +413,7 @@
           '<div class="sum-side"><b>' + pa.presentes + '</b> presenças · <b>' + pa.faltas + '</b> faltas<br><span class="muted">' + pa.atrasos + ' atrasos · ' + pa.justificadas + ' justificadas</span></div></div>' +
           E.charts.barra(pa.taxa, pct < 85 ? 'amber' : 'teal') + '</section>';
 
-        b += '<h3 class="sec-title">Histórico da semana</h3><ul class="alist">';
+        b += '<h3 class="sec-title">Histórico de chamadas</h3><ul class="alist">';
         pa.hist.forEach(function (h) {
           var stInfo = E.PRES_STATUS[h.s];
           b += '<li class="arow"><div class="arow-main"><span class="ph-badge st-' + h.s + '">' + h.s + '</span>' +

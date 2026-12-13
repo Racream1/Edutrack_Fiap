@@ -126,10 +126,12 @@
     var turma = Q.turma(al.turma);
     var prof = turma ? Q.prof(turma.prof) : { nome: 'Professora Regente' };
     var respsAl = Q.responsaveisDoAluno(al.id);
+    var destinatario = isResp ? E.auth.atual().responsavel.id : null;
+    if (isResp) respsAl = respsAl.filter(x => x.responsavel.id === destinatario);
     var fFinal = E.fechamento.get(al.id, 'FINAL');
     var dossie = E.fechamento.getDossie(al.id);
     var meta = dossie.meta;
-    var talData = E.talentos.listar(al.id);
+    var talData = isResp ? {itens:fFinal.talentosPublicados || []} : E.talentos.listar(al.id);
     var talentosValidados = (talData.itens || []).filter(function (t) { return t.validado !== false; });
     var bol = E.notas && E.notas.boletimAluno ? E.notas.boletimAluno(al.id) : null;
     var pa = Q.resumoPresencaAluno ? Q.resumoPresencaAluno(al.id) : null;
@@ -271,7 +273,7 @@
     y += idCardH + 7;
 
     /* ================= 3. BOLETIM CONSOLIDADO (NOTAS) ================= */
-    var minAprov = bol && bol.cfg ? bol.cfg.mediaAprovacao : 6.0;
+    var minAprov = bol && bol.config ? bol.config.mediaAprovacao : 6.0;
     tituloSecao(2, 'Boletim Consolidado (Notas Anuais)', 'Média mínima: ' + fmtNota(minAprov));
 
     if (bol && bol.linhas && bol.linhas.length && typeof doc.autoTable === 'function') {
@@ -549,7 +551,7 @@
           : 'Aguardando confirmação de recebimento (' + meta.profRecebe + ')'));
     }
 
-    var cienciaFinal = fFinal.ciencia_por || [];
+    var cienciaFinal = (fFinal.ciencia_por || []).filter(c => !isResp || c.responsavel_id === destinatario);
     if (cienciaFinal.length) {
       cienciaFinal.forEach(function (c) {
         linhasAudit.push('Ciência do Fechamento Final: ' + c.nome + ' (' + c.parentesco + ' · ID ' + c.responsavel_id + ') em ' + U.dataBR(c.quando) + ' às ' + String(c.quando).slice(11, 16));
@@ -640,7 +642,7 @@
       : (opts.actorName || (sesGeral && sesGeral.user && sesGeral.user.nome) || (role === 'gestao' ? 'Marta Azevedo' : 'Prof.ª Helena Duarte'));
     var perfilLog = isResp && sesAtual
       ? ('Responsável · ' + sesAtual.vinculo.parentesco)
-      : (role === 'gestao' ? 'Direção' : 'Professora');
+      : sesGeral.user.cargo;
     var temSaude = !isResp && !!(dossie.saude && dossie.saude.trim() && dossie.saude.toLowerCase().indexOf('nenhum cuidado') !== 0);
 
     E.store.logAcesso(

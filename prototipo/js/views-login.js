@@ -74,7 +74,7 @@
     var resp = ses.responsavel;
     var b = '<div class="login-shell" data-login-role="aluno">';
     b += '<section class="login-card login-picker" aria-labelledby="lgPickTitle">';
-    b += '<div class="lg-brand"><img class="lg-logo" src="' + (E.LOGO_URL || '/assets/aistudio/image_310c95bf.png') + '" alt="e-DUC"><span class="lg-school">Colégio Horizonte</span></div>';
+    b += '<div class="lg-brand"><img class="lg-logo" src="' + (E.LOGO_URL || document.getElementById('marca').href) + '" alt="e-DUC"><span class="lg-school">Colégio Horizonte</span></div>';
 
     b += '<div class="lg-step-badge">' + U.icon('shield', 'ic-xs') + '<span>Responsável autenticado · <code class="sig-id">' + U.esc(resp.id) + '</code></span></div>';
     b += '<h1 id="lgPickTitle" class="lg-title">Olá, ' + U.esc(U.primeiro(resp.nome)) + '!</h1>';
@@ -112,7 +112,7 @@
     b += '<div class="lg-accent-bar" aria-hidden="true"></div>';
 
     b += '<div class="lg-brand">' +
-      '<img class="lg-logo" src="' + (E.LOGO_URL || '/assets/aistudio/image_310c95bf.png') + '" alt="e-DUC">' +
+      '<img class="lg-logo" src="' + (E.LOGO_URL || document.getElementById('marca').href) + '" alt="e-DUC">' +
       '<span class="lg-school">Colégio Horizonte · Gestão do desenvolvimento do aluno</span>' +
       '</div>';
 

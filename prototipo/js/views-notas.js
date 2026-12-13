@@ -52,7 +52,7 @@
         nota_consolidada: g ? formatInputVal(g.nota_consolidada != null ? g.nota_consolidada : g.media_periodo) : ''
       };
     });
-    stUi.draft = d;
+    stUi.draft = d; stUi.alterados = new Set();
     stUi.draftKey = k;
     stUi.dirty = false;
     stUi.erro = '';
@@ -94,7 +94,7 @@
     // Cabeçalho / KPIs do boletim
     b += '<section class="card bol-head">' +
       '<div class="card-h"><h3>' + U.icon('grade') + 'Boletim Escolar · 2026</h3>' +
-      '<span class="mini-chip">' + (cfg.regime === 'bimestre' ? 'Bimestral' : 'Trimestral') + ' · Média ' + N.formatNota(cfg.mediaAprovacao) + '</span></div>' +
+      '<span class="mini-chip">' + 'Bimestral' + ' · Média ' + N.formatNota(cfg.mediaAprovacao) + '</span></div>' +
       '<p class="muted sm">' + U.esc(a.nome) + ' · ' + U.esc(turma ? turma.nome : a.turma) + ' · Ensino Fundamental I</p>' +
       '<div class="fech-kpis">' +
       '<div><small>Média geral</small><b class="' + (bol.mediaGeral != null && bol.mediaGeral < cfg.mediaAprovacao ? 't-sens-txt' : '') + '">' + N.formatNota(bol.mediaGeral) + '</b></div>' +
@@ -168,7 +168,7 @@
     // Bloco de ciência auditada (Responsável confirma; Professora/Gestão auditam + atalho para lançar notas)
     if (isResp && opts.ses) {
       var resp = opts.ses.responsavel, vinc = opts.ses.vinculo;
-      var scopeAtual = 'Boletim 2026 (' + (cfg.regime === 'bimestre' ? 'Bimestral' : 'Trimestral') + ')';
+      var scopeAtual = 'Boletim 2026 (' + 'Bimestral' + ')';
       var minhaView = bol.views.filter(function (v) { return v.responsavel_id === resp.id && v.period_scope === scopeAtual; })[0];
 
       b += '<section class="card fech-ciencia">';
@@ -235,8 +235,8 @@
       }).join('') +
       '</select></div></div>';
 
-    // Seletor de período (Bimestres ou Trimestres)
-    b += '<span class="lbl">' + (cfg.regime === 'bimestre' ? 'Bimestre' : 'Trimestre') + '</span>' +
+    // Seletor de período (Bimestres)
+    b += '<span class="lbl">' + 'Bimestre' + '</span>' +
       '<div class="seg tight" role="group" aria-label="Período">' +
       cfg.periodos.map(function (p) {
         return '<button type="button" data-act="gbPeriodo" data-p="' + p + '" class="' + (stUi.period === p ? 'on' : '') + '">' + p + 'º ' + cfg.rotuloCurto + '</button>';
@@ -269,11 +269,10 @@
     b += '<div class="card-h"><h3>' + U.esc(subAtual.name) + ' · ' + N.periodoNome(stUi.period) + '</h3>' +
       '<span class="muted sm">' + (isParcial ? 'Pesos: 50% / 30% / 20%' : 'Escala 0,0 a 10,0') + '</span></div>';
 
-    if (isParcial) {
-      b += '<div class="gb-cols-head parcial"><span>Aluno</span><span>Prova</span><span>Trab.</span><span>Part.</span><span>Média</span></div>';
-    } else {
-      b += '<div class="gb-cols-head cons"><span>Aluno</span><span>Nota (0–10)</span><span>Status</span></div>';
-    }
+    var cabecalho = isParcial
+      ? '<span>Prova</span><span>Trab.</span><span>Part.</span><span>Média</span>'
+      : '<span>Nota (0–10)</span><span>Status</span>';
+    b += '<div class="gb-cols-head ' + (isParcial ? 'parcial' : 'cons') + '"><span>Aluno</span>' + cabecalho + '</div>';
 
     var q = stUi.busca.trim().toLowerCase();
     var mostrados = 0;
@@ -293,6 +292,7 @@
         var paOk = N.parseNota(row.participacao).ok;
         b += '<li class="gb-row parcial' + (prev.nivel === 'crit' || prev.nivel === 'att' ? ' is-low' : '') + '">' +
           '<div class="gb-al"><a href="' + linkPerfil + '"><b>' + U.esc(a.nome) + '</b></a><small>' + U.esc(metaAud) + '</small></div>' +
+          '<div class="gb-row-labels" aria-hidden="true">' + cabecalho + '</div>' +
           '<input class="gb-inp' + (!ppOk ? ' invalid' : '') + '" type="text" inputmode="decimal" maxlength="4" placeholder="—" data-in="gbVal" data-id="' + a.id + '" data-f="prova" aria-label="Prova de ' + U.esc(a.nome) + '" value="' + U.esc(row.prova) + '">' +
           '<input class="gb-inp' + (!ptOk ? ' invalid' : '') + '" type="text" inputmode="decimal" maxlength="4" placeholder="—" data-in="gbVal" data-id="' + a.id + '" data-f="trabalho" aria-label="Trabalho de ' + U.esc(a.nome) + '" value="' + U.esc(row.trabalho) + '">' +
           '<input class="gb-inp' + (!paOk ? ' invalid' : '') + '" type="text" inputmode="decimal" maxlength="4" placeholder="—" data-in="gbVal" data-id="' + a.id + '" data-f="participacao" aria-label="Participação de ' + U.esc(a.nome) + '" value="' + U.esc(row.participacao) + '">' +
@@ -302,6 +302,7 @@
         var pcOk = N.parseNota(row.nota_consolidada).ok;
         b += '<li class="gb-row cons' + (prev.nivel === 'crit' || prev.nivel === 'att' ? ' is-low' : '') + '">' +
           '<div class="gb-al"><a href="' + linkPerfil + '"><b>' + U.esc(a.nome) + '</b></a><small>' + U.esc(metaAud) + '</small></div>' +
+          '<div class="gb-row-labels" aria-hidden="true">' + cabecalho + '</div>' +
           '<input class="gb-inp lg' + (!pcOk ? ' invalid' : '') + '" type="text" inputmode="decimal" maxlength="4" placeholder="0,0" data-in="gbVal" data-id="' + a.id + '" data-f="nota_consolidada" aria-label="Nota consolidada de ' + U.esc(a.nome) + '" value="' + U.esc(row.nota_consolidada) + '">' +
           '<div class="gb-med" id="gbMed_' + a.id + '">' + (prev.ok ? pillNota(prev.media, prev.nivel) : '<span class="grade-pill gp-crit">0–10</span>') + '</div>' +
           '</li>';
@@ -314,26 +315,62 @@
     // Barra de salvamento em lote
     b += '<div class="sticky-cta gb-cta">' +
       '<div class="row-between" style="margin-bottom:6px"><span class="sm muted">' +
-      (stUi.dirty ? '<b class="t-att-txt">Alterações não salvas</b> · valide notas de 0,0 a 10,0' : 'Todas as notas salvas em ' + N.periodoNome(stUi.period)) +
+      '<span data-gb-status aria-live="polite">' + statusDiario(stUi) + '</span>' +
       '</span><button type="button" class="link sm" data-act="gbResetar">Descartar</button></div>' +
-      '<button type="button" class="btn primary block" style="margin-top:0" data-act="gbSalvar">' + U.icon('check') + 'Salvar notas em lote (' + U.esc(subAtual.shortName) + ' · ' + stUi.period + 'º ' + cfg.rotuloCurto + ')</button>' +
+      '<button type="button" class="btn primary block" style="margin-top:0" data-act="gbSalvar">' + U.icon('check') + 'Salvar notas do ' + stUi.period + 'º bimestre</button>' +
       '</div>';
 
     return b;
   }
 
-  function gradebookHandlers(role, stUi, actor) {
+  function statusDiario(stUi) {
+    return stUi.dirty ? U.plural(stUi.alterados.size, 'aluno com alterações', 'alunos com alterações') + ' · salve ou descarte antes de trocar'
+      : 'Sem alterações pendentes em ' + N.periodoNome(stUi.period);
+  }
+
+  function podeTrocar(stUi) {
+    if (!stUi.dirty) return true;
+    E.app.toast('Salve as notas ou use Descartar antes de trocar. Seu rascunho foi mantido.');
+    return false;
+  }
+
+  function mudouLinha(stUi, id) {
+    var salva = N.nota(id, stUi.subject, stUi.period) || {};
+    var campos = stUi.modo === 'parcial' ? ['prova', 'trabalho', 'participacao'] : ['nota_consolidada'];
+    return campos.some(function (campo) {
+      var anterior = salva[campo];
+      if (campo === 'nota_consolidada' && anterior == null) anterior = salva.media_periodo;
+      var atual = N.parseNota(stUi.draft[id][campo]);
+      return !atual.ok || atual.value !== (anterior == null ? null : anterior);
+    });
+  }
+
+  function gradebookHandlers(role, stUi) {
+    function trocar(campo, valor) {
+      if (stUi[campo] === valor) return true;
+      if (!podeTrocar(stUi)) return false;
+      stUi[campo] = valor;
+      carregarDraft(role, stUi, true);
+      E.app.render({ keepScroll: true });
+      return true;
+    }
     return {
       on: {
-        gbDisc: function (el) { stUi.subject = el.value; carregarDraft(role, stUi, true); E.app.render({ keepScroll: true }); },
-        gbPeriodo: function (el) { stUi.period = parseInt(el.getAttribute('data-p'), 10); carregarDraft(role, stUi, true); E.app.render({ keepScroll: true }); },
-        gbModo: function (el) { stUi.modo = el.getAttribute('data-m'); carregarDraft(role, stUi, true); E.app.render({ keepScroll: true }); },
-        gbResetar: function () { carregarDraft(role, stUi, true); E.app.render({ keepScroll: true }); },
+        gbDisc: function (el) { if (!trocar('subject', el.value)) el.value = stUi.subject; },
+        gbPeriodo: function (el) { trocar('period', parseInt(el.getAttribute('data-p'), 10)); },
+        gbModo: function (el) { trocar('modo', el.getAttribute('data-m')); },
+        gbResetar: function () {
+          if (stUi.dirty && !window.confirm('Descartar as alterações de notas ainda não salvas neste diário?')) return;
+          carregarDraft(role, stUi, true);
+          E.app.render({ keepScroll: true });
+        },
         gbSalvar: function () {
           carregarDraft(role, stUi, false);
           var turmaId = turmaDoContexto(role);
           var alunos = Q.alunosTurma(turmaId);
-          var entradas = alunos.map(function (a) {
+
+          if (!stUi.alterados.size) { E.app.toast('Nenhuma nota alterada.'); return; }
+          var entradas = alunos.filter(a => stUi.alterados.has(a.id)).map(function (a) {
             var r = stUi.draft[a.id] || {};
             return {
               aluno_id: a.id,
@@ -344,7 +381,9 @@
               nota_consolidada: r.nota_consolidada
             };
           });
-          var res = N.salvarLote(turmaId, stUi.subject, stUi.period, entradas, actor);
+          var res = N.salvarLote(turmaId, stUi.subject, stUi.period, entradas, function (aviso) {
+            return window.confirm(aviso);
+          });
           if (!res.ok) {
             stUi.erro = res.erro;
             E.app.toast(U.icon('alert') + ' ' + res.erro);
@@ -354,7 +393,10 @@
           stUi.erro = '';
           carregarDraft(role, stUi, true);
           var sub = N.disciplina(stUi.subject);
-          E.app.toast(U.icon('check') + ' ' + U.plural(res.salvos, 'nota salva', 'notas salvas') + ' em ' + sub.shortName + ' (' + N.periodoNome(stUi.period) + ').');
+          var resultado = [];
+          if (res.salvos) resultado.push(U.plural(res.salvos, 'nota salva', 'notas salvas'));
+          if (res.excluidos) resultado.push(U.plural(res.excluidos, 'nota excluída', 'notas excluídas'));
+          E.app.toast(U.icon('check') + ' ' + resultado.join(' e ') + ' em ' + sub.shortName + ' (' + N.periodoNome(stUi.period) + ').');
           E.app.render({ keepScroll: true });
         }
       },
@@ -370,7 +412,11 @@
           var f = el.getAttribute('data-f');
           if (!stUi.draft || !stUi.draft[id]) return;
           stUi.draft[id][f] = el.value;
-          stUi.dirty = true;
+          if (mudouLinha(stUi, id)) stUi.alterados.add(id);
+          else stUi.alterados.delete(id);
+          stUi.dirty = stUi.alterados.size > 0;
+          var status = document.querySelector('[data-gb-status]');
+          if (status) status.textContent = statusDiario(stUi);
           stUi.erro = '';
           var p = N.parseNota(el.value);
           el.classList.toggle('invalid', !p.ok);
@@ -389,7 +435,7 @@
 
   /* Exporta utilitários para uso nas abas internas dos Perfis de Aluno */
   E.notasUI = {
-    limpar: function () { notasUI = novoEstado(); },
+    limpar: function () { var novo = novoEstado(); Object.assign(notasUI.prof, novo.prof); Object.assign(notasUI.gestao, novo.gestao); notasUI.mostrarParciais = false; },
     renderBoletim: renderBoletim,
     boletimHandlers: function (getAlunoId) {
       return {
@@ -412,7 +458,7 @@
   };
 
   /* ================= 1. Diário de Notas da Professora (#/notas) ================= */
-  var hProfGb = gradebookHandlers('professora', notasUI.prof, { id: 'helena', nome: 'Prof.ª Helena Duarte', role: 'professora' });
+  var hProfGb = gradebookHandlers('professora', notasUI.prof);
   V.notasProf = {
     perfil: 'prof', tab: 'notas',
     render: function () {
@@ -420,7 +466,7 @@
       var b = renderGradebook('professora', notasUI.prof);
       return {
         titulo: 'Notas e Avaliações',
-        sub: '4º ano B · ' + (cfg.regime === 'bimestre' ? 'Bimestral' : 'Trimestral') + ' · Média ' + N.formatNota(cfg.mediaAprovacao),
+        sub: Q.turma(turmaDoContexto('professora')).nome + ' · ' + 'Bimestral' + ' · Média ' + N.formatNota(cfg.mediaAprovacao),
         body: b,
         bodyClass: 'has-sticky',
         explain: {
@@ -436,7 +482,7 @@
   };
 
   /* ================= 2. Gestão: Notas, Média Escolar e Grade Curricular (#/gestao/notas) ================= */
-  var hGestGb = gradebookHandlers('gestao', notasUI.gestao, { id: 'marta', nome: 'Marta Azevedo', role: 'gestao' });
+  var hGestGb = gradebookHandlers('gestao', notasUI.gestao);
   V.notasGestao = {
     perfil: 'gestao',
     render: function () {
@@ -456,17 +502,14 @@
         '</div></div>';
 
       var b = E.gestaoHead('Notas e avaliações', 'Ensino Fundamental I · ' + (turmaObj ? turmaObj.nome : turmaId) + ' · configuração da média escolar, grade curricular e diário de classe', 'notas', turmaBar);
-      b += E.hipStrip('Agir', 'Gestão pedagógica', 'a gestão define a média de aprovação, alterna Bimestres/Trimestres, ativa ou desativa disciplinas opcionais e edita notas da turma selecionada no topo.');
+      b += E.hipStrip('Agir', 'Gestão pedagógica', 'a gestão define a média de aprovação, usa quatro bimestres, ativa ou desativa disciplinas opcionais e edita notas da turma selecionada no topo.');
 
       // Painel superior de configuração (exclusivo da Gestão)
       b += '<div class="g-grid2">';
       b += '<section class="card">' +
         '<div class="card-h"><h3>' + U.icon('edit') + 'Regra de avaliação da escola</h3><span class="mini-chip">Exclusivo Gestão</span></div>' +
         '<span class="lbl first">Divisão de períodos</span>' +
-        '<div class="seg tight" role="group" aria-label="Regime letivo">' +
-        '<button type="button" data-act="gSetRegime" data-v="bimestre" class="' + (cfg.regime === 'bimestre' ? 'on' : '') + '">Bimestres (1º ao 4º)</button>' +
-        '<button type="button" data-act="gSetRegime" data-v="trimestre" class="' + (cfg.regime === 'trimestre' ? 'on' : '') + '">Trimestres (1º ao 3º)</button>' +
-        '</div>' +
+        '<p class="muted">4 bimestres e fechamento anual</p>' +
         '<span class="lbl">Média mínima de aprovação</span>' +
         '<div class="chips wrap" role="group" aria-label="Média de aprovação">' +
         [5.0, 6.0, 6.5, 7.0].map(function (m) {
@@ -514,26 +557,20 @@
     },
     on: Object.assign({
       gSetTurma: function (el) {
+        if (!podeTrocar(notasUI.gestao)) return;
         E.turmaAtiva.set(el.getAttribute('data-id'));
         carregarDraft('gestao', notasUI.gestao, true);
         E.app.render({ keepScroll: true });
       },
-      gSetRegime: function (el) {
-        var res = N.atualizarConfig({ regime: el.getAttribute('data-v') }, { role: 'gestao', nome: 'Marta Azevedo' });
-        if (!res.ok) { E.app.toast(U.icon('alert') + ' ' + res.erro); return; }
-        carregarDraft('gestao', notasUI.gestao, true);
-        carregarDraft('professora', notasUI.prof, true);
-        E.app.toast(U.icon('check') + ' Regime atualizado para ' + (res.config.regime === 'bimestre' ? 'Bimestral (1º–4º)' : 'Trimestral (1º–3º)') + '.');
-        E.app.render({ keepScroll: true });
-      },
       gSetMedia: function (el) {
-        var res = N.atualizarConfig({ mediaAprovacao: el.getAttribute('data-v') }, { role: 'gestao', nome: 'Marta Azevedo' });
+        var res = N.atualizarConfig({ mediaAprovacao: el.getAttribute('data-v') });
         if (!res.ok) { E.app.toast(U.icon('alert') + ' ' + res.erro); return; }
         E.app.toast(U.icon('check') + ' Média escolar atualizada para ' + N.formatNota(res.config.mediaAprovacao) + '.');
         E.app.render({ keepScroll: true });
       },
       gToggleSubj: function (el) {
-        var res = N.toggleDisciplina(el.getAttribute('data-id'), { role: 'gestao', nome: 'Marta Azevedo' });
+        if (!podeTrocar(notasUI.gestao)) return;
+        var res = N.toggleDisciplina(el.getAttribute('data-id'));
         if (!res.ok) { E.app.toast(U.icon('alert') + ' ' + res.erro); return; }
         carregarDraft('gestao', notasUI.gestao, true);
         carregarDraft('professora', notasUI.prof, true);
@@ -541,6 +578,7 @@
         E.app.render({ keepScroll: true });
       },
       gPickSubj: function (el) {
+        if (!podeTrocar(notasUI.gestao)) return;
         notasUI.gestao.subject = el.getAttribute('data-id');
         carregarDraft('gestao', notasUI.gestao, true);
         E.app.render({ keepScroll: true });

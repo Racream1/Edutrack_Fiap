@@ -30,8 +30,8 @@ jobs:
         run: |
           mkdir -p _site
           cp prototipo/index.html _site/
-          cp -r prototipo/css prototipo/js _site/
-          cp prototipo/e-DUC_prototipo.html _site/
+          cp -r prototipo/css prototipo/js prototipo/media prototipo/vendor _site/
+          cp prototipo/e-DUC_prototipo.html prototipo/Guia-e-DUC.html _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

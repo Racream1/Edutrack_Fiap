@@ -21,12 +21,12 @@
     var tom = Q.tom(r);
     var sens = r.dim === 'sau';
     var h = '<article class="reg t-' + tom + (r.id.charAt(0) === 'n' ? ' novo' : '') + '">';
-    h += '<div class="reg-top">' + ui.dimTag(r.dim) + '<time datetime="' + r.data + '">' + U.dataLonga(r.data) + (r.hora ? ' · ' + r.hora : '') + '</time></div>';
+    h += '<div class="reg-top">' + ui.dimTag(r.dim) + '<time datetime="' + r.data + '">' + (r.data === E.SEED.HOJE ? 'Hoje' : U.dataLonga(r.data)) + (r.hora ? ' · ' + r.hora : '') + '</time></div>';
     if (sens && opt.mascarar) {
       h += '<div class="masked">' + U.icon('lock') + '<span>Dado sensível de saúde, oculto por padrão.</span><button type="button" class="link" data-act="revelar">Mostrar (o acesso fica registrado)</button></div>';
     } else {
       h += '<div class="reg-marc">' + ui.mchips(r.marc) + ui.tomTag(tom) + (r.origem === 'lote' ? '<span class="mchip ghost">' + U.icon('layers', 'ic-xs') + 'lote</span>' : '') + '</div>';
-      if (r.nota) h += '<p class="reg-nota">' + U.esc(r.nota) + '</p>';
+      if (r.nota && !opt.mascarar) h += '<p class="reg-nota">' + U.esc(r.nota) + '</p>';
     }
     h += '<div class="reg-autor">' + Q.prof(r.autora).nome + (r.id.charAt(0) === 'n' ? ' · <b>novo nesta demonstração</b>' : '') + '</div>';
     h += '</article>';
@@ -35,7 +35,7 @@
 
   ui.filtros = function (regs, ativo) {
     var c = {}; regs.forEach(function (r) { c[r.dim] = (c[r.dim] || 0) + 1; });
-    var h = '<div class="chips scroll-x" role="group" aria-label="Filtrar por dimensão">';
+    var h = '<div class="chips" role="group" aria-label="Filtrar por dimensão">';
     h += '<button type="button" class="fchip' + (ativo === 'todas' ? ' on' : '') + '" data-act="filtro" data-f="todas" aria-pressed="' + (ativo === 'todas') + '">Todas <b>' + regs.length + '</b></button>';
     E.DIMS.forEach(function (d) {
       h += '<button type="button" class="fchip' + (ativo === d.k ? ' on' : '') + '" data-act="filtro" data-f="' + d.k + '" aria-pressed="' + (ativo === d.k) + '">' + d.nome.split(' ')[0] + ' <b>' + (c[d.k] || 0) + '</b></button>';

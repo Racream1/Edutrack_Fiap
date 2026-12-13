@@ -1,35 +1,48 @@
-#!/usr/bin/env python3
-"""Gera e-DUC_prototipo.html: versão em arquivo único (CSS e JS embutidos).
-
-Uso:  python3 build_single.py
-Reexecute sempre que alterar index.html, css/ ou js/.
-"""
-import pathlib
+"""Gera os dois HTMLs offline a partir do mesmo index, estilos e módulos."""
+from pathlib import Path
 import re
+from base64 import b64encode
 
-AQUI = pathlib.Path(__file__).resolve().parent
-SAIDA = AQUI / "e-DUC_prototipo.html"
+BASE = Path(__file__).resolve().parent
 
 
-def main():
-    html = (AQUI / "index.html").read_text(encoding="utf-8")
+def ler(caminho):
+    return (BASE / caminho).read_text(encoding="utf-8")
 
-    def css(m):
-        conteudo = (AQUI / m.group(1)).read_text(encoding="utf-8")
-        return "<style>\n" + conteudo + "\n</style>"
 
-    def js(m):
-        conteudo = (AQUI / m.group(1)).read_text(encoding="utf-8")
-        conteudo = conteudo.replace("</script", "<\\/script")
-        return "<script>/* " + m.group(1) + " */\n" + conteudo + "\n</script>"
+def recurso(caminho, tipo):
+    dados = b64encode((BASE / caminho).read_bytes()).decode("ascii")
+    return f"data:{tipo};base64,{dados}"
 
-    html, n_css = re.subn(r'<link rel="stylesheet" href="((?!https?:)[^"]+\.css)">', css, html)
-    html, n_js = re.subn(r'<script src="(js/[^"]+\.js)"></script>', js, html)
-    html = html.replace("<title>e-DUC · Protótipo</title>",
-                        "<title>e-DUC · Protótipo</title>\n  <!-- Arquivo gerado por build_single.py — edite os fontes em prototipo/ -->", 1)
-    SAIDA.write_text(html, encoding="utf-8")
-    print(f"{SAIDA.name}: {n_css} CSS e {n_js} JS embutidos, {SAIDA.stat().st_size / 1024:.0f} KB")
+
+def incorporar(m):
+    caminho = m[1]
+    js = ler(caminho)
+    if caminho == "js/data.js":
+        video = "media/oficina_fracoes_4b.mp4"
+        js = js.replace(video, recurso(video, "video/mp4"))
+    if caminho.startswith("vendor/"):
+        nome = "autotable" if "autotable" in caminho else "jspdf"
+        js = "/*\n" + ler(f"vendor/LICENSE-{nome}.txt") + "\n*/\n" + js
+    return "<script>/* " + caminho + " */\n" + js.replace("</script", "<\\/script") + "\n</script>"
+
+
+def gerar(guia=False):
+    html = ler("index.html")
+    html = re.sub(r' *<link [^>]*href="https://fonts\.[^>]*>\s*', "\n", html)
+    html = html.replace("media/logo.png", recurso("media/logo.png", "image/png"))
+    if guia:
+        html = html.replace("<body ", "<body data-guia ")
+        html = html.replace("</head>", '<link rel="stylesheet" href="guia/guia.css">\n</head>')
+        html = html.replace("</body>", '<script src="guia/guia.js"></script>\n</body>')
+    html = re.sub(r'<link rel="stylesheet" href="([^"]+\.css)">',
+                  lambda m: "<style>\n" + ler(m[1]) + "\n</style>", html)
+    html = re.sub(r'<script src="([^"]+\.js)"></script>', incorporar, html)
+    destino = BASE / ("Guia-e-DUC.html" if guia else "e-DUC_prototipo.html")
+    destino.write_text(html, encoding="utf-8", newline="\n")
+    print(destino.name, destino.stat().st_size, "bytes")
 
 
 if __name__ == "__main__":
-    main()
+    gerar()
+    gerar(True)

@@ -1,44 +1,28 @@
-# e-DUC: protótipo navegável (P04)
+# e-DUC · Protótipo P04
 
-Protótipo web estático do e-DUC, "plataforma de gestão do desenvolvimento do aluno". Todos os dados são **fictícios**: o Colégio Horizonte, as professoras e os alunos foram inventados.
+Para apresentar, **abra [Guia-e-DUC.html](Guia-e-DUC.html)** no navegador. O arquivo funciona offline e começa na turma de Helena. No computador, use tela cheia para manter o índice à esquerda. No celular, abra o índice pelo botão de menu. Para voltar ao início com os dados de exemplo, selecione **Reiniciar demonstração**.
 
-## Como abrir
-- **Duplo clique em `index.html`** ou em **`e-DUC_prototipo.html`** (a versão em arquivo único, com CSS e JS embutidos, mais prática para enviar). Não precisa de internet, servidor nem instalação.
-- Para publicar, basta subir a pasta `prototipo/` (ou só o arquivo único) em qualquer hospedagem estática, como GitHub Pages ou Netlify.
-- Melhor visualização: no computador, em tela cheia (a partir de 1280 px). No perfil Professora, o app aparece dentro de uma moldura de celular. Também funciona direto no celular (375 px ou mais).
-- A fonte Inter vem do Google Fonts quando há internet. Sem conexão, o protótipo usa a fonte do sistema.
+| Quero | Onde começar |
+|---|---|
+| Apresentar com instruções de clique | [Guia interativo](Guia-e-DUC.html) e [roteiro passo a passo](guia/README.md) |
+| Entrar como outro docente, responsável ou gestor | [Versão livre](e-DUC_prototipo.html) ou [aplicação modular](index.html) |
+| Entender os ajustes e a cobertura dos testes | [Revisão visual e funcional](../docs/revisao-p04/06-revisao.md) |
+| Consultar a reunião e o último commit analisado | [Documentos do P04](../docs/revisao-p04/README.md) |
 
-## Roteiro de demonstração (3 minutos)
-O painel à esquerda do celular traz o roteiro com links diretos para cada tela.
+## Apresentação em três minutos
 
-| Tempo | Tela (endereço) | O que mostrar | Hipótese |
-|---|---|---|---|
-| 0:00 | Minha turma (`#/turma`) | Registros da semana e os 8 alunos ainda sem registro (ponto âmbar). | — |
-| 0:20 | Registro rápido (`+` ao lado do Lucas) | Aprendizagem → "avanço". **3 toques, sem digitar**. A confirmação mostra "Registrado em N s". | H1 (crítica) |
-| 0:40 | Registro em lote (`#/lote`) | "A turma toda" + toque nas exceções → salva 24 registros de uma vez. | H1 |
-| 0:55 | Linha do tempo do Lucas (`#/aluno/lucas`) | 3 anos e 3 professoras; alergia a amendoim na ficha de atenções; faixa de evolução (leitura passa de âmbar a verde, matemática de verde a âmbar); filtro "Aprendizagem". | H2 |
-| 1:25 | Fechamento do Lucas (`#/fechamento/lucas`) | Síntese sugerida "a partir de N registros", editável → **Gerar devolutiva à família** → marcar como concluído. | H3 |
-| 1:55 | Passagem → Minha turma de 2027 (`#/passagem/2027`) | Resumo "antes do primeiro dia" (3 alunos com cuidados de saúde) → dossiê do **Theo** (diabetes tipo 1). Se houver tempo, mostrar também o dossiê do Lucas sendo preparado (`#/passagem/preparar/lucas`). | H2 (dor principal) |
-| 2:25 | Gestão (botão no topo) → `#/gestao` | Adoção de 83% (1º B e 6º A sem registros), sinais de atenção, fechamentos pendentes, gráficos. Clicar no 4º ano B → Lucas: o dado de saúde fica oculto; "Mostrar" registra o acesso em **Privacidade e LGPD**. | H4 |
-| 2:50 | Modo teste (link no rodapé, `#/teste`) | O tempo do registro feito no começo da demonstração, a média e a exportação em CSV. | H1 |
+| Tempo | Demonstração | Ponto a explicar |
+|---|---|---|
+| 0:00 | Na turma, use o **+** de Lucas, escolha **Aprendizagem** e **leitura**. | O último toque salva o registro. Há opção de desfazer. |
+| 0:30 | Abra **Linha do tempo**, filtre a dimensão e avance ao boletim. | A observação da aula passa a fazer parte do histórico. |
+| 1:00 | Abra **Fechamento** e depois **Fechamento Final**. Use **Ver talentos** e **Ver estratégias**. | Os quatro bimestres alimentam a transição. A professora revisa as sugestões. O PDF escolar inclui dados internos. |
+| 1:45 | Avance à família, abra **Fechamento**, leia o parecer publicado do 3º bimestre e confirme. | A família lê um parecer anterior. A confirmação identifica a pessoa e a versão lida. |
+| 2:20 | Avance à gestão e abra o painel de risco. Registre uma ação fictícia para Valentina e confira o histórico. | É outro caso. O painel explica o alerta e indica a cobertura dos dados. |
 
-Antes de apresentar, use **Restaurar dados** (no topo) para voltar ao estado original.
+## Organização e limites
 
-## Telas
-Professora: `#/turma`, `#/registrar`, `#/registrar/ID`, `#/lote`, `#/aluno/ID`, `#/fechamento`, `#/fechamento/ID`, `#/passagem`, `#/passagem/preparar`, `#/passagem/preparar/ID`, `#/passagem/2027`, `#/dossie/ID`.
-Gestão: `#/gestao`, `#/gestao/turma/ID`, `#/gestao/aluno/ID`, `#/gestao/lgpd`. Apoio: `#/teste`.
-
-## O que é simulado
-- **Data fixa:** "hoje" é 03/12/2026 (semana de 30/11 a 04/12, 3º trimestre). Os registros novos recebem essa data e a hora real.
-- **Síntese, devolutiva e rascunho de dossiê:** montados por regras e modelos de texto em JavaScript, sem IA. Os 6 alunos principais do 4º B (Lucas, Ana Clara, Miguel, Beatriz, Davi e Sofia) têm textos pré-escritos que citam fatos dos próprios registros. Os demais recebem um texto gerado por regras a partir dos marcadores e das notas. A tela sempre mostra quantos registros foram usados e pede revisão da professora.
-- **Ditado:** o microfone digita uma frase pronta. Não há reconhecimento de voz.
-- **Envio da devolutiva:** só copia o texto. Não há envio real à família.
-- **Perfis e login:** não há login. A alternância Professora/Gestão é livre, e as regras de acesso aparecem descritas na tela de LGPD.
-- **Painel da gestão:** 4º A e 4º B são calculados ao vivo a partir dos registros. As outras 10 turmas e as séries históricas são números fixos fictícios, e o detalhe por aluno existe só para 4º A e 4º B.
-- **Persistência:** tudo fica no `localStorage` do navegador. Nada é enviado a servidor.
-- **Textos jurídicos** (LGPD) são ilustrativos e ainda não foram validados com assessoria jurídica.
-
-## Arquivos
-- `index.html`, `css/styles.css`, `js/*.js`: fontes (scripts clássicos, sem build e sem dependências).
-  `data.js` (dados fictícios) · `core.js` (estado e consultas) · `sintese.js` (síntese, devolutiva e dossiê) · `charts.js` (gráficos SVG/CSS) · `ui.js` (componentes) · `views-prof.js` · `views-gestao.js` · `app.js` (roteador).
-- `e-DUC_prototipo.html`: versão em arquivo único. **Gerada** por `python3 build_single.py`; rode o script de novo depois de editar os fontes.
+- `index.html`, `js/` e `css/` contêm a aplicação compartilhada. `media/` reúne os recursos locais e `vendor/` as bibliotecas de PDF e suas licenças.
+- `guia/` contém a orientação, o índice e os testes. Depois de alterar os fontes, execute `python prototipo/build_single.py` na raiz para gerar os dois HTMLs. Para manter o link entre os arquivos, deixe os dois na mesma pasta.
+- O guia guarda dados da sessão na aba. A versão livre guarda dados no navegador. As alterações de uma versão não passam para a outra. Os atalhos da passagem antiga existem para comparação. Na apresentação, use o fechamento final no perfil do aluno.
+- O dia atual e a semana são lidos do dispositivo ao abrir o protótipo. A chamada abre em **Hoje**. Use **Alterar data** para escolher uma chamada anterior e **Voltar para hoje** para retornar. Os registros históricos, os quatro bimestres e os prazos de exemplo pertencem ao ano letivo de 2026. Há dados individuais em duas turmas, 4º A e 4º B. As outras oito turmas e as séries históricas do painel usam exemplos agregados. Os dados, as contas e a escola são fictícios.
+- O ditado usa uma frase pronta. Os textos sugeridos usam regras e exemplos pré-escritos. Login, controle de acesso, leitura, envio e acompanhamento são simulações locais. Use apenas dados fictícios.

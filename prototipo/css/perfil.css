@@ -1,0 +1,41 @@
+.perfil-resumo {
+  border-top: 3px solid var(--teal);
+  overflow-wrap: anywhere;
+}
+.perfil-resumo h3, .perfil-resumo a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.perfil-resumo h4 {
+  margin: 14px 0 5px;
+  font-size: 13px;
+  color: var(--teal-d);
+}
+.perfil-resumo p, .perfil-resumo ul {
+  margin: 5px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.perfil-resumo ul { padding-left: 18px; }
+.perfil-resumo li::marker { color: var(--teal-d); }
+.perfil-resumo small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.perfil-resumo a {
+  min-height: 36px;
+  border-bottom: 1px solid var(--line);
+}
+.perfil-anos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.perfil-anos .fchip { min-height: 36px; }
+.perfil-anos .fchip[aria-pressed="true"] {
+  background: var(--navy);
+  color: white;
+}

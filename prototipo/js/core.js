@@ -44,12 +44,17 @@
   var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   var DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   U.dataLonga = function (iso) { var d = U.parse(iso); return d.getDate() + ' ' + MESES[d.getMonth()] + ' ' + d.getFullYear(); };
+  U.diaMes = function (iso) {
+    var d = U.parse(iso);
+    return d.getDate() + ' de ' + d.toLocaleDateString('pt-BR', {month:'long'}) +
+      (iso.slice(0,4) === S.HOJE.slice(0,4) ? '' : ' de ' + d.getFullYear());
+  };
   U.dataDia = function (iso) { var d = U.parse(iso); return DIAS[d.getDay()] + ', ' + d.getDate() + ' ' + MESES[d.getMonth()]; };
   U.entre = function (iso, ini, fim) { var d = iso.slice(0, 10); return d >= ini && d <= fim; };
   U.diasEntre = function (a, b) { return Math.round((U.parse(b) - U.parse(a)) / 86400000); };
-  U.trimestre = function (iso) {
+  U.bimestre = function (iso) {
     var md = iso.slice(5, 10);
-    var t = md <= '05-15' ? 1 : (md <= '08-15' ? 2 : 3);
+    var t = md <= '04-17' ? 1 : md <= '06-30' ? 2 : md <= '09-30' ? 3 : 4;
     return { ano: +iso.slice(0, 4), t: t, chave: iso.slice(0, 4) + '-' + t };
   };
   U.primeiro = function (nome) {
@@ -137,7 +142,8 @@
   };
 
   /* ---------- Estado ---------- */
-  var KEY = 'educ_prototipo_v1';
+  var guiado = document.body.hasAttribute('data-guia');
+  var KEY = guiado ? 'educ_guia_p04_v2' : 'educ_prototipo_v1';
   var VER = 3;
   var memoria = null; // fallback quando localStorage não está disponível
   var store = E.store = { state: null, persistente: true };
@@ -170,7 +176,7 @@
   }
   store.load = function () {
     var raw = null;
-    try { raw = window.localStorage.getItem(KEY); } catch (e) { store.persistente = false; raw = memoria; }
+    try { raw = (guiado ? window.sessionStorage : window.localStorage).getItem(KEY); } catch (e) { store.persistente = false; raw = memoria; }
     if (raw) {
       try {
         var s = JSON.parse(raw);
@@ -180,6 +186,7 @@
           if (!s.posts) s.posts = U.clone(S.posts);
           if (!s.postAttachments) s.postAttachments = U.clone(S.postAttachments);
           if (!s.gradeConfig) s.gradeConfig = U.clone(S.gradeConfig);
+          s.gradeConfig.regime = 'bimestre';
           if (!s.subjects) s.subjects = U.clone(S.subjects);
           if (!s.grades) s.grades = U.clone(S.grades);
           if (!s.gradeViews) s.gradeViews = U.clone(S.gradeViews);
@@ -216,7 +223,7 @@
   };
   store.save = function () {
     var raw = JSON.stringify(store.state);
-    try { window.localStorage.setItem(KEY, raw); } catch (e) { store.persistente = false; memoria = raw; }
+    try { (guiado ? window.sessionStorage : window.localStorage).setItem(KEY, raw); } catch (e) { store.persistente = false; memoria = raw; }
   };
 
   /* Contexto global da turma ativa (controlado pelo cabeçalho superior) */
@@ -288,8 +295,8 @@
     var w = S.escola.semana;
     return Q.regsAluno(id).filter(function (r) { return U.entre(r.data, w.ini, w.fim); });
   };
-  Q.regsTrimestre = function (id) {
-    var t = S.escola.trimestre;
+  Q.regsBimestre = function (id, bim) {
+    var t = E.fechamento.periodoInfo(bim || '4');
     return Q.regsAluno(id).filter(function (r) { return U.entre(r.data, t.ini, t.fim); });
   };
   Q.anoDoRegistro = function (aluno, r) {
@@ -297,15 +304,15 @@
     for (var i = 0; i < aluno.hist.length; i++) if (aluno.hist[i].ano === ano) return aluno.hist[i];
     return { ano: ano, turma: '—', prof: r.autora };
   };
-  /* Sinais de atenção: 2+ registros de atenção (fora saúde) no trimestre, ou registro de saúde nos últimos 30 dias */
+  /* Sinais de atenção: 2+ registros de atenção (fora saúde) no bimestre, ou registro de saúde nos últimos 30 dias */
   Q.sinais = function (id) {
-    var t = S.escola.trimestre, out = [];
+    var t = E.fechamento.periodoInfo('4'), out = [];
     var regs = Q.regsAluno(id);
     var att = regs.filter(function (r) { return r.dim !== 'sau' && Q.tom(r) === 'atencao' && U.entre(r.data, t.ini, t.fim); });
     if (att.length >= 2) {
       var temas = {};
       att.forEach(function (r) { r.marc.forEach(function (m) { if (m !== 'dificuldade') temas[m] = 1; }); });
-      out.push(U.plural(att.length, 'registro de atenção', 'registros de atenção') + ' no trimestre (' + Object.keys(temas).join(', ') + ')');
+      out.push(U.plural(att.length, 'registro de atenção', 'registros de atenção') + ' no bimestre (' + Object.keys(temas).join(', ') + ')');
     }
     var sau = regs.filter(function (r) { return r.dim === 'sau' && U.diasEntre(r.data, S.HOJE) <= 30 && U.diasEntre(r.data, S.HOJE) >= 0; });
     if (sau.length) out.push('Saúde: registro em ' + U.dataCurta(sau[0].data) + ' (' + sau[0].marc.join(', ') + ')');
@@ -333,23 +340,29 @@
     A: { k: 'A', nome: 'Atraso', curto: 'A' },
     J: { k: 'J', nome: 'Justificada', curto: 'J' }
   };
-  Q.diasPresenca = function () {
-    var base = ['2026-11-30', '2026-12-01', '2026-12-02', S.HOJE];
-    var extras = Object.keys(store.state.presencas || {}).filter(function (d) { return base.indexOf(d) < 0; });
-    return base.concat(extras).sort();
+  // A base original armazena apenas as exceções do 4º B. Só uma chamada salva
+  // autoriza interpretar os demais alunos daquela mesma turma como presentes.
+  Q.chamadas = function (turma) {
+    if (turma === '4B') return store.state.presencas;
+    var outras = store.state.chamadasPorTurma || (store.state.chamadasPorTurma = {});
+    return outras[turma] || (outras[turma] = {});
   };
-  Q.presencaDia = function (iso) {
-    var p = (store.state.presencas || {})[iso];
+  Q.diasPresenca = function (turma) {
+    var chamadas = Q.chamadas(turma || '4B');
+    return [S.HOJE].concat(Object.keys(chamadas).filter(d => d < S.HOJE && chamadas[d].salva).sort().reverse());
+  };
+  Q.presencaDia = function (iso, turma) {
+    var p = Q.chamadas(turma || '4B')[iso];
     return p || { salva: false, hora: '', registros: {} };
   };
   Q.statusPresenca = function (iso, alunoId) {
-    var d = Q.presencaDia(iso);
+    var d = Q.presencaDia(iso, Q.aluno(alunoId).turma);
     var r = d.registros && d.registros[alunoId];
     return r ? { s: r.s || 'P', obs: r.obs || '' } : { s: 'P', obs: '' };
   };
   Q.resumoPresencaDia = function (iso, turma) {
     var al = Q.alunosTurma(turma || '4B');
-    var d = Q.presencaDia(iso);
+    var d = Q.presencaDia(iso, turma);
     var p = 0, f = 0, a = 0, j = 0;
     al.forEach(function (x) {
       var s = Q.statusPresenca(iso, x.id).s;
@@ -359,14 +372,14 @@
       else p++;
     });
     return {
-      total: al.length, presentes: p, faltas: f, atrasos: a, justificadas: j,
+      total: al.length, presentes: d.salva ? p : 0, faltas: f, atrasos: a, justificadas: j,
       salva: !!d.salva, hora: d.hora || '',
-      taxa: al.length ? (p + a) / al.length : 1
+      taxa: d.salva && al.length ? (p + a) / al.length : null
     };
   };
-  Q.resumoPresencaAluno = function (alunoId) {
-    var pres = store.state.presencas || {};
-    var datas = Object.keys(pres).filter(function (k) { return pres[k] && pres[k].salva; }).sort();
+  Q.resumoPresencaAluno = function (alunoId, periodo) {
+    var pres = Q.chamadas(Q.aluno(alunoId).turma);
+    var datas = Object.keys(pres).filter(function (k) { return pres[k] && pres[k].salva && k <= S.HOJE && (!periodo || U.entre(k, periodo.ini, periodo.fim)); }).sort();
     var p = 0, f = 0, a = 0, j = 0, hist = [];
     datas.forEach(function (iso) {
       var st = Q.statusPresenca(iso, alunoId);
@@ -377,11 +390,11 @@
       hist.push({ data: iso, s: st.s, obs: st.obs });
     });
     var dias = datas.length;
-    return { dias: dias, presentes: p, faltas: f, atrasos: a, justificadas: j, taxa: dias ? (p + a) / dias : 1, hist: hist.reverse() };
+    return { dias: dias, presentes: p, faltas: f, atrasos: a, justificadas: j, taxa: dias ? (p + a) / dias : null, hist: hist.reverse() };
   };
   Q.taxaPresencaTurma = function (turma) {
-    var pres = store.state.presencas || {};
-    var datas = Object.keys(pres).filter(function (k) { return pres[k] && pres[k].salva; });
+    var pres = Q.chamadas(turma || '4B');
+    var datas = Object.keys(pres).filter(function (k) { return pres[k] && pres[k].salva && k <= S.HOJE; });
     if (!datas.length) return { dias: 0, taxa: null };
     var soma = 0;
     datas.forEach(function (iso) { soma += Q.resumoPresencaDia(iso, turma || '4B').taxa; });
@@ -771,6 +784,9 @@
     var limpo = String(texto || '').trim();
     if (!limpo) return { ok: false, erro: 'Escreva uma mensagem antes de enviar.' };
     var t = tipo === 'justificativa' ? 'justificativa' : 'mensagem';
+    if (t === 'justificativa' && (extra.data_ref || S.HOJE) > S.HOJE) {
+      return {ok:false, erro:'A data da justificativa é posterior à data da demonstração.'};
+    }
     var hora = U.agoraHora();
     var item = {
       id: store.novoId(),
@@ -792,16 +808,14 @@
     store.state.interacoes = store.state.interacoes || [];
     store.state.interacoes.push(item);
 
-    // Se for justificativa de falta de aluno do 4º B, atualiza automaticamente a chamada do dia
-    if (t === 'justificativa' && cur.aluno.turma === '4B' && item.data_ref) {
-      store.state.presencas = store.state.presencas || {};
-      var dia = store.state.presencas[item.data_ref] || { salva: true, hora: hora, registros: {} };
-      dia.registros = dia.registros || {};
-      dia.registros[cur.aluno.id] = {
-        s: 'J',
-        obs: cur.responsavel.nome + ' (' + cur.vinculo.parentesco + '): ' + limpo.slice(0, 90)
-      };
-      store.state.presencas[item.data_ref] = dia;
+    // A comunicação não cria chamada nem altera a frequência de colegas.
+    if (t === 'justificativa') {
+      var dia = Q.chamadas(cur.aluno.turma)[item.data_ref];
+      var registro = dia && dia.salva && dia.registros && dia.registros[cur.aluno.id];
+      if (registro && registro.s === 'F') {
+        registro.s = 'J';
+        registro.obs = 'Justificativa recebida da família';
+      }
     }
 
     store.save();
@@ -907,7 +921,7 @@
         return [];
       }
       lista = lista.filter(function (p) {
-        if (p.visibility_scope === 'ALL') return true;
+        if (p.visibility_scope === 'ALL') return p.turma_id === 'escola' || p.turma_id === Q.aluno(viewer.aluno_id).turma;
         return p.visibility_scope === 'STUDENT_SPECIFIC' && p.target_student_id === viewer.aluno_id;
       });
     } else if (viewer.role !== 'professora' && viewer.role !== 'gestao') {
@@ -972,19 +986,23 @@
       turmaId = ses.aluno.turma;
     } else if (role === 'professora' || role === 'gestao') {
       var sesEsc = auth.sessao ? auth.sessao() : null;
-      var turmaProf = opts.turma_id || (E.turmaAtiva ? E.turmaAtiva.get('professora') : '4B');
+      if (!sesEsc || !sesEsc.user || sesEsc.role !== (role === 'professora' ? 'prof' : 'gestao')) {
+        return {ok:false, erro:'Entre com a conta que fará a publicação.'};
+      }
+      var turmaProf = sesEsc.user.turma;
       scope = opts.visibility_scope === 'STUDENT_SPECIFIC' ? 'STUDENT_SPECIFIC' : 'ALL';
       if (scope === 'STUDENT_SPECIFIC') {
         var al = Q.aluno(opts.target_student_id);
         if (!al) return { ok: false, erro: 'Selecione um aluno específico para este post privado.' };
+        if (role === 'professora' && al.turma !== turmaProf) return {ok:false, erro:'Selecione um aluno da sua turma.'};
         targetStudentId = al.id;
         turmaId = al.turma;
       } else {
         targetStudentId = null;
         turmaId = role === 'gestao' ? 'escola' : turmaProf;
       }
-      authorId = role === 'gestao' ? 'marta' : (sesEsc && sesEsc.role === 'prof' && sesEsc.user ? sesEsc.user.id : 'helena');
-      authorName = role === 'gestao' ? 'Marta Azevedo' : (sesEsc && sesEsc.role === 'prof' && sesEsc.user ? sesEsc.user.nome : 'Prof.ª Helena Duarte');
+      authorId = sesEsc.user.id;
+      authorName = sesEsc.user.nome;
     } else {
       return { ok: false, erro: 'Perfil sem permissão para publicar.' };
     }
@@ -1034,10 +1052,10 @@
 
     var alvoAl = targetStudentId ? Q.aluno(targetStudentId) : null;
     var alvoTxt = scope === 'ALL'
-      ? (turmaId === 'escola' ? 'Mural · Toda a escola' : 'Mural · Turma 4º ano B')
+      ? (turmaId === 'escola' ? 'Mural · Toda a escola' : 'Mural · Turma ' + Q.turma(turmaId).nome)
       : (alvoAl ? alvoAl.nome + ' (' + Q.turma(alvoAl.turma).nome + ')' : targetStudentId);
     var acaoTxt = 'Publicou no mural (' + (scope === 'ALL' ? 'Público' : 'Privado do aluno') + (anexos.length ? ' · ' + U.plural(anexos.length, 'anexo', 'anexos') : '') + ')';
-    var perfilLog = role === 'responsavel' ? ('Responsável · ' + authorParentesco) : (role === 'gestao' ? 'Direção' : 'Professora');
+    var perfilLog = role === 'responsavel' ? ('Responsável · ' + authorParentesco) : sesEsc.user.cargo;
     store.logAcesso(acaoTxt, alvoTxt, false, authorName, perfilLog, role === 'responsavel' ? { responsavel_id: authorId } : null);
 
     return { ok: true, post: post };
@@ -1204,14 +1222,15 @@
     var al = Q.aluno(alunoId);
     if (!al) return { ok: false, erro: 'Aluno não encontrado.' };
     var sesGeral = E.auth && E.auth.sessao ? E.auth.sessao() : null;
-    var nomeAtor = (actor && actor.nome)
-      || (sesGeral && sesGeral.user && sesGeral.user.nome)
-      || (role === 'gestao' ? 'Marta Azevedo' : 'Prof.ª Helena Duarte');
+    if (sesGeral && sesGeral.role === 'prof' && sesGeral.user.turma !== al.turma)
+      return {ok:false, erro:'Este aluno pertence a outra turma.'};
+    if (!sesGeral || sesGeral.role !== (role === 'gestao' ? 'gestao' : 'prof')) return {ok:false, erro:'Perfil sem permissão para editar este fechamento.'};
+    var nomeAtor = sesGeral.user.nome;
     return {
       ok: true,
       aluno: al,
       nome: nomeAtor,
-      perfil: role === 'gestao' ? 'Direção' : 'Professora',
+      perfil: sesGeral.user.cargo,
       role: role
     };
   }
@@ -1229,6 +1248,7 @@
     if (!check.ok) return check;
     payload = payload || {};
     var f = garantirFechamento(alunoId, bim);
+    if (f.status === 'concluido') return {ok:false, erro:'Reabra o parecer antes de editar.'};
     if (typeof payload.sintese === 'string') {
       f.sintese = payload.sintese === fechSvc.sinteseSugerida(alunoId, bim) ? null : payload.sintese;
     }
@@ -1262,15 +1282,13 @@
     if (!check.ok) return check;
     payload = payload || {};
     var f = garantirFechamento(alunoId, bim);
-    if (typeof payload.sintese === 'string') {
-      f.sintese = payload.sintese === fechSvc.sinteseSugerida(alunoId, bim) ? null : payload.sintese;
-    }
-    if (typeof payload.observacoes === 'string') {
-      f.observacoes = payload.observacoes;
-    }
-    if (typeof payload.devolutiva === 'string') {
-      f.devolutiva = payload.devolutiva === fechSvc.devolutivaSugerida(alunoId, bim) ? null : payload.devolutiva;
-    }
+    if (f.status === 'concluido') return {ok:false, erro:'Reabra o parecer antes de publicar outra versão.'};
+    f.sintese = (payload.sintese || f.sintese || fechSvc.sinteseSugerida(alunoId, bim)).trim();
+    f.devolutiva = (payload.devolutiva || f.devolutiva || fechSvc.devolutivaSugerida(alunoId, bim)).trim();
+    if (typeof payload.observacoes === 'string') f.observacoes = payload.observacoes;
+    f.versao = (f.versao || 0) + 1;
+    f.ciencia_por = [];
+    if (bim === 'FINAL') f.talentosPublicados = U.clone(E.talentos.listar(alunoId).itens.filter(t => t.validado));
     f.status = 'concluido';
     f.status_code = 'PUBLISHED';
     f.data = S.HOJE;
@@ -1300,6 +1318,13 @@
     var check = validarEditorFechamento(actor, alunoId, info);
     if (!check.ok) return check;
     var f = garantirFechamento(alunoId, bim);
+    if (f.status === 'concluido') {
+      f.versao = f.versao || 1;
+      f.historico = f.historico || [];
+      f.historico.push(U.clone({versao:f.versao, sintese:f.sintese, observacoes:f.observacoes,
+        devolutiva:f.devolutiva, ciencia_por:f.ciencia_por, data:f.data, publicado_por:f.publicado_por}));
+      f.ciencia_por = [];
+    }
     f.status = 'revisao';
     f.status_code = 'DRAFT';
     f.updated_by = check.nome;
@@ -1364,7 +1389,7 @@
         nome: ses.responsavel.nome,
         parentesco: ses.vinculo.parentesco,
         quando: S.HOJE + 'T' + U.agoraHora(),
-        bimestre: bim
+        versao: f.versao || 1, bimestre: bim
       });
       store.save();
       store.logAcesso(
@@ -1385,13 +1410,13 @@
   var MAPA_DISC_TALENTO = {
     mat: { titulo: 'Pensamento Lógico-Matemático', area: 'raciocínio lógico e resolução de problemas' },
     port: { titulo: 'Expressão Escrita e Leitura', area: 'interpretação, leitura e produção textual' },
-    arte: { titulo: 'Expressão Artística e Criatividade', area: 'criatividade, sensibilidade estética e produção visual' },
+    art: { titulo: 'Expressão Artística e Criatividade', area: 'criatividade, sensibilidade estética e produção visual' },
     cien: { titulo: 'Investigação Científica e Curiosidade', area: 'observação, hipóteses e curiosidade investigativa' },
     hist: { titulo: 'Leitura Histórica e Senso Crítico', area: 'compreensão de contextos históricos e argumentação' },
     geo: { titulo: 'Visão Espacial e Consciência Socioambiental', area: 'leitura de espaço, território e sustentabilidade' },
     edfis: { titulo: 'Expressão Corporal e Espírito de Equipe', area: 'coordenação motora, movimento e cooperação' },
     ing: { titulo: 'Abertura Linguística e Comunicação', area: 'aquisição de vocabulário e expressão em língua adicional' },
-    relig: { titulo: 'Diálogo Ético e Empatia', area: 'escuta respeitosa, valores e convivência' }
+    rel: { titulo: 'Diálogo Ético e Empatia', area: 'escuta respeitosa, valores e convivência' }
   };
 
   function fmtNotaBR(v) {
@@ -1413,7 +1438,7 @@
         categoria: obj.categoria,
         fonte: obj.fonte,
         justificativa: obj.justificativa,
-        validado: true,
+        validado: false,
         editado: false,
         origem: 'auto'
       });
@@ -1438,16 +1463,16 @@
         }
       });
       notasValidas.sort(function (a, b) { return b.media - a.media; });
-      notasValidas.slice(0, 2).forEach(function (n, idx) {
-        if (idx === 0 || n.media >= 7.5) {
+      notasValidas.slice(0, 2).forEach(function (n) {
+        if (n.media >= 7.5) {
           var map = MAPA_DISC_TALENTO[n.id] || { titulo: 'Destaque em ' + n.nome, area: 'domínio consistente em ' + n.nome };
-          var evolTxt = n.delta >= 0.5 ? (' e evolução de +' + fmtNotaBR(n.delta) + ' ponto(s) ao longo do ano') : ' com regularidade nos bimestres';
+          var evolTxt = n.delta >= 0.5 ? (' e evolução de +' + fmtNotaBR(n.delta) + ' ponto(s)') : '';
           pushItem({
             id: 'tal_nota_' + n.id,
             titulo: map.titulo,
             categoria: 'Notas',
             fonte: n.nome + ' · média ' + fmtNotaBR(n.media),
-            justificativa: 'Destaque acadêmico em ' + n.nome + ' (média anual ' + fmtNotaBR(n.media) + ')' + evolTxt + ', evidenciando afinidade com ' + map.area + '.'
+            justificativa: 'Média de ' + fmtNotaBR(n.media) + ' em ' + n.nome + ' nos bimestres avaliados' + evolTxt + '. Possível afinidade com ' + map.area + '.'
           });
         }
       });
@@ -1475,29 +1500,29 @@
       });
     }
 
-    /* 3. Cruzamento de Registros Diários, "O que funciona" e Mural/Interações */
-    var regs = Q.regsAluno(alunoId).filter(function (r) { return r.dim !== 'sau'; });
+    /* Somente evidências pedagógicas do aluno, sem usar interações ou a
+       participação dos responsáveis como indício de competência. */
+    var regs = Q.regsAluno(alunoId).filter(function (r) {
+      return r.dim !== 'sau' && r.data.slice(0, 4) === '2026';
+    });
     var regsPos = regs.filter(function (r) { return Q.tom(r) === 'positivo'; });
-    var postsRel = (store.state.posts || []).filter(function (p) { return p.target_student_id === alunoId || (p.scope === 'SPECIFIC_STUDENT' && p.target_student_id === alunoId); });
-    var intsRel = Q.interacoesAluno ? Q.interacoesAluno(alunoId) : [];
-
-    var corpusQual = []
-      .concat(al.funciona || [])
-      .concat(regsPos.map(function (r) { return (r.nota || '') + ' ' + (r.marc || []).join(' '); }))
-      .concat(postsRel.map(function (p) { return p.content || ''; }));
+    var corpusQual = regsPos.map(function (r) {
+      return { texto: (r.nota || '') + ' ' + (r.marc || []).join(' '),
+        fonte: 'Registro de ' + U.dataBR(r.data) + ' · ' + Q.prof(r.autora).curto };
+    });
 
     /* 4. Cruzamento de Fechamentos Bimestrais (1º ao 4º Bimestre) */
     var bimsComTexto = 0;
     ['1', '2', '3', '4'].forEach(function (bId) {
       var fb = fechSvc.get(alunoId, bId);
-      var txtB = [fb.sintese || '', fb.observacoes || '', fb.devolutiva || ''].join(' ').trim();
+      if (fb.status !== 'concluido') return;
+      var txtB = [fb.sintese || '', fb.observacoes || ''].join(' ').trim();
       if (txtB) {
         bimsComTexto += 1;
-        corpusQual.push(txtB);
+        corpusQual.push({ texto: txtB, fonte: 'Parecer publicado · ' + bId + 'º bimestre' });
       }
     });
 
-    var textoLower = corpusQual.join(' ').toLowerCase();
     var padroesQual = [
       {
         id: 'tal_colab',
@@ -1528,42 +1553,20 @@
     var qualAdicionados = 0;
     padroesQual.forEach(function (pq) {
       if (qualAdicionados >= 2) return;
-      if (pq.rx.test(textoLower)) {
-        var fontesTxt = [];
-        if (regsPos.length) fontesTxt.push(U.plural(regsPos.length, 'registro positivo', 'registros positivos'));
-        if (bimsComTexto) fontesTxt.push(U.plural(bimsComTexto, 'parecer bimestral', 'pareceres bimestrais'));
-        if (postsRel.length) fontesTxt.push(U.plural(postsRel.length, 'postagem no mural', 'postagens no mural'));
-        var detalheFunc = al.funciona && al.funciona.length ? (' Destaque recorrente: "' + U.semPonto(al.funciona[0]) + '".') : '.';
+      var evidencia = corpusQual.find(function (item) {
+        return pq.rx.test(item.texto.toLowerCase());
+      });
+      if (evidencia) {
         pushItem({
           id: pq.id,
           titulo: pq.titulo,
-          categoria: bimsComTexto >= 2 ? 'Registros & Fechamentos' : 'Registros & Mural',
-          fonte: fontesTxt.length ? fontesTxt.slice(0, 2).join(' · ') : 'Observação pedagógica',
-          justificativa: pq.justBase + ', confirmado nos registros do ano' + (bimsComTexto ? ' e nos fechamentos do 1º ao ' + bimsComTexto + 'º bimestre' : '') + detalheFunc
+          categoria: 'Observação pedagógica',
+          fonte: evidencia.fonte,
+          justificativa: pq.justBase + '.'
         });
         qualAdicionados += 1;
       }
     });
-
-    if (intsRel.length >= 2 && itens.length < 5) {
-      pushItem({
-        id: 'tal_fam',
-        titulo: 'Vínculo e Parceria Família-Escola',
-        categoria: 'Mural & Interações',
-        fonte: U.plural(intsRel.length + postsRel.length, 'interação registrada', 'interações registradas'),
-        justificativa: 'Acompanhamento ativo dos responsáveis no portal e no mural escolar, favorecendo combinados consistentes para a transição de ano.'
-      });
-    }
-
-    if (!itens.length) {
-      pushItem({
-        id: 'tal_geral',
-        titulo: 'Potencial em Desenvolvimento',
-        categoria: 'Fechamentos',
-        fonte: 'Síntese anual 2026',
-        justificativa: 'Percurso em construção ao longo do ano letivo; recomenda-se registrar e validar potencialidades específicas com a equipe pedagógica.'
-      });
-    }
 
     return {
       itens: itens.slice(0, 5),
@@ -1572,7 +1575,7 @@
         mediaGeral: bol ? bol.mediaGeral : null,
         freqPct: freqPct,
         regsPositivos: regsPos.length,
-        postsRel: postsRel.length + intsRel.length,
+        postsRel: 0,
         bimsAnalisados: bimsComTexto
       }
     };
@@ -1602,6 +1605,7 @@
     var alvo = f.talentos.filter(function (t) { return t.id === talId; })[0];
     if (!alvo) return { ok: false, erro: 'Insight não encontrado.' };
     alvo.validado = !alvo.validado;
+    alvo.revisado = true;
     f.updated_by = check.nome;
     f.updated_role = check.role;
     f.atualizado_em = S.HOJE + 'T' + U.agoraHora();
@@ -1661,6 +1665,12 @@
     var check = validarEditorFechamento(actor, alunoId, fechSvc.periodoInfo('FINAL'));
     if (!check.ok) return check;
     var f = garantirTalentosSalvos(alunoId);
+    var alvo = f.talentos.find(function (t) { return t.id === talId; });
+    if (!alvo) return { ok: false, erro: 'Sugestão não encontrada.' };
+    if (alvo.origem !== 'manual') {
+      f.talentosRecusados = f.talentosRecusados || [];
+      if (f.talentosRecusados.indexOf(talId) < 0) f.talentosRecusados.push(talId);
+    }
     f.talentos = f.talentos.filter(function (t) { return t.id !== talId; });
     f.updated_by = check.nome;
     f.updated_role = check.role;
@@ -1673,8 +1683,14 @@
     var check = validarEditorFechamento(actor, alunoId, fechSvc.periodoInfo('FINAL'));
     if (!check.ok) return check;
     var f = garantirFechamento(alunoId, 'FINAL');
-    var manuais = Array.isArray(f.talentos) ? f.talentos.filter(function (t) { return t.origem === 'manual'; }) : [];
-    f.talentos = U.clone(talSvc.analisarAuto(alunoId).itens).concat(manuais);
+    // Uma nova classificação pode deixar de sugerir um item já revisado.
+    // Conservar a decisão docente mesmo quando o item sair da lista automática.
+    var preservados = (f.talentos || []).filter(function (t) {
+      return t.origem === 'manual' || t.editado || (t.revisado && t.id !== 'tal_fam');
+    });
+    var ignorados = new Set((f.talentosRecusados || []).concat(preservados.map(function (t) { return t.id; })));
+    var novos = talSvc.analisarAuto(alunoId).itens.filter(function (t) { return !ignorados.has(t.id); });
+    f.talentos = preservados.concat(novos);
     f.updated_by = check.nome;
     f.updated_role = check.role;
     f.atualizado_em = S.HOJE + 'T' + U.agoraHora();
@@ -1683,17 +1699,29 @@
   };
 
   /* ---------- Dossiê de Transição e Encerramento (unificado ao Fechamento Final) ---------- */
+  // No cenário de 2027, as regentes trocam de turma e a letra da classe é mantida.
+  var destino2027 = {
+    '4A': { turma: '5º ano A', docente: 'helena' },
+    '4B': { turma: '5º ano B', docente: 'patricia' }
+  };
+  fechSvc.turmaRecebida = function (docenteId) {
+    return Object.keys(destino2027).find(function (k) { return destino2027[k].docente === docenteId; });
+  };
+  fechSvc.transicaoTurma = function (turmaId) {
+    var t = Q.turma(turmaId), destino = destino2027[turmaId];
+    if (!t || !destino) return { origemTurma: '—', destinoTurma: '2027', profEntrega: 'Professora', profRecebe: 'Próxima professora' };
+    var ses = E.auth.sessao();
+    return {
+      origemTurma: t.nome + ' (2026)',
+      destinoTurma: destino.turma + ' (2027)',
+      profEntrega: Q.prof(t.prof).nome,
+      profRecebe: Q.prof(destino.docente).nome,
+      isRecebimentoProfAtual: !!ses && ses.role === 'prof' && ses.user.id === destino.docente
+    };
+  };
   fechSvc.transicaoMeta = function (alunoId) {
     var al = Q.aluno(alunoId);
-    if (!al) return { origemTurma: '—', destinoTurma: '2027', profEntrega: 'Professora', profRecebe: 'Próxima professora' };
-    var is4B = al.turma === '4B';
-    return {
-      origemTurma: is4B ? '4º ano B (2026)' : '4º ano A (2026)',
-      destinoTurma: is4B ? '5º ano B (2027)' : '5º ano A (2027)',
-      profEntrega: is4B ? 'Prof.ª Helena Duarte' : 'Prof.ª Patrícia Nunes',
-      profRecebe: is4B ? 'Prof.ª Patrícia Nunes' : 'Prof.ª Helena Duarte',
-      isRecebimentoProfAtual: !is4B
-    };
+    return fechSvc.transicaoTurma(al && al.turma);
   };
 
   function linhasParaTexto(v) {
@@ -1721,6 +1749,8 @@
       ciclo = 'consolidado';
     }
 
+    // Um aceite da regente de origem ou da gestão não substitui o da destinatária.
+    if (ciclo === 'recebido' && saved && saved.recebido_por && saved.recebido_por !== meta.profRecebe) ciclo = 'consolidado';
     function pick(k, fallback) {
       if (saved && typeof saved[k] === 'string') return saved[k];
       if (typeof dPrep[k] === 'string') return dPrep[k];
@@ -1736,10 +1766,10 @@
       saude: pick('saude', base.saude || ''),
       fontes: rAuto.fontes || { n: Q.regsAluno(alunoId).length, anos: ['2026'], profs: 1 },
       consolidado_por: (saved && saved.consolidado_por) || (ciclo !== 'em_preparacao' ? meta.profEntrega : null),
-      consolidado_em: (saved && saved.consolidado_em) || dPrep.data || (al && al.turma === '4A' ? '2026-11-27' : null),
-      recebido_por: (saved && saved.recebido_por) || (lidoLegacy ? meta.profRecebe : null),
-      recebido_role: (saved && saved.recebido_role) || (lidoLegacy ? 'professora' : null),
-      recebido_em: (saved && saved.recebido_em) || (lidoLegacy ? S.HOJE : null),
+      consolidado_em: ciclo === 'em_preparacao' ? null : ((saved && saved.consolidado_em) || dPrep.data || (dSeed2027 ? '2026-11-27' : null)),
+      recebido_por: ciclo === 'recebido' ? meta.profRecebe : null,
+      recebido_role: ciclo === 'recebido' ? 'professora' : null,
+      recebido_em: ciclo === 'recebido' ? ((saved && saved.recebido_em) || S.HOJE) : null,
       atualizado_por: (saved && saved.atualizado_por) || null,
       atualizado_em: (saved && saved.atualizado_em) || null,
       meta: meta
@@ -1773,6 +1803,7 @@
     payload = payload || {};
     var f = garantirDossieSalvo(alunoId);
     var d = f.dossie;
+    if (d.ciclo_status !== 'em_preparacao') return { ok: false, erro: 'Reabra o dossiê antes de editar.' };
     ['resumo', 'funciona', 'atencoes', 'pendencias', 'saude'].forEach(function (k) {
       if (typeof payload[k] === 'string') d[k] = payload[k];
     });
@@ -1799,6 +1830,7 @@
     if (!check.ok) return check;
     payload = payload || {};
     var f = garantirDossieSalvo(alunoId);
+    if (f.dossie.ciclo_status !== 'em_preparacao') return { ok: false, erro: 'Dossiê já consolidado.' };
     if (!Array.isArray(f.talentos)) {
       f.talentos = U.clone(talSvc.analisarAuto(alunoId).itens);
     }
@@ -1839,30 +1871,29 @@
     return { ok: true, dossie: fechSvc.getDossie(alunoId) };
   };
 
-  fechSvc.receberDossie = function (alunoId, actor) {
-    var check = validarEditorFechamento(actor, alunoId, fechSvc.periodoInfo('FINAL'));
-    if (!check.ok) return check;
+  fechSvc.receberDossie = function (alunoId) {
+    // O recebimento é da próxima regente, sem conceder edição do fechamento de 2026.
+    var aluno = Q.aluno(alunoId);
+    if (!aluno) return { ok: false, erro: 'Aluno não encontrado.' };
+    var atual = fechSvc.getDossie(alunoId);
+    if (!atual.meta.isRecebimentoProfAtual) return { ok: false, erro: 'Somente a regente de destino pode confirmar o recebimento.' };
+    if (atual.ciclo_status !== 'consolidado') return { ok: false, erro: 'O dossiê precisa estar consolidado e aguardando leitura.' };
+    var nome = E.auth.sessao().user.nome;
     var f = garantirDossieSalvo(alunoId);
     var d = f.dossie;
-    if (d.ciclo_status === 'em_preparacao') {
-      return { ok: false, erro: 'Consolide o dossiê antes de confirmar o recebimento para o próximo ano.' };
-    }
     d.ciclo_status = 'recebido';
-    d.recebido_por = check.nome;
-    d.recebido_role = check.role;
+    d.recebido_por = nome;
+    d.recebido_role = 'professora';
     d.recebido_em = S.HOJE + 'T' + U.agoraHora();
     store.state.lidos2027 = store.state.lidos2027 || {};
     store.state.lidos2027[alunoId] = true;
-    f.updated_by = check.nome;
-    f.updated_role = check.role;
-    f.atualizado_em = d.recebido_em;
     store.save();
     store.logAcesso(
       'Confirmou recebimento do Dossiê de Transição (2027)',
-      check.aluno.nome + ' (' + Q.turma(check.aluno.turma).nome + ')',
+      aluno.nome + ' (' + Q.turma(aluno.turma).nome + ')',
       !!(d.saude && d.saude.trim()),
-      check.nome,
-      check.perfil
+      nome,
+      'Professora'
     );
     return { ok: true, dossie: fechSvc.getDossie(alunoId) };
   };
@@ -1872,10 +1903,16 @@
     if (!check.ok) return check;
     var f = garantirDossieSalvo(alunoId);
     f.dossie.ciclo_status = 'em_preparacao';
+    f.dossie.recebido_por = f.dossie.recebido_role = f.dossie.recebido_em = null;
+    f.dossie.consolidado_por = f.dossie.consolidado_em = null;
+    if (store.state.lidos2027) delete store.state.lidos2027[alunoId];
     f.dossie.atualizado_por = check.nome;
     f.dossie.atualizado_em = S.HOJE + 'T' + U.agoraHora();
     store.state.dossiesPrep = store.state.dossiesPrep || {};
-    if (store.state.dossiesPrep[alunoId]) store.state.dossiesPrep[alunoId].status = 'rascunho';
+    if (store.state.dossiesPrep[alunoId]) {
+      store.state.dossiesPrep[alunoId].status = 'rascunho';
+      delete store.state.dossiesPrep[alunoId].data;
+    }
     store.save();
     store.logAcesso(
       'Reabriu Dossiê de Transição para edição',
@@ -1894,14 +1931,14 @@
 
   notasSvc.config = function () {
     var cfg = (store.state && store.state.gradeConfig) || S.gradeConfig;
-    var isTri = cfg.regime === 'trimestre';
+
     return {
-      regime: isTri ? 'trimestre' : 'bimestre',
+      regime: 'bimestre',
       mediaAprovacao: Number(cfg.mediaAprovacao) || 6.0,
       pesos: cfg.pesos || { prova: 0.5, trabalho: 0.3, participacao: 0.2 },
-      periodos: isTri ? [1, 2, 3] : [1, 2, 3, 4],
-      rotuloCurto: isTri ? 'T' : 'B',
-      rotuloLongo: isTri ? 'Trimestre' : 'Bimestre'
+      periodos: [1, 2, 3, 4],
+      rotuloCurto: 'B',
+      rotuloLongo: 'Bimestre'
     };
   };
 
@@ -2048,14 +2085,23 @@
     };
   };
 
-  notasSvc.atualizarConfig = function (patch, actor) {
+  function autorDiario() {
+    var ses = auth.sessao();
+    if (!ses || !ses.user) return null;
+    var u = ses.user;
+    return { id: u.id, nome: u.nome, cargo: u.cargo, turma: u.turma,
+      role: ses.role === 'prof' ? 'professora' : ses.role };
+  }
+
+  notasSvc.atualizarConfig = function (patch) {
+    var actor = autorDiario();
     if (!actor || actor.role !== 'gestao') {
       store.logAcesso('Tentativa de alterar configuração de notas sem permissão — negado', 'Configuração de notas', false, actor && actor.nome ? actor.nome : 'Usuário', 'Sem permissão', { negado: true });
       return { ok: false, erro: 'Apenas a Gestão pode alterar a média de aprovação ou o regime de períodos.' };
     }
     patch = patch || {};
     var cfg = store.state.gradeConfig;
-    if (patch.regime === 'bimestre' || patch.regime === 'trimestre') cfg.regime = patch.regime;
+    cfg.regime = 'bimestre';
     if (patch.mediaAprovacao !== undefined) {
       var m = parseFloat(patch.mediaAprovacao);
       if (isNaN(m) || m < 4.0 || m > 8.0) return { ok: false, erro: 'Média de aprovação deve ficar entre 4,0 e 8,0.' };
@@ -2063,16 +2109,17 @@
     }
     store.save();
     store.logAcesso(
-      'Atualizou regra de avaliação (' + (cfg.regime === 'bimestre' ? 'Bimestral' : 'Trimestral') + ' · média ' + notasSvc.formatNota(cfg.mediaAprovacao) + ')',
+      'Atualizou regra de avaliação (' + 'Bimestral' + ' · média ' + notasSvc.formatNota(cfg.mediaAprovacao) + ')',
       'Colégio Horizonte',
       false,
-      actor.nome || 'Marta Azevedo',
-      'Direção'
+      actor.nome,
+      actor.cargo || 'Gestão'
     );
     return { ok: true, config: notasSvc.config() };
   };
 
-  notasSvc.toggleDisciplina = function (subjectId, actor) {
+  notasSvc.toggleDisciplina = function (subjectId) {
+    var actor = autorDiario();
     if (!actor || actor.role !== 'gestao') {
       store.logAcesso('Tentativa de alterar grade curricular sem permissão — negado', subjectId, false, actor && actor.nome ? actor.nome : 'Usuário', 'Sem permissão', { negado: true });
       return { ok: false, erro: 'Apenas a Gestão pode ativar ou desativar disciplinas opcionais.' };
@@ -2086,14 +2133,15 @@
       (sub.active ? 'Ativou' : 'Desativou') + ' disciplina opcional: ' + sub.name,
       'Grade Curricular · Fundamental I',
       false,
-      actor.nome || 'Marta Azevedo',
-      'Direção'
+      actor.nome,
+      actor.cargo || 'Gestão'
     );
     return { ok: true, subject: sub };
   };
 
   /* Salvamento em lote (estilo diário de classe): exclusivo para Professora e Gestão */
-  notasSvc.salvarLote = function (turmaId, subjectId, period, entradas, actor) {
+  notasSvc.salvarLote = function (turmaId, subjectId, period, entradas, confirmar) {
+    var actor = autorDiario();
     var role = actor && actor.role;
     if (role !== 'professora' && role !== 'gestao') {
       var ses = auth.atual();
@@ -2107,20 +2155,21 @@
       );
       return { ok: false, erro: 'Acesso negado: apenas Professora e Gestão podem lançar ou editar notas.' };
     }
+    if (role === 'professora' && actor.turma !== turmaId) return { ok: false, erro: 'Selecione a turma da professora.' };
     var sub = notasSvc.disciplina(subjectId);
-    if (!sub) return { ok: false, erro: 'Disciplina inválida.' };
+    if (!sub || !sub.active) return { ok: false, erro: 'Disciplina inválida ou inativa.' };
     var p = parseInt(period, 10);
     if (isNaN(p) || p < 1 || p > 4) return { ok: false, erro: 'Período inválido.' };
 
-    var teacherId = (actor && actor.id) || (role === 'gestao' ? 'marta' : 'helena');
-    var teacherName = (actor && actor.nome) || (role === 'gestao' ? 'Marta Azevedo' : 'Prof.ª Helena Duarte');
+    var teacherId = actor.id;
+    var teacherName = actor.nome;
     var agora = S.HOJE + 'T' + U.agoraHora();
     var validados = [];
 
     for (var i = 0; i < (entradas || []).length; i++) {
       var ent = entradas[i];
       var al = Q.aluno(ent.aluno_id);
-      if (!al || al.turma !== turmaId) continue;
+      if (!al || al.turma !== turmaId) return { ok: false, erro: 'Confira a turma e os alunos antes de salvar.' };
 
       if (ent.modo === 'consolidada') {
         var pc = notasSvc.parseNota(ent.nota_consolidada);
@@ -2139,8 +2188,29 @@
       }
     }
 
+    // Confirma o lote após validar todas as linhas e antes de gravar qualquer mudança.
+    var perdas = [];
+    validados.forEach(function (v) {
+      var antiga = notasSvc.nota(v.aluno.id, subjectId, p);
+      if (!antiga) return;
+      var efeito = '';
+      if (v.empty) efeito = 'excluir a nota do bimestre';
+      else if (v.modo === 'consolidada' && antiga.nota_consolidada == null) efeito = 'substituir as parciais pela nota consolidada';
+      else if (v.modo === 'parcial' && antiga.nota_consolidada != null) efeito = 'substituir a nota consolidada pelas parciais';
+      else if (['prova', 'trabalho', 'participacao'].some(function (campo) {
+        return antiga[campo] != null && v[campo] == null;
+      })) efeito = 'excluir componente da nota';
+      if (efeito) perdas.push(v.aluno.nome + ' — ' + efeito);
+    });
+    if (perdas.length) {
+      var aviso = sub.name + ' · ' + notasSvc.periodoNome(p) + '\n\n' + perdas.join('\n') +
+        '\n\nOs valores anteriores serão removidos. Confirmar o salvamento de todo o lote?';
+      if (typeof confirmar !== 'function' || !confirmar(aviso)) {
+        return { ok: false, erro: 'Nenhuma alteração salva. O rascunho foi mantido.' };
+      }
+    }
     store.state.grades = store.state.grades || [];
-    var salvos = 0;
+    var salvos = 0, excluidos = 0;
     validados.forEach(function (v) {
       var idx = -1;
       for (var j = 0; j < store.state.grades.length; j++) {
@@ -2148,7 +2218,7 @@
         if (g.aluno_id === v.aluno.id && g.subject_id === subjectId && g.period === p) { idx = j; break; }
       }
       if (v.empty) {
-        if (idx >= 0) store.state.grades.splice(idx, 1);
+        if (idx >= 0) { store.state.grades.splice(idx, 1); excluidos++; }
         return;
       }
       var novo = {
@@ -2175,13 +2245,13 @@
     store.save();
     var turma = Q.turma(turmaId);
     store.logAcesso(
-      'Lançou notas em lote (' + sub.name + ' · ' + notasSvc.periodoNome(p) + ' · ' + U.plural(salvos, 'aluno', 'alunos') + ')',
+      'Alterou notas em lote (' + sub.name + ' · ' + notasSvc.periodoNome(p) + ' · ' + U.plural(salvos, 'nota salva', 'notas salvas') + ' · ' + U.plural(excluidos, 'exclusão', 'exclusões') + ')',
       turma ? turma.nome : turmaId,
       false,
       teacherName,
-      role === 'gestao' ? 'Direção' : 'Professora'
+      actor.cargo || (role === 'gestao' ? 'Gestão' : 'Professora')
     );
-    return { ok: true, salvos: salvos, updated_at: agora };
+    return { ok: true, salvos: salvos, excluidos: excluidos, updated_at: agora };
   };
 
   /* Ciência auditada do boletim pelo responsável logado */
@@ -2199,7 +2269,7 @@
       );
       return { ok: false, erro: 'Acesso negado: este aluno não está vinculado à sessão ativa.' };
     }
-    var scope = periodScope || ('Boletim 2026 (' + (notasSvc.config().regime === 'bimestre' ? 'Bimestral' : 'Trimestral') + ')');
+    var scope = periodScope || ('Boletim 2026 (' + 'Bimestral' + ')');
     store.state.gradeViews = store.state.gradeViews || [];
     var ja = store.state.gradeViews.some(function (v) {
       return v.aluno_id === alunoId && v.responsavel_id === ses.responsavel.id && v.period_scope === scope;

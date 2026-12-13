@@ -45,7 +45,8 @@
       ['#/lote', 'Registro em lote'],
       ['#/aluno/lucas', 'Perfil do Lucas (Visão geral)'],
       ['#/aluno/lucas/notas', 'Boletim do Lucas'],
-      ['#/aluno/lucas/fechamento', 'Fechamento & Dossiê Final (Lucas)']
+      ['#/aluno/lucas/fechamento', 'Fechamento & Dossiê Final (Lucas)'],
+      ['#/passagem', 'Passagem de turma · entregar e receber']
     ],
     aluno: [
       ['#/portal', 'Início da sessão Aluno'],
@@ -79,7 +80,7 @@
 
   app.go = function (hash) { if (location.hash === hash) app.render(); else location.hash = hash; };
 
-  E.LOGO_URL = '/assets/aistudio/image_310c95bf.png';
+  E.LOGO_URL = document.getElementById('marca').href;
 
   function topbar(perfil, ses) {
     var homeHref = ses && !ses.pendenteSelecaoAluno ? E.auth.homePorRole(ses.role) : '#/login';
@@ -150,6 +151,9 @@
       ? (ses && ses.responsavel ? 'Perfil Aluno · ' + U.esc(ses.responsavel.nome) + ' (' + U.esc(ses.vinculo ? ses.vinculo.parentesco : 'Responsável') + ')' : 'Perfil Aluno · Acesso via Responsáveis')
       : ('Perfil Professor · ' + U.esc(ses && ses.user ? (ses.user.nome + ' (' + ses.user.cargo + ')') : 'Prof.ª Helena Duarte, 4º ano B'));
     var lista = ROTEIRO_POR_PERFIL[perfil] || [];
+    if (perfil === 'prof' && ses.user.turma === '4A') {
+      lista = lista.map(function (x) { return [x[0].replace('lucas','mariana'), x[1].replace('do Lucas','de Mariana').replace('Lucas','Mariana')]; });
+    }
     var h = '<div class="ex-card">';
     h += '<div class="ex-kicker">' + kicker + '</div>';
     h += '<ol class="steps">' + PASSOS.map(function (p) { return '<li class="' + (p === ex.passo ? 'on' : '') + '">' + p + '</li>'; }).join('') + '</ol>';
@@ -222,12 +226,31 @@
     return { rota: r, ses: ses, aviso: null };
   }
 
+  var contexto = '', muralAnterior = '';
   app.render = function (opt) {
     opt = opt || {};
     var parsed = parse();
     var guard = resolverRotaProtegida(parsed);
     var r = guard.rota;
     var ses = guard.ses;
+    var novoContexto = ses ? [ses.role, ses.user.id, ses.aluno && ses.aluno.id].join('/') : '';
+    if (novoContexto !== contexto) {
+      E.portal.limpar(); E.mural.limpar(); E.limparDocente(); E.notasUI.limpar();
+      E.fechamentoUI.limpar(); E.riscoUI.limpar(); E.limparGestao();
+      contexto = novoContexto;
+    }
+    var mural = r.nome === 'muralProf' ? (r.params[0] || 'turma') : '';
+    if (mural !== muralAnterior) E.mural.limpar();
+    muralAnterior = mural;
+    if (ses && ses.role === 'prof') {
+      var alvo = r.params[0] && E.q.aluno(r.params[0]);
+      var passagem = alvo && alvo.turma !== ses.user.turma && r.nome === 'aluno' && E.fechamento.transicaoMeta(alvo.id).isRecebimentoProfAtual
+        && E.fechamento.getDossie(alvo.id).ciclo_status !== 'em_preparacao';
+      if (alvo && ['registrar', 'aluno', 'muralProf', 'prepAluno'].includes(r.nome) && alvo.turma !== ses.user.turma && !passagem) {
+        replaceHash('#/turma'); r = parse();
+        guard.aviso = 'Selecione um aluno da sua turma.';
+      }
+    }
 
     var mudouRota = !app.view || app.nome !== r.nome || app.params.join('/') !== r.params.join('/');
     var v = E.views[r.nome] || E.views.login;
@@ -259,7 +282,14 @@
       stage.querySelector('.app-head').innerHTML = head;
       stage.querySelector('.app-head').className = 'app-head' + (out.back ? ' has-back' : '');
       var body = stage.querySelector('.app-body');
+      // Manter a ação fora da área rolável para nunca cobrir o último campo.
+      stage.querySelector('.screen > .action-foot')?.remove();
       body.innerHTML = out.body;
+      var footer = body.querySelector(':scope > .sticky-save, :scope > .gb-cta');
+      if (footer) {
+        footer.classList.add('action-foot');
+        body.after(footer);
+      }
       body.className = 'app-body' + (out.bodyClass ? ' ' + out.bodyClass : '');
       var nav = stage.querySelector('.tabbar');
       var esconderNav = perfil === 'aluno' && (v.semTabbar || !(E.auth && E.auth.atual()));

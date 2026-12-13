@@ -246,24 +246,8 @@
     var a = Q.aluno(alunoId);
     if (!a) return null;
 
-    // 1. Histórico de presença (4º B ao vivo; outras turmas sem chamada diária recebem lista vazia)
-    var hist = [];
-    if (a.turma === '4B') {
-      var pa = Q.resumoPresencaAluno(alunoId);
-      hist = (pa && pa.hist) ? pa.hist.slice() : [];
-    }
-
-    // 2. Disciplinas abaixo da média escolar (usando E.notas)
-    var discAbaixo = 0;
-    if (E.notas && E.notas.boletimAluno) {
-      var bol = E.notas.boletimAluno(alunoId);
-      var mediaMin = (bol && bol.cfg && bol.cfg.media_minima) ? bol.cfg.media_minima : 6.0;
-      (bol && bol.linhas || []).forEach(function (lin) {
-        if (typeof lin.mediaFinal === 'number' && !isNaN(lin.mediaFinal) && lin.mediaFinal < mediaMin) {
-          discAbaixo++;
-        }
-      });
-    }
+    var hist = Q.resumoPresencaAluno(alunoId).hist.slice();
+    var discAbaixo = E.notas.boletimAluno(alunoId).disciplinasAbaixo;
 
     // 3. Ausência de interação / ciência dos responsáveis nos últimos 2 fechamentos / boletins
     var semCienciaCount = 0;
@@ -339,8 +323,8 @@
       'Atualizou parâmetros de Sinais de Risco (mín. ' + limpo.freqMinimaCritico + '%, ' + limpo.faltasSeguidasCritico + ' faltas seguidas)',
       'Configuração de Evasão',
       false,
-      actor || 'Marta Azevedo',
-      'Direção'
+      E.auth.sessao().user.nome,
+      E.auth.sessao().user.cargo
     );
     return { ok: true, config: limpo };
   }
@@ -445,7 +429,7 @@
 
     var ses = E.auth && E.auth.sessao ? E.auth.sessao() : null;
     var autor = payload.registrado_por || (ses && ses.user && ses.user.nome) || 'Marta Azevedo';
-    var perfil = payload.registrado_perfil || (ses && ses.roleLabel) || 'Direção';
+    var perfil = ses.user.cargo;
     var hora = U.agoraHora();
 
     var reg = {
@@ -512,7 +496,7 @@
       a.nome + ' (' + (Q.turma(a.turma) ? Q.turma(a.turma).nome : a.turma) + ')',
       false,
       autor,
-      'Direção'
+      E.auth.sessao().user.cargo
     );
     return { ok: true, ate: ate };
   }
@@ -528,8 +512,8 @@
         'Alerta de risco reativado para monitoramento',
         a.nome,
         false,
-        actor || 'Marta Azevedo',
-        'Direção'
+        E.auth.sessao().user.nome,
+        E.auth.sessao().user.cargo
       );
     }
     return { ok: true };

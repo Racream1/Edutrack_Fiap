@@ -1,4 +1,4 @@
-/* e-DUC · Componente reutilizável de Fechamento por Bimestre + Fechamento Final & Dossiê de Transição + Insights de Talentos */
+/* e-DUC · Componente reutilizável de Fechamento por Bimestre + Fechamento anual de Transição + Insights de Talentos */
 (function () {
   'use strict';
   var E = window.EDUC, U = E.u, Q = E.q, ui = E.ui, S = E.SEED;
@@ -71,7 +71,7 @@
     if (!E.notas || !E.notas.boletimAluno) return { texto: '—', abaixo: false };
     var bol = E.notas.boletimAluno(alunoId);
     if (!bol) return { texto: '—', abaixo: false };
-    var min = bol.cfg ? bol.cfg.mediaAprovacao : 6.0;
+    var min = bol.config ? bol.config.mediaAprovacao : 6.0;
     if (bim === 'FINAL') {
       if (bol.mediaGeral === null) return { texto: '—', abaixo: false };
       return { texto: bol.mediaGeral.toFixed(1).replace('.', ','), abaixo: bol.mediaGeral < min };
@@ -130,7 +130,7 @@
   function renderTalentosPanel(a, opts) {
     var isResp = opts.role === 'responsavel';
     var editavel = !isResp && opts.canEdit !== false && !opts.bloqueado;
-    var dados = E.talentos.listar(a.id);
+    var dados = isResp ? {itens:E.fechamento.get(a.id,'FINAL').talentosPublicados || []} : E.talentos.listar(a.id);
     var fontes = dados.fontes || {};
     var lista = isResp
       ? dados.itens.filter(function (t) { return t.validado !== false; })
@@ -154,7 +154,7 @@
       if (fontes.regsPositivos) pills.push('Registros (' + fontes.regsPositivos + ' pos.)');
       if (fontes.bimsAnalisados) pills.push('Fechamentos (1º–' + fontes.bimsAnalisados + 'º bim.)');
       h += '<p class="tal-src">Cruzamento automático de ' + (pills.length ? pills.map(function (x) { return '<b>' + U.esc(x) + '</b>'; }).join(' · ') : 'dados do perfil anual') +
-        '. ' + (editavel ? 'Valide, edite ou complemente os talentos antes de consolidar o Dossiê Final.' : 'Talentos validados para acompanhamento pedagógico.') + '</p>';
+        '. ' + (editavel ? 'Valide, edite ou complemente os talentos antes de consolidar o Dossiê Final.' : 'Apenas talentos validados entram na via da família.') + '</p>';
     } else {
       h += '<p class="tal-src">Potencialidades identificadas e validadas pela equipe pedagógica a partir das notas, frequência, vivências em sala e fechamentos do ano.</p>';
     }
@@ -189,7 +189,7 @@
           if (editavel) {
             h += '<div class="tal-acts">' +
               '<button type="button" class="tal-btn' + (ativo ? ' on' : '') + '" data-act="talToggle" data-id="' + U.esc(t.id) + '" aria-pressed="' + (ativo ? 'true' : 'false') + '">' +
-              U.icon(ativo ? 'check' : 'plus', 'ic-xs') + (ativo ? 'Validado' : 'Incluir') + '</button>' +
+              U.icon(ativo ? 'check' : 'plus', 'ic-xs') + (ativo ? 'Validado' : 'Validar') + '</button>' +
               '<button type="button" class="tal-btn" data-act="talAbrirEdicao" data-id="' + U.esc(t.id) + '">' + U.icon('edit', 'ic-xs') + 'Editar</button>' +
               '<button type="button" class="tal-btn danger" data-act="talRemover" data-id="' + U.esc(t.id) + '" title="Remover insight">Remover</button>' +
               '</div>';
@@ -234,7 +234,7 @@
     var isRec = d.ciclo_status === 'recebido';
     var podeEditarDossie = opts.canEdit !== false && isPrep;
     var podeReabrir = opts.canEdit !== false && !isPrep;
-    var podeReceber = isConsol && (opts.role === 'gestao' || opts.role === 'professora');
+    var podeReceber = isConsol && meta.isRecebimentoProfAtual;
 
     var h = '<section class="card dossie-uni-card">';
     h += '<div class="card-h">' +
@@ -305,11 +305,13 @@
             return '<li><b>' + hi.ano + '</b><span>' + U.esc(hi.turma) + ' · ' + U.esc(pObj ? pObj.nome : '') + '</span><em>' + n + '</em></li>';
           }).join('') + '</ul></details>';
       }
+      if (isConsol && !podeReceber) h += '<p class="hint">Aguardando a confirmação de ' + U.esc(meta.profRecebe) + '.</p>';
       if (podeReceber) {
         h += '<button type="button" class="btn primary block" style="margin-top:12px" data-act="fechReceberDossie">' + U.icon('check') + 'Confirmar recebimento do dossiê (2027)</button>';
       }
     }
 
+    if (opts.role === 'professora') h += '<a class="btn ghost block" href="#/passagem">' + U.icon('swap') + 'Ver passagem das turmas</a>';
     h += '</section>';
     return h;
   }
@@ -321,13 +323,13 @@
     return '<div class="pdf-export-bar">' +
       '<div class="pdf-export-info">' +
       U.icon('file', 'ic-sm') +
-      '<div><b>Dossiê Completo (PDF)</b><small>' +
+      '<div><b>Dossiê em PDF</b><small>' +
       (isResp
         ? 'Boletim anual, frequência, talentos validados e pareceres publicados'
-        : 'Documento executivo pronto para impressão, transição e arquivamento') +
+        : 'Via da escola · inclui informações internas') +
       '</small></div></div>' +
       '<button type="button" class="btn primary pdf-btn" data-act="fechExportarPdf"' + (gerando ? ' disabled aria-busy="true"' : '') + '>' +
-      (gerando ? '<span class="pdf-spin" aria-hidden="true"></span>Gerando PDF...' : (U.icon('download', 'ic-xs') + 'Exportar Dossiê (PDF)')) +
+      (gerando ? '<span class="pdf-spin" aria-hidden="true"></span>Gerando PDF...' : (U.icon('download', 'ic-xs') + 'Baixar PDF')) +
       '</button></div>';
   }
 
@@ -355,7 +357,7 @@
     var ses = opts.ses;
     var resp = ses.responsavel, vinc = ses.vinculo;
     var info = E.fechamento.periodoInfo(bim);
-    var pa = a.turma === '4B' ? Q.resumoPresencaAluno(a.id) : null;
+    var pa = Q.resumoPresencaAluno(a.id, info);
     var pctFreq = pa && pa.dias ? Math.round(pa.taxa * 100) + '%' : '—';
     var med = mediaDoBimestre(a.id, bim);
     var ciencia = f.ciencia_por || [];
@@ -373,7 +375,7 @@
       '<div class="fech-kpis">' +
       '<div><small>' + (info.anual ? 'Média anual' : 'Média no bimestre') + '</small><b' + (med.abaixo ? ' class="nt-low-txt"' : '') + '>' + U.esc(med.texto) + '</b></div>' +
       '<div><small>Frequência</small><b>' + pctFreq + '</b></div>' +
-      '<div><small>Ciência (' + U.esc(info.curto) + ')</small><b>' + (ciencia.length ? U.plural(ciencia.length, 'confirmação', 'confirmações') : (f.status === 'concluido' ? 'Pendente' : '—')) + '</b></div>' +
+      '<div><small>Leituras</small><b>' + (ciencia.length ? U.plural(ciencia.length, 'confirmação', 'confirmações') : (f.status === 'concluido' ? 'Pendente' : '—')) + '</b></div>' +
       '</div></section>';
 
     /* Regra crítica de RBAC: nunca vazar rascunhos (DRAFT), pendentes (PENDING) ou dossiê interno aos responsáveis */
@@ -410,19 +412,14 @@
 
     b += '<section class="card fech-ciencia">';
     if (!jaConfirmei) {
-      b += '<div class="card-h"><h3>' + U.icon('shield') + 'Confirmação de ciência · ' + U.esc(info.nome) + '</h3><span class="status s-rev">Aguardando você</span></div>' +
-        '<p class="muted sm">Confirme que você leu o fechamento do <b>' + U.esc(info.nome) + '</b> de ' + U.esc(a.nome) + '. O registro grava seu nome, vínculo e ID para auditoria da escola.</p>' +
-        '<div class="sig-preview">' + U.icon('shield', 'ic-xs') + '<span>Registro auditado: <b>' + U.esc(resp.nome) + ' — ' + U.esc(vinc.parentesco) + ' de ' + U.esc(a.nome) + '</b> <code class="sig-id">' + U.esc(resp.id) + '</code></span></div>' +
-        '<button type="button" class="btn primary block" data-act="fechConfirmarCiencia" data-bim="' + U.esc(bim) + '">' + U.icon('check') + 'Confirmar ciência do ' + U.esc(info.curto) + ' como ' + U.esc(U.primeiro(resp.nome)) + '</button>';
+      b += '<div class="card-h"><h3>' + U.icon('shield') + 'Leitura do ' + U.esc(info.nome) + '</h3><span class="status s-rev">Pendente</span></div>' +
+        '<p class="muted sm">A confirmação registra seu nome, vínculo e data de leitura.</p>' +
+        '<div class="sig-preview">' + U.icon('shield', 'ic-xs') + '<span><b>' + U.esc(resp.nome) + '</b> · ' + U.esc(vinc.parentesco) + ' de ' + U.esc(U.primeiro(a.nome)) + '</span></div>' +
+        '<button type="button" class="btn primary block" data-act="fechConfirmarCiencia" data-bim="' + U.esc(bim) + '">' + U.icon('check') + 'Confirmar leitura</button>';
     } else {
       b += '<div class="banner ok" style="margin-bottom:8px">' + U.icon('check') +
         '<span><b>Ciente do ' + U.esc(info.nome) + ' confirmado por:</b> ' + U.esc(resp.nome) + ' — ' + U.esc(vinc.parentesco) + ' em ' +
         U.dataBR(minhaCiencia.quando) + ' às ' + minhaCiencia.quando.slice(11, 16) + '.</span></div>';
-    }
-    if (ciencia.length) {
-      b += '<div class="read-list">Confirmações do ' + U.esc(info.curto) + ': ' + ciencia.map(function (c) {
-        return '<span><b>' + U.esc(c.nome) + '</b> (' + U.esc(c.parentesco) + ' · <code class="sig-id">' + U.esc(c.responsavel_id) + '</code> · ' + U.dataBR(c.quando) + ' ' + c.quando.slice(11, 16) + ')</span>';
-      }).join(' · ') + '</div>';
     }
     b += '</section>';
 
@@ -434,14 +431,14 @@
     var canEdit = opts.canEdit !== false;
     var isFinal = bim === 'FINAL';
     var info = E.fechamento.periodoInfo(bim);
-    var p = E.sintese.regsPeriodo(a.id);
+    var p = E.sintese.regsPeriodo(a.id, bim);
     var sintese = f.sintese || E.fechamento.sinteseSugerida(a.id, bim);
     var observacoes = f.observacoes || '';
     var devol = f.devolutiva || E.fechamento.devolutivaSugerida(a.id, bim);
     var concl = f.status === 'concluido';
     var mostrarDev = devAberto[chaveDev(a.id, bim)] || !!f.devolutiva || concl || bim !== '4';
     var profs = {}; p.usados.forEach(function (r) { profs[r.autora] = 1; });
-    var pa = a.turma === '4B' ? Q.resumoPresencaAluno(a.id) : null;
+    var pa = Q.resumoPresencaAluno(a.id, info);
     var med = mediaDoBimestre(a.id, bim);
     var respsAl = Q.responsaveisDoAluno(a.id);
 
@@ -453,14 +450,15 @@
     var talValidados = talResumo ? talResumo.itens.filter(function (t) { return t.validado !== false; }).length : 0;
 
     b += '<section class="card fech-head-card">' +
-      '<div class="card-h"><h3>' + U.icon('clip') + (isFinal ? 'Fechamento Final & Dossiê' : ('Fechamento · ' + U.esc(info.nome))) + '</h3>' + statusBadge(f.status, false) + '</div>' +
-      '<p class="muted sm">Vinculado a <b>' + U.esc(a.nome) + '</b> · período ' + U.dataCurta(info.ini) + ' a ' + U.dataCurta(info.fim) + ' · prazo ' + U.esc(info.prazo) +
-      (f.updated_by ? ' · última atualização por <b>' + U.esc(f.updated_by) + '</b>' : '') + '</p>' +
+      '<div class="card-h"><h3>' + U.icon('clip') + (isFinal ? 'Fechamento anual' : ('Fechamento · ' + U.esc(info.nome))) + '</h3>' + statusBadge(f.status, false) + '</div>' +
+      '<p class="muted sm fech-dates"><b>' + U.esc(a.nome) + '</b><span>Prazo até ' + U.diaMes(info.prazo.split('/').reverse().join('-')) + '</span>' +
+      (f.updated_by ? '<span>Atualizado por <b>' + U.esc(f.updated_by) + '</b></span>' : '') + '</p>' +
+      '<details class="fech-period"><summary>Ver período</summary>' + U.dataLonga(info.ini) + ' a ' + U.dataLonga(info.fim) + '</details>' +
       '<div class="fech-kpis' + (isFinal ? ' kpis-4' : '') + '">' +
       '<div><small>' + (info.anual ? 'Média anual' : 'Média no bimestre') + '</small><b' + (med.abaixo ? ' class="nt-low-txt"' : '') + '>' + U.esc(med.texto) + '</b></div>' +
       '<div><small>Frequência</small><b>' + (pa && pa.dias ? Math.round(pa.taxa * 100) + '%' : '—') + '</b></div>' +
-      (isFinal ? '<div><small>Talentos</small><b>' + talValidados + '</b></div>' : '') +
-      '<div><small>Ciência (' + U.esc(info.curto) + ')</small><b>' + (f.ciencia_por ? f.ciencia_por.length : 0) + '/' + Math.max(respsAl.length, 1) + '</b></div>' +
+      (isFinal ? '<div><small>Talentos validados</small><b>' + talValidados + '</b></div>' : '') +
+      '<div><small>Leituras</small><b>' + (f.ciencia_por ? f.ciencia_por.length : 0) + '/' + Math.max(respsAl.length, 1) + '</b></div>' +
       '</div>' +
       (isFinal ? renderExportPdfBar(a, opts.role) : '') +
       '</section>';
@@ -470,7 +468,7 @@
       b += renderTalentosPanel(a, {
         role: opts.role,
         canEdit: canEdit,
-        bloqueado: concl && dossie.ciclo_status === 'recebido'
+        bloqueado: concl
       });
       b += renderDossieTransicao(a, dossie, { role: opts.role, canEdit: canEdit });
     }
@@ -710,7 +708,7 @@
           },
           fechReceberDossie: function () {
             var c = ctx();
-            var res = E.fechamento.receberDossie(c.alunoId, { role: c.role, nome: c.actorName });
+            var res = E.fechamento.receberDossie(c.alunoId);
             if (!res.ok) { E.app.toast(U.icon('alert') + ' ' + res.erro); return; }
             var al = Q.aluno(c.alunoId);
             E.app.toast(U.icon('check') + ' Recebimento do dossiê de ' + U.primeiro(al.nome) + ' confirmado.');

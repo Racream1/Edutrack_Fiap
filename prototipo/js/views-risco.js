@@ -48,7 +48,7 @@
       '<button type="button" class="btn sm ghost" data-act="riscoFecharModal" aria-label="Fechar">' + U.icon('x', 'ic-xs') + '</button></div>';
 
     h += '<div class="rm-al-strip">' + U.avatar(av.aluno, 'sm') +
-      '<div><b>' + U.esc(av.aluno.nome) + '</b><small>' + U.esc(av.turma ? av.turma.nome : av.aluno.turma) + ' · Frequência ' + av.metricas.frequenciaPct + '% · ' + U.esc(av.motivoPrincipal) + '</small></div>' +
+      '<div><b>' + U.esc(av.aluno.nome) + '</b><small>' + U.esc(av.turma ? av.turma.nome : av.aluno.turma) + ' · Frequência ' + (av.metricas.dias ? av.metricas.frequenciaPct + '%' : 'sem chamada') + ' · ' + U.esc(av.motivoPrincipal) + '</small></div>' +
       '<span class="risk-pill ' + (av.nivel === 'CRITICO' ? 'rb-crit' : (av.nivel === 'ATENCAO' ? 'rb-att' : 'rb-ok')) + '">' + U.esc(av.label) + '</span></div>';
 
     if (av.contatos.length) {
@@ -115,7 +115,7 @@
     h += '</div></div>';
 
     h += '<div class="rm-foot">' +
-      '<button type="button" class="btn ghost" data-act="riscoResetConfig">' + U.icon('reset', 'ic-xs') + 'Restaurar padrão LDB</button>' +
+      '<button type="button" class="btn ghost" data-act="riscoResetConfig">' + U.icon('reset', 'ic-xs') + 'Restaurar padrão</button>' +
       '<div class="rm-foot-r"><button type="button" class="btn ghost" data-act="riscoFecharConfig">Cancelar</button>' +
       '<button type="button" class="btn primary" data-act="riscoSalvarConfig">' + U.icon('check') + 'Salvar parâmetros</button></div>' +
       '</div>';
@@ -277,11 +277,11 @@
       // Barra de filtros secundários (Visão, Turma e Busca)
       b += '<div class="risk-toolbar">' +
         '<div class="chips wrap" role="group" aria-label="Filtrar lista">' +
-        '<button type="button" class="fchip' + (rUI.filtroNivel === 'alertas' ? ' on' : '') + '" data-act="riscoFiltro" data-v="alertas">Todos em alerta <b>' + (nCrit + nAtt + nSil) + '</b></button>' +
+        '<button type="button" class="fchip' + (rUI.filtroNivel === 'alertas' ? ' on' : '') + '" data-act="riscoFiltro" data-v="alertas">Todos em alerta <b>' + todos.filter(x => x.emAlerta).length + '</b></button>' +
         '<button type="button" class="fchip' + (rUI.filtroNivel === 'CRITICO' ? ' on' : '') + '" data-act="riscoFiltro" data-v="CRITICO">Críticos <b>' + nCrit + '</b></button>' +
         '<button type="button" class="fchip' + (rUI.filtroNivel === 'ATENCAO' ? ' on' : '') + '" data-act="riscoFiltro" data-v="ATENCAO">Atenção <b>' + nAtt + '</b></button>' +
         '<button type="button" class="fchip' + (rUI.filtroNivel === 'silenciados' ? ' on' : '') + '" data-act="riscoFiltro" data-v="silenciados">Acompanhados/Silenciados <b>' + nSil + '</b></button>' +
-        '<button type="button" class="fchip' + (rUI.filtroNivel === 'REGULAR' ? ' on' : '') + '" data-act="riscoFiltro" data-v="REGULAR">Regulares <b>' + nReg + '</b></button>' +
+        '<button type="button" class="fchip' + (rUI.filtroNivel === 'REGULAR' ? ' on' : '') + '" data-act="riscoFiltro" data-v="REGULAR">Sem alerta <b>' + nReg + '</b></button>' +
         '</div>' +
         '<div class="risk-toolbar-r">' +
         '<select class="inp risk-sel" data-chg="riscoTurma" aria-label="Filtrar por turma">' +
@@ -378,17 +378,20 @@
         E.app.render({ keepScroll: true });
       },
       riscoResetConfig: function () {
-        E.risco.resetConfig();
-        rUI.cfgDraft = E.risco.getConfig();
-        E.app.toast(U.icon('reset') + ' Parâmetros padrão LDB restaurados.');
+        rUI.cfgDraft = Object.assign({}, E.risco.DEFAULT_CONFIG);
+        E.app.toast(U.icon('reset') + ' Salve para aplicar os valores padrão.');
         E.app.render({ keepScroll: true });
       },
       riscoStop: function (el, ev) { if (ev) ev.stopPropagation(); }
     },
     input: {
       riscoBusca: function (el) {
+        var pos = el.selectionStart;
         rUI.busca = el.value;
         E.app.render({ keepScroll: true });
+        var input = document.querySelector('[data-in=riscoBusca]');
+        input.focus({preventScroll:true});
+        input.setSelectionRange(pos, pos);
       },
       riscoAcaoAtendido: function (el) { if (rUI.modalAcao) rUI.modalAcao.atendido_por = el.value; },
       riscoAcaoObs: function (el) { if (rUI.modalAcao) rUI.modalAcao.observacao = el.value; },

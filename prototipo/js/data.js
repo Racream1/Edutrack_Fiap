@@ -5,7 +5,16 @@ window.EDUC = window.EDUC || {};
 EDUC.SEED = (function () {
   'use strict';
 
-  var HOJE = '2026-12-03'; // quinta-feira (data simulada do protótipo)
+  // Datas civis locais, sem conversão para UTC perto da meia-noite.
+  function dataLocal(d) {
+    return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+  }
+  var agora = new Date();
+  var HOJE = dataLocal(agora);
+  var segunda = new Date(agora);
+  segunda.setDate(agora.getDate() - (agora.getDay()+6)%7);
+  var domingo = new Date(segunda);
+  domingo.setDate(segunda.getDate()+6);
 
   var professoras = {
     helena:   { nome: 'Prof.ª Helena Duarte',     curto: 'Helena' },
@@ -27,8 +36,8 @@ EDUC.SEED = (function () {
     nome: 'Colégio Horizonte',
     diretora: 'Marta Azevedo',
     coordenadora: 'Sílvia Rangel',
-    semana: { ini: '2026-11-30', fim: '2026-12-04' },
-    trimestre: { nome: '3º trimestre de 2026', ini: '2026-08-16', fim: '2026-12-18' }
+    semana: { ini: dataLocal(segunda), fim: dataLocal(domingo) },
+    bimestre: { nome: '4º bimestre de 2026', ini: '2026-10-01', fim: '2026-12-18' }
   };
 
   /* Turmas de 2026 — estatísticas da semana para o painel da gestão.
@@ -55,7 +64,7 @@ EDUC.SEED = (function () {
     { sem: '09/11', regs: 219 }, { sem: '16/11', regs: 236 }, { sem: '23/11', regs: 241 }
   ];
   var serieDimensoes = {
-    rotulos: ['1º tri 25', '2º tri 25', '3º tri 25', '1º tri 26', '2º tri 26', '3º tri 26'],
+    rotulos: ['3º bim 25', '4º bim 25', '1º bim 26', '2º bim 26', '3º bim 26', '4º bim 26'],
     series: [
       { k: 'apr', nome: 'Aprendizagem',   valores: [52, 55, 58, 57, 61, 64] },
       { k: 'com', nome: 'Comportamento',  valores: [61, 60, 64, 66, 65, 69] },
@@ -155,7 +164,7 @@ EDUC.SEED = (function () {
     ['giovanna', 'Giovanna Reis', 'F', 'Paula Reis', 'mãe', 'Trabalhos em grupo', 'Timidez para falar em público', '—', null, ['2026-12-01', 'soc', ['confiante'], 'Apresentou o cartaz do grupo com voz firme.']],
     ['lorenzo', 'Lorenzo Cunha', 'M', 'Marcelo Cunha', 'pai', 'Desafios de matemática', 'Conflitos no futebol do recreio', 'Retomar combinados de convivência no início do ano', null, ['2026-12-03', 'com', ['colaborou'], 'Ajudou a organizar o material da aula de ciências.']],
     ['mariaeduarda', 'Maria Eduarda Pinto', 'F', 'Cíntia Pinto', 'mãe', 'Elogio e responsabilidades na sala', 'Sem pontos de atenção registrados', '—', 'Usa óculos; sentar nas primeiras fileiras.', ['2026-11-30', 'apr', ['matemática', 'avanço'], 'Acertou todos os problemas de divisão.']],
-    ['murilo', 'Murilo Santana', 'M', 'Rogério Santana', 'pai', 'Atividades com tecnologia', 'Dificuldade na divisão com dois algarismos', 'Reforçar divisão no 1º trimestre', null, ['2026-12-02', 'apr', ['matemática', 'dificuldade'], 'Ainda erra a divisão com dois algarismos no divisor.']],
+    ['murilo', 'Murilo Santana', 'M', 'Rogério Santana', 'pai', 'Atividades com tecnologia', 'Dificuldade na divisão com dois algarismos', 'Reforçar divisão no 1º bimestre', null, ['2026-12-02', 'apr', ['matemática', 'dificuldade'], 'Ainda erra a divisão com dois algarismos no divisor.']],
     ['elisa', 'Elisa Cavalcanti', 'F', 'Bianca Cavalcanti', 'mãe', 'Escrita criativa', 'Ansiedade em avaliações', 'Antecipar o formato das provas', null, ['2026-10-14', 'soc', ['ansioso'], 'Nervosa antes da avaliação de ciências.']],
     ['vicente', 'Vicente Lacerda', 'M', 'Henrique Lacerda', 'pai', 'Experimentos e perguntas', 'Sem pontos de atenção registrados', '—', null, ['2026-12-01', 'apr', ['participação'], 'Fez ótimas perguntas no experimento de densidade.']],
     ['benicio', 'Benício Moraes', 'M', 'Juliana Moraes', 'mãe', 'Rotina previsível; avisar mudanças antes', 'Adaptação a mudanças de rotina', 'Apresentar a nova sala antes do 1º dia', null, ['2026-11-18', 'soc', ['ansioso'], 'Ficou agitado com a troca de sala para o ensaio.']],
@@ -224,7 +233,7 @@ EDUC.SEED = (function () {
   R('lucas', '2026-04-30', 'helena', 'fam', ['contato feito'], 'Mandei mensagem para a mãe sugerindo jogos de frações em casa (receitas, dividir a pizza).');
   R('lucas', '2026-05-21', 'helena', 'soc', ['confiante'], 'Apresentou o seminário sobre a Amazônia sem ler o papel.');
   R('lucas', '2026-06-11', 'helena', 'apr', ['matemática', 'avanço'], 'Com material concreto (tiras de frações), acertou 8 de 10 comparações.');
-  R('lucas', '2026-06-25', 'helena', 'fam', ['reunião'], 'Reunião do 2º trimestre: mãe preocupada com matemática. Combinado: plantão de dúvidas às quartas.');
+  R('lucas', '2026-06-25', 'helena', 'fam', ['reunião'], 'Reunião do 2º bimestre: mãe preocupada com matemática. Combinado: plantão de dúvidas às quartas.');
   R('lucas', '2026-08-13', 'helena', 'apr', ['matemática', 'dificuldade'], 'Voltou das férias com dificuldade para somar frações com denominadores diferentes.');
   R('lucas', '2026-08-27', 'helena', 'com', ['desatenção'], 'Disperso nas aulas depois do recreio. Melhora quando dou uma tarefa com prazo curto.');
   R('lucas', '2026-09-10', 'helena', 'apr', ['participação'], 'Participou do plantão de matemática. Pergunta mais e tem menos vergonha de errar.');
@@ -318,7 +327,7 @@ EDUC.SEED = (function () {
   R('sofia', '2026-09-15', 'helena', 'fam', ['reunião', 'combinado'], 'Reunião com a mãe: combinado um momento só das duas no fim de semana; a escola reforça os elogios.');
   R('sofia', '2026-10-06', 'helena', 'soc', ['confiante'], 'Voltou a sorrir e participar. Pediu para liderar o grupo do seminário.');
   R('sofia', '2026-11-03', 'helena', 'com', ['liderança'], 'Coordenou o grupo de ciências com muita organização.');
-  R('sofia', '2026-12-03', 'helena', 'apr', ['matemática', 'avanço'], 'Fechou o trimestre com 10 na avaliação de frações.');
+  R('sofia', '2026-12-03', 'helena', 'apr', ['matemática', 'avanço'], 'Fechou o bimestre com 10 na avaliação de frações.');
 
   /* ---- 4º B: demais alunos (2026) ---- */
   R('alice', '2026-03-10', 'helena', 'apr', ['leitura', 'participação'], 'Lê bem e gosta de ler para a turma.');
@@ -585,7 +594,7 @@ EDUC.SEED = (function () {
       resumo: 'Menina criativa, muito ligada a artes. A escrita é o foco de atenção desde o 2º ano; avançou muito em 2026 com apoio visual.',
       funciona: ['Roteiro visual para produção de texto (começo, meio e fim com desenhos).', 'Banco de palavras com figuras na mesa.', 'Convidar para ilustrar trabalhos da turma — aumenta a autoestima.'],
       atencoes: ['Escrita: ainda junta palavras e faz trocas em textos longos.', 'Evitar correção com caneta vermelha na frente dos colegas; ela trava.'],
-      pendencias: ['Acompanhamento com fonoaudióloga desde maio/2026: pedir à família o retorno de fevereiro.', 'Continuar o roteiro visual no 1º trimestre.'],
+      pendencias: ['Acompanhamento com fonoaudióloga desde maio/2026: pedir à família o retorno de fevereiro.', 'Continuar o roteiro visual no 1º bimestre.'],
       saude: null
     },
     theo: {
@@ -827,7 +836,7 @@ EDUC.SEED = (function () {
       autora_id: 'helena', autora_nome: 'Prof.ª Helena Duarte',
       responsavel_id: null, responsavel_nome: null, parentesco: null,
       titulo: 'Feira de leitura — sexta-feira (04/12)',
-      texto: 'Lembrando que amanhã teremos a roda de encerramento do clube de leitura às 10h. O Lucas foi convidado para apresentar o livro que leu neste trimestre.',
+      texto: 'Lembrando que amanhã teremos a roda de encerramento do clube de leitura às 10h. O Lucas foi convidado para apresentar o livro que leu neste bimestre.',
       data: '2026-12-03', hora: '08:30',
       lido_por: []
     },
@@ -890,7 +899,7 @@ EDUC.SEED = (function () {
       visibility_scope: 'ALL',
       target_student_id: null,
       turma_id: '4B',
-      texto: 'Hoje fizemos a oficina de frações com tiras coloridas e a roda de leitura da semana! Toda a turma participou em duplas. Compartilho duas fotos da atividade e o roteiro de revisão do 3º trimestre para quem quiser acompanhar em casa.',
+      texto: 'Hoje fizemos a oficina de frações com tiras coloridas e a roda de leitura da semana! Toda a turma participou em duplas. Compartilho duas fotos da atividade e o roteiro de revisão do 4º bimestre para quem quiser acompanhar em casa.',
       criado_em: '2026-12-03T10:20'
     },
     {
@@ -914,7 +923,7 @@ EDUC.SEED = (function () {
       visibility_scope: 'STUDENT_SPECIFIC',
       target_student_id: 'lucas',
       turma_id: '4B',
-      texto: 'Compartilho com os responsáveis do Lucas o registro da resolução que ele fez ontem no quadro (3/4 + 1/4 desenhando as partes) e a ficha de fluência de leitura (112 ppm). Evolução linda neste trimestre!',
+      texto: 'Compartilho com os responsáveis do Lucas o registro da resolução que ele fez ontem no quadro (3/4 + 1/4 desenhando as partes) e a ficha de fluência de leitura (112 ppm). Evolução linda neste bimestre!',
       criado_em: '2026-12-02T17:35'
     },
     {
@@ -972,9 +981,9 @@ EDUC.SEED = (function () {
     },
     {
       id: 'att_3', post_id: 'post_1', media_type: 'document',
-      file_name: 'Roteiro_Estudos_3Tri_4B.pdf', mime_type: 'application/pdf', file_size: 284000,
+      file_name: 'Roteiro_Estudos_4Bim_4B.txt', mime_type: 'text/plain', file_size: 0,
       caption: 'Guia de revisão de frações e leitura',
-      url: docDataUri('COLEGIO HORIZONTE - 4o ANO B (Prof. Helena Duarte)\nRoteiro de Estudos - 3o Trimestre 2026\n\n1. Matematica: comparacao e soma de fracoes com material concreto.\n2. Leitura: leitura compartilhada 15 min/dia.\n3. Proxima atividade: Feira de Leitura em 04/12/2026.\n')
+      url: docDataUri('COLEGIO HORIZONTE - 4o ANO B (Prof. Helena Duarte)\nRoteiro de Estudos - 4o Bimestre 2026\n\n1. Matematica: comparacao e soma de fracoes com material concreto.\n2. Leitura: leitura compartilhada 15 min/dia.\n3. Proxima atividade: Feira de Leitura em 04/12/2026.\n')
     },
     {
       id: 'att_4', post_id: 'post_2', media_type: 'video',
@@ -984,7 +993,7 @@ EDUC.SEED = (function () {
     },
     {
       id: 'att_5', post_id: 'post_3', media_type: 'document',
-      file_name: 'Ficha_Leitura_Lucas_112ppm.pdf', mime_type: 'application/pdf', file_size: 162000,
+      file_name: 'Ficha_Leitura_Lucas_112ppm.txt', mime_type: 'text/plain', file_size: 0,
       caption: 'Registro individual de fluência de leitura',
       url: docDataUri('e-DUC - Ficha Individual de Fluencia de Leitura\nAluno: Lucas Ferreira (4o ano B)\nProfessora: Helena Duarte\nResultado (Out/2026): 112 palavras por minuto - Compreensao excelente.\nIndicado para o Clube de Leitura.\n')
     },
@@ -997,13 +1006,13 @@ EDUC.SEED = (function () {
     },
     {
       id: 'att_7', post_id: 'post_5', media_type: 'document',
-      file_name: 'Roteiro_Visual_Escrita_Mariana.docx', mime_type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', file_size: 94500,
+      file_name: 'Roteiro_Visual_Escrita_Mariana.txt', mime_type: 'text/plain', file_size: 0,
       caption: 'Modelo de roteiro visual (começo, meio e fim)',
       url: docDataUri('e-DUC - Roteiro Visual de Producao Textual\nAluna: Mariana Alves (4o ano A)\nProfessora: Patricia Nunes\nEtapas: 1. Desenhar o cenario | 2. Listar 5 palavras-chave | 3. Escrever comeco, meio e fim.\n')
     },
     {
       id: 'att_8', post_id: 'post_6', media_type: 'document',
-      file_name: 'Atestado_Medico_Valentina_02dez.pdf', mime_type: 'application/pdf', file_size: 118000,
+      file_name: 'Atestado_Medico_Valentina_02dez.txt', mime_type: 'text/plain', file_size: 0,
       caption: 'Documento privado — visível apenas à família da Valentina, Professora e Gestão',
       url: docDataUri('DOCUMENTO FICTICIO DE DEMONSTRACAO (e-DUC)\nAtestado medico - Valentina Pires (4o ano B)\nDatas: 30/11/2026 e 02/12/2026.\nEnviado por: Debora Pires (Mae - resp_debora).\n')
     }
@@ -1011,7 +1020,7 @@ EDUC.SEED = (function () {
 
   /* ---------------- Notas e Avaliações (Ensino Fundamental I · BNCC) ---------------- */
   var gradeConfig = {
-    regime: 'bimestre', // 'bimestre' (1..4) ou 'trimestre' (1..3)
+    regime: 'bimestre',
     mediaAprovacao: 6.0,
     pesos: { prova: 0.5, trabalho: 0.3, participacao: 0.2 }
   };

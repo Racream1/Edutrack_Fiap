@@ -7,8 +7,8 @@
 
   var PRE = {
     lucas: {
-      sintese: 'No 3º trimestre, Lucas consolidou a leitura: a avaliação de outubro mostrou 112 palavras por minuto com compreensão excelente, e ele foi indicado para o clube de leitura. Em matemática, frações seguem como principal ponto de atenção (avaliação de 5,5, com erros em problemas apenas textuais), mas houve avanço claro quando passou a desenhar o problema antes de resolver e a frequentar o plantão de dúvidas — em 2/12 foi ao quadro resolver uma soma de frações sem medo. Trabalha muito bem em dupla, explicando o raciocínio aos colegas; dispersa-se depois do recreio, o que melhora com tarefas de prazo curto. Demonstrou ansiedade antes da prova de matemática; o combinado com a família (jogos de frações três vezes por semana) está em andamento.\n\nPróximos passos: manter o apoio visual em frações e o plantão de matemática no início do 5º ano.',
-      devolutiva: 'Olá, Cláudia! Aqui é a Helena, professora do Lucas no 4º ano B.\n\nQueria compartilhar como foi o 3º trimestre dele. A leitura hoje é um ponto forte: na avaliação de outubro ele leu com fluência e ótima compreensão, e foi convidado para o clube de leitura. Lembrando de onde ele partiu no 2º ano, é uma conquista e tanto!\n\nEm matemática, as frações ainda pedem atenção. Percebemos que, quando ele desenha o problema antes de resolver, acerta muito mais — no dia 2/12 ele foi ao quadro resolver uma soma de frações sem medo. Os jogos de frações que vocês estão fazendo em casa estão ajudando; se puderem manter nas férias, mesmo que uma vez por semana, vai fazer diferença.\n\nNotei também que ele fica ansioso antes das provas de matemática e às vezes diz que “é ruim em conta”. Aqui temos valorizado o esforço e os acertos dele; em casa vale reforçar a mesma mensagem.\n\nSigo à disposição para conversarmos.\nUm abraço,\nHelena',
+      sintese: 'No 4º bimestre, Lucas consolidou a leitura: a avaliação de outubro mostrou 112 palavras por minuto com compreensão excelente, e ele foi indicado para o clube de leitura. Em matemática, frações seguem como principal ponto de atenção (avaliação de 5,5, com erros em problemas apenas textuais), mas houve avanço claro quando passou a desenhar o problema antes de resolver e a frequentar o plantão de dúvidas — em 2/12 foi ao quadro resolver uma soma de frações sem medo. Trabalha muito bem em dupla, explicando o raciocínio aos colegas; dispersa-se depois do recreio, o que melhora com tarefas de prazo curto. Demonstrou ansiedade antes da prova de matemática; o combinado com a família (jogos de frações três vezes por semana) está em andamento.\n\nPróximos passos: manter o apoio visual em frações e o plantão de matemática no início do 5º ano.',
+      devolutiva: 'Olá, Cláudia! Aqui é a Helena, professora do Lucas no 4º ano B.\n\nQueria compartilhar como foi o 4º bimestre dele. A leitura hoje é um ponto forte: na avaliação de outubro ele leu com fluência e ótima compreensão, e foi convidado para o clube de leitura. Lembrando de onde ele partiu no 2º ano, é uma conquista e tanto!\n\nEm matemática, as frações ainda pedem atenção. Percebemos que, quando ele desenha o problema antes de resolver, acerta muito mais — no dia 2/12 ele foi ao quadro resolver uma soma de frações sem medo. Os jogos de frações que vocês estão fazendo em casa estão ajudando; se puderem manter nas férias, mesmo que uma vez por semana, vai fazer diferença.\n\nNotei também que ele fica ansioso antes das provas de matemática e às vezes diz que “é ruim em conta”. Aqui temos valorizado o esforço e os acertos dele; em casa vale reforçar a mesma mensagem.\n\nSigo à disposição para conversarmos.\nUm abraço,\nHelena',
       dossie: {
         resumo: 'Leitor fluente que superou a dificuldade de leitura do 2º ano com o reforço de 2025. Hoje o foco é matemática (frações). Colaborativo, rende muito em dupla.',
         funciona: ['Trabalho em dupla — aprende explicando para o colega (boas parcerias: Davi e Ana Clara).', 'Desenhar o problema antes de resolver (frações) e material concreto (tiras de frações).', 'Tarefas curtas e com prazo, principalmente depois do recreio.', 'Elogiar o esforço: ele se cobra muito em matemática.'],
@@ -17,24 +17,24 @@
       }
     },
     anaclara: {
-      sintese: 'No 3º trimestre, Ana Clara manteve-se como uma das leitoras mais envolvidas da turma: participa da roda de leitura com indicações de livros e produziu um texto de opinião com argumentação madura. Foi ótima parceira em dupla, explicando frações com desenhos para os colegas. A ansiedade em situações de exposição segue presente — pediu para apresentar o seminário por último —, mas, com o combinado de antecipar o formato das atividades, apresentou o seminário de ciências com segurança e foi elogiada pela turma.\n\nPróximos passos: continuar antecipando o formato de provas e apresentações e oferecer papéis de monitoria.',
-      devolutiva: 'Olá, Renato! Aqui é a Helena, professora da Ana Clara no 4º ano B.\n\nO 3º trimestre dela foi muito bonito. A Ana Clara escreveu um texto de opinião sobre o uso de celular na escola com argumentos de gente grande e segue animando a roda de leitura com indicações de livros. Ela também tem ajudado colegas em matemática, explicando frações com desenhos.\n\nSobre a ansiedade nas apresentações: em outubro ela ficou angustiada com o seminário, mas em novembro apresentou o trabalho de ciências com muita segurança e recebeu elogios da turma. O combinado de avisar antes como será cada atividade continua funcionando — vale manter em casa a mesma tranquilidade em relação às notas.\n\nQualquer coisa, estou à disposição.\nUm abraço,\nHelena'
+      sintese: 'No 4º bimestre, Ana Clara manteve-se como uma das leitoras mais envolvidas da turma: participa da roda de leitura com indicações de livros e produziu um texto de opinião com argumentação madura. Foi ótima parceira em dupla, explicando frações com desenhos para os colegas. A ansiedade em situações de exposição segue presente — pediu para apresentar o seminário por último —, mas, com o combinado de antecipar o formato das atividades, apresentou o seminário de ciências com segurança e foi elogiada pela turma.\n\nPróximos passos: continuar antecipando o formato de provas e apresentações e oferecer papéis de monitoria.',
+      devolutiva: 'Olá, Renato! Aqui é a Helena, professora da Ana Clara no 4º ano B.\n\nO 4º bimestre dela foi muito bonito. A Ana Clara escreveu um texto de opinião sobre o uso de celular na escola com argumentos de gente grande e segue animando a roda de leitura com indicações de livros. Ela também tem ajudado colegas em matemática, explicando frações com desenhos.\n\nSobre a ansiedade nas apresentações: em outubro ela ficou angustiada com o seminário, mas em novembro apresentou o trabalho de ciências com muita segurança e recebeu elogios da turma. O combinado de avisar antes como será cada atividade continua funcionando — vale manter em casa a mesma tranquilidade em relação às notas.\n\nQualquer coisa, estou à disposição.\nUm abraço,\nHelena'
     },
     miguel: {
-      sintese: 'No 3º trimestre, Miguel teve avanço importante na escrita: produziu uma narrativa de duas páginas sobre o campeonato, mostrando que temas do seu interesse o motivam a escrever mais. Em matemática, resolveu os desafios de frações e ajudou o grupo. No comportamento, houve uma discussão no futebol em agosto, resolvida na roda de conversa; desde então, atuou como mediador de conflitos entre colegas e coordenou o grupo na atividade de medidas, mostrando liderança positiva.\n\nPróximos passos: seguir propondo temas de interesse para a produção escrita e cuidar da legibilidade da letra.',
-      devolutiva: 'Olá, Simone! Aqui é a Helena, professora do Miguel no 4º ano B.\n\nQueria contar como foi o 3º trimestre. A escrita, que era o ponto que mais nos preocupava, deu um salto: ele escreveu uma narrativa de duas páginas sobre o campeonato — quando o tema é do interesse dele, as ideias fluem. Se puderem incentivar em casa a escrita sobre futebol (um diário dos jogos, por exemplo), vai ajudar bastante.\n\nNo convívio, tenho uma ótima notícia: em outubro ele ajudou dois colegas a resolver uma briga no recreio, lembrando do “cartão de calma” que vocês combinaram lá no 2º ano. Ele também coordenou o grupo na atividade de medidas com muita responsabilidade.\n\nFico à disposição para conversarmos.\nUm abraço,\nHelena'
+      sintese: 'No 4º bimestre, Miguel teve avanço importante na escrita: produziu uma narrativa de duas páginas sobre o campeonato, mostrando que temas do seu interesse o motivam a escrever mais. Em matemática, resolveu os desafios de frações e ajudou o grupo. No comportamento, houve uma discussão no futebol em agosto, resolvida na roda de conversa; desde então, atuou como mediador de conflitos entre colegas e coordenou o grupo na atividade de medidas, mostrando liderança positiva.\n\nPróximos passos: seguir propondo temas de interesse para a produção escrita e cuidar da legibilidade da letra.',
+      devolutiva: 'Olá, Simone! Aqui é a Helena, professora do Miguel no 4º ano B.\n\nQueria contar como foi o 4º bimestre. A escrita, que era o ponto que mais nos preocupava, deu um salto: ele escreveu uma narrativa de duas páginas sobre o campeonato — quando o tema é do interesse dele, as ideias fluem. Se puderem incentivar em casa a escrita sobre futebol (um diário dos jogos, por exemplo), vai ajudar bastante.\n\nNo convívio, tenho uma ótima notícia: em outubro ele ajudou dois colegas a resolver uma briga no recreio, lembrando do “cartão de calma” que vocês combinaram lá no 2º ano. Ele também coordenou o grupo na atividade de medidas com muita responsabilidade.\n\nFico à disposição para conversarmos.\nUm abraço,\nHelena'
     },
     beatriz: {
-      sintese: 'No 3º trimestre, Beatriz deu passos importantes de participação: levantou a mão para responder espontaneamente pela primeira vez, apresentou sua parte do seminário com voz firme e integrou-se bem a um grupo novo na atividade de geografia. A leitura segue como ponto forte. Trabalhos em grupos pequenos e a parceria com a Yasmin continuam sendo boas estratégias.\n\nPróximos passos: oferecer oportunidades graduais de falar para a turma e valorizar suas ilustrações.',
-      devolutiva: 'Olá, Paulo! Aqui é a Helena, professora da Beatriz no 4º ano B.\n\nEstou muito feliz com o 3º trimestre da Beatriz. Em setembro ela levantou a mão para responder sem que eu chamasse — foi a primeira vez no ano! — e, em outubro, apresentou a parte dela no seminário com voz firme. Ela também se enturmou com um grupo novo na aula de geografia.\n\nEla continua lendo muito bem. Conversar em casa sobre os livros que ela lê e pedir que ela conte as histórias em voz alta pode ajudar a fortalecer essa confiança para falar.\n\nUm abraço e fico à disposição,\nHelena'
+      sintese: 'No 4º bimestre, Beatriz deu passos importantes de participação: levantou a mão para responder espontaneamente pela primeira vez, apresentou sua parte do seminário com voz firme e integrou-se bem a um grupo novo na atividade de geografia. A leitura segue como ponto forte. Trabalhos em grupos pequenos e a parceria com a Yasmin continuam sendo boas estratégias.\n\nPróximos passos: oferecer oportunidades graduais de falar para a turma e valorizar suas ilustrações.',
+      devolutiva: 'Olá, Paulo! Aqui é a Helena, professora da Beatriz no 4º ano B.\n\nEstou muito feliz com o 4º bimestre da Beatriz. No bimestre anterior ela levantou a mão para responder sem que eu chamasse — foi a primeira vez no ano! — e, em outubro, apresentou a parte dela no seminário com voz firme. Ela também se enturmou com um grupo novo na aula de geografia.\n\nEla continua lendo muito bem. Conversar em casa sobre os livros que ela lê e pedir que ela conte as histórias em voz alta pode ajudar a fortalecer essa confiança para falar.\n\nUm abraço e fico à disposição,\nHelena'
     },
     davi: {
-      sintese: 'No 3º trimestre, Davi mostrou avanço claro na escrita: no ditado, passou de 12 erros em agosto para 5 em setembro, usando a lista de checagem para revisar os textos. No início do trimestre houve esquecimento frequente das tarefas de casa; após contato com a família, a agenda com check diário foi retomada. Trabalhou com foco em dupla com o Lucas, nas atividades de medidas e de geografia.\n\nPróximos passos: manter a lista de checagem na escrita e a divisão das atividades longas em etapas.',
-      devolutiva: 'Olá, Marcos! Aqui é a Helena, professora do Davi no 4º ano B.\n\nCompartilho um resumo do 3º trimestre. A escrita do Davi melhorou muito: no ditado, ele passou de 12 erros em agosto para 5 em setembro. A lista de checagem que ele usa para revisar os textos está fazendo diferença.\n\nObrigada pela parceria com as tarefas de casa: depois que retomamos a agenda com check diário, em agosto, ele voltou a entregar tudo em dia. Vale manter essa rotina também no 5º ano.\n\nEm sala, ele tem trabalhado com muito foco em dupla com o Lucas — formam uma ótima parceria.\n\nUm abraço,\nHelena'
+      sintese: 'Davi começou o 4º bimestre com um avanço na escrita. No ditado do bimestre anterior, passou de 12 erros em agosto para 5 em setembro, usando a lista de checagem para revisar os textos. No início do bimestre houve esquecimento frequente das tarefas de casa; após contato com a família, a agenda com check diário foi retomada. Trabalhou com foco em dupla com o Lucas, nas atividades de medidas e de geografia.\n\nPróximos passos: manter a lista de checagem na escrita e a divisão das atividades longas em etapas.',
+      devolutiva: 'Olá, Marcos! Aqui é a Helena, professora do Davi no 4º ano B.\n\nCompartilho um resumo do 4º bimestre. A escrita do Davi melhorou muito: no ditado, ele passou de 12 erros em agosto para 5 em setembro. A lista de checagem que ele usa para revisar os textos está fazendo diferença.\n\nObrigada pela parceria com as tarefas de casa: depois que retomamos a agenda com check diário, em agosto, ele voltou a entregar tudo em dia. Vale manter essa rotina também no 5º ano.\n\nEm sala, ele tem trabalhado com muito foco em dupla com o Lucas — formam uma ótima parceria.\n\nUm abraço,\nHelena'
     },
     sofia: {
-      sintese: 'No 3º trimestre, Sofia passou por um período de adaptação à chegada do irmão: em agosto esteve mais quieta e recusou brincar no recreio. Após a reunião com a família em setembro e o combinado de reforçar os elogios, voltou a participar, liderou o grupo do seminário e coordenou o trabalho de ciências com organização. Em matemática segue muito à frente, fechando o trimestre com nota 10 em frações.\n\nPróximos passos: continuar com desafios extras e manter a escuta próxima.',
-      devolutiva: 'Olá, Carolina! Aqui é a Helena, professora da Sofia no 4º ano B.\n\nQueria compartilhar como foi o 3º trimestre. Depois de um agosto mais quieto, a Sofia voltou a ser a menina participativa que conhecemos: em outubro pediu para liderar o grupo do seminário e, em novembro, coordenou o trabalho de ciências com muita organização. O momento só de vocês duas aos fins de semana parece estar fazendo bem a ela.\n\nEm matemática, ela fechou o trimestre com 10 na avaliação de frações. Vou continuar oferecendo desafios extras.\n\nObrigada pela parceria. Um abraço,\nHelena'
+      sintese: 'Antes do 4º bimestre, Sofia passou por um período de adaptação à chegada do irmão. Em agosto esteve mais quieta e recusou brincar no recreio. Após a reunião com a família em setembro e o combinado de reforçar os elogios, voltou a participar, liderou o grupo do seminário e coordenou o trabalho de ciências com organização. Em matemática segue muito à frente, fechando o bimestre com nota 10 em frações.\n\nPróximos passos: continuar com desafios extras e manter a escuta próxima.',
+      devolutiva: 'Olá, Carolina! Aqui é a Helena, professora da Sofia no 4º ano B.\n\nQueria compartilhar como foi o 4º bimestre. Depois de um agosto mais quieto, a Sofia voltou a ser a menina participativa que conhecemos: em outubro pediu para liderar o grupo do seminário e, em novembro, coordenou o trabalho de ciências com muita organização. O momento só de vocês duas aos fins de semana parece estar fazendo bem a ela.\n\nEm matemática, ela fechou o bimestre com 10 na avaliação de frações. Vou continuar oferecendo desafios extras.\n\nObrigada pela parceria. Um abraço,\nHelena'
     }
   };
 
@@ -101,12 +101,12 @@
 
   function sinteseRegras(aluno, regs) {
     var nome = U.primeiro(aluno.nome);
-    if (!regs.length) return 'Ainda não há registros de ' + nome + ' neste trimestre. Registre algumas observações antes de concluir o fechamento.';
+    if (!regs.length) return 'Ainda não há registros de ' + nome + ' neste bimestre. Registre algumas observações antes de concluir o fechamento.';
     var a = analisar(regs);
-    var partes = ['No 3º trimestre, ' + nome + ' teve ' + U.plural(regs.length, 'registro', 'registros') + '.'];
+    var partes = ['No 4º bimestre, ' + nome + ' teve ' + U.plural(regs.length, 'registro', 'registros') + '.'];
     var P = a.apr.P, A = a.apr.A, M = a.apr.M, fr = [];
     if (P.length) fr.push('mostrou avanços em ' + U.lista(nt(P)));
-    if (M.length) fr.push('superou' + ' dificuldades do início do trimestre em ' + U.lista(nt(M)));
+    if (M.length) fr.push('superou' + ' dificuldades do início do bimestre em ' + U.lista(nt(M)));
     if (A.length) fr.push((fr.length ? 'ainda ' : '') + 'precisa de apoio em ' + U.lista(nt(A)));
     if (fr.length) partes.push('Na aprendizagem, ' + (fr.length > 1 ? fr.slice(0, -1).join(', ') + ' e ' + fr[fr.length - 1] : fr[0]) + '.');
     var apr = regs.filter(function (r) { return r.dim === 'apr' && r.nota; })[0];
@@ -114,7 +114,7 @@
     function bloco(rotulo, o, mp, ma) {
       var pos = o.P.map(function (m) { return mp[m]; }), att = o.A.map(function (m) { return ma[m]; });
       if (pos.length && att.length) {
-        if (o.ultimoPos) return rotulo + ', houve registros de ' + U.lista(att) + ', com melhora ao longo do trimestre: ' + U.lista(pos) + '.';
+        if (o.ultimoPos) return rotulo + ', houve registros de ' + U.lista(att) + ', com melhora ao longo do bimestre: ' + U.lista(pos) + '.';
         return rotulo + ', ' + U.lista(pos) + ', mas houve registros recentes de ' + U.lista(att) + '.';
       }
       if (pos.length) return rotulo + ', ' + U.lista(pos) + '.';
@@ -134,15 +134,15 @@
     var nome = U.primeiro(aluno.nome), doa = aluno.sexo === 'F' ? 'da' : 'do', ele = aluno.sexo === 'F' ? 'Ela' : 'Ele';
     var resp = U.primeiro(aluno.resp);
     var a = analisar(regs);
-    var txt = 'Olá, ' + resp + '! Aqui é a Helena, professora ' + doa + ' ' + nome + ' no 4º ano B.\n\n';
-    txt += 'Compartilho um resumo do 3º trimestre ' + doa + ' ' + nome + '. ';
+    var txt = 'Olá, ' + resp + '! Aqui é ' + Q.prof(Q.turma(aluno.turma).prof).nome + ', do ' + Q.turma(aluno.turma).nome + '.\n\n';
+    txt += 'Compartilho um resumo do 4º bimestre ' + doa + ' ' + nome + '. ';
     var pos = [];
     var avancos = a.apr.P.concat(a.apr.M);
     if (avancos.length) pos.push('mostrou avanços em ' + U.lista(nt(avancos)));
     a.com.P.forEach(function (m) { pos.push(FRASE_COM_POS[m]); });
     a.soc.P.forEach(function (m) { pos.push(FRASE_SOC_POS[m]); });
     if (pos.length) txt += ele + ' ' + U.lista(pos) + '.';
-    else txt += 'Acompanhei-' + (aluno.sexo === 'F' ? 'a' : 'o') + ' de perto ao longo do trimestre.';
+    else txt += 'Acompanhei-' + (aluno.sexo === 'F' ? 'a' : 'o') + ' de perto ao longo do bimestre.';
     var momento = regs.filter(function (r) { return Q.tom(r) === 'positivo' && r.nota; })[0];
     if (momento) txt += '\n\nUm momento que vale destacar (' + U.dataCurta(momento.data) + '): “' + U.semPonto(momento.nota) + '”.';
     var att = a.temasAtt.filter(function (t) { return DICA[t]; });
@@ -164,14 +164,14 @@
 
   /* API pública */
   E.sintese = {
-    regsPeriodo: function (id) {
-      var todos = Q.regsTrimestre(id);
+    regsPeriodo: function (id, bim) {
+      var todos = Q.regsBimestre(id, bim);
       return { usados: todos.filter(function (r) { return r.dim !== 'sau'; }), saude: todos.filter(function (r) { return r.dim === 'sau'; }) };
     },
     temTextoPronto: function (id) { return !!PRE[id]; },
     sugerir: function (id) {
       var aluno = Q.aluno(id), p = this.regsPeriodo(id);
-      if (PRE[id]) {
+      if (PRE[id] && aluno.turma === "4B") {
         var txt = PRE[id].sintese;
         var novos = novosNaoIncorporados(id, p.usados);
         if (novos.length) txt += '\n\nRegistros novos a incorporar: ' + novos.map(fmtReg).join('; ') + '.';
@@ -181,7 +181,7 @@
     },
     devolutiva: function (id) {
       var aluno = Q.aluno(id), p = this.regsPeriodo(id);
-      if (PRE[id]) return PRE[id].devolutiva;
+      if (PRE[id] && aluno.turma === "4B") return PRE[id].devolutiva;
       return devolutivaRegras(aluno, p.usados);
     },
     contagem: function (regs) {
@@ -202,14 +202,14 @@
       var funciona = aluno.funciona.map(function (f) { return f + '.'; })
         .concat(r26.filter(function (r) { return Q.tom(r) === 'positivo' && r.nota; }).slice(0, aluno.funciona.length ? 1 : 2).map(fmt));
       var atencoes = r26.filter(function (r) { return Q.tom(r) === 'atencao' && r.nota; }).slice(0, 3).map(fmt);
-      var a = analisar(Q.regsTrimestre(id).filter(function (r) { return r.dim !== 'sau'; }));
+      var a = analisar(Q.regsBimestre(id).filter(function (r) { return r.dim !== 'sau'; }));
       var pend = a.temasAtt.map(function (t) { return PASSO[t] ? U.minuscula1(PASSO[t]) : null; }).filter(Boolean)
         .map(function (p) { return p.charAt(0).toUpperCase() + p.slice(1) + ' no início do 5º ano.'; });
       r26.filter(function (r) { return r.dim === 'fam' && r.marc.indexOf('combinado') >= 0; }).slice(0, 1).forEach(function (r) { pend.push('Combinado com a família: ' + fmt(r)); });
       var fortes = uniq(a.apr.P.concat(a.apr.M).concat(a.com.P.map(function (m) { return m === 'colaborou' ? 'colaboração' : m; })));
       var resumo = aluno.nome + (aluno.desde < 2026 ? ' está na escola desde ' + aluno.desde + '.' : ' chegou à escola em 2026 (sem histórico anterior).') +
-        (fortes.length ? ' Pontos fortes no trimestre: ' + U.lista(nt(fortes)) + '.' : '') +
-        (a.temasAtt.length ? ' Pede atenção em: ' + U.lista(nt(a.temasAtt)) + '.' : ' Sem pontos de atenção no trimestre.');
+        (fortes.length ? ' Pontos fortes no bimestre: ' + U.lista(nt(fortes)) + '.' : '') +
+        (a.temasAtt.length ? ' Pede atenção em: ' + U.lista(nt(a.temasAtt)) + '.' : ' Sem pontos de atenção no bimestre.');
       return { resumo: resumo, funciona: funciona, atencoes: atencoes, pendencias: pend, saude: saude || null, fontes: fontes };
     }
   };

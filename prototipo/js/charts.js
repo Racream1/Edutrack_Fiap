@@ -7,11 +7,11 @@
 
   var C = E.charts = {};
 
-  /* Faixa de evolução do aluno: linhas = dimensões, colunas = trimestres */
+  /* Faixa de evolução do aluno: linhas = dimensões, colunas = bimestres */
   C.evolucaoAluno = function (aluno, regs) {
     var anos = aluno.hist.map(function (h) { return h.ano; });
     var cols = [];
-    anos.forEach(function (a) { [1, 2, 3].forEach(function (t) { cols.push({ ano: a, t: t, chave: a + '-' + t }); }); });
+    anos.forEach(function (a) { [1, 2, 3, 4].forEach(function (t) { cols.push({ ano: a, t: t, chave: a + '-' + t }); }); });
     var linhas = [
       { rot: 'Aprendizagem', f: function (r) { return r.dim === 'apr'; } },
       { rot: 'Leitura', sub: true, f: function (r) { return r.dim === 'apr' && r.marc.indexOf('leitura') >= 0; } },
@@ -22,18 +22,18 @@
     ];
     var html = '<div class="evo" style="--cols:' + cols.length + '">';
     html += '<div class="evo-row evo-head"><span class="evo-lbl"></span>' + anos.map(function (a) {
-      return '<span class="evo-year" style="grid-column: span 3">' + a + '</span>';
+      return '<span class="evo-year" style="grid-column: span 4">' + a + '</span>';
     }).join('') + '</div>';
     linhas.forEach(function (l) {
       var sel = regs.filter(l.f);
       if (l.sub && sel.filter(function (r) { return Q.tom(r) !== 'neutro'; }).length < 2) return;
       html += '<div class="evo-row' + (l.sub ? ' sub' : '') + '"><span class="evo-lbl">' + l.rot + '</span>';
       cols.forEach(function (c) {
-        var rs = sel.filter(function (r) { return U.trimestre(r.data).chave === c.chave; });
+        var rs = sel.filter(function (r) { return U.bimestre(r.data).chave === c.chave; });
         var p = 0, a = 0, n = 0;
         rs.forEach(function (r) { var t = Q.tom(r); if (t === 'positivo') p++; else if (t === 'atencao') a++; else n++; });
         var cls = !rs.length ? 'vazio' : (p > a ? 'pos' : (a > p ? 'att' : 'neu'));
-        var tip = c.t + 'º tri ' + c.ano + ' · ' + l.rot + ': ' + (rs.length ? [p && p + ' positivo' + (p > 1 ? 's' : ''), a && a + ' de atenção', n && n + ' neutro' + (n > 1 ? 's' : '')].filter(Boolean).join(', ') : 'sem registros');
+        var tip = c.t + 'º bim ' + c.ano + ' · ' + l.rot + ': ' + (rs.length ? [p && p + ' positivo' + (p > 1 ? 's' : ''), a && a + ' de atenção', n && n + ' neutro' + (n > 1 ? 's' : '')].filter(Boolean).join(', ') : 'sem registros');
         html += '<span class="evo-cell ' + cls + '" data-tip="' + U.esc(tip) + '"></span>';
       });
       html += '</div>';
