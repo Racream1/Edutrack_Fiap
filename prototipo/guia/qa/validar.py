@@ -74,12 +74,13 @@ def check(condition,note):
 
 @case
 def guia():
-    for i in range(9):
+    assert p.locator('[data-step]').count()==12
+    for i in range(12):
         click('[data-step="'+str(i)+'"]')
         check(loc('#gd-crumb').inner_text().strip(),'Título vazio')
         many('#gd-help','#gd-help','#gd-find')
         if i: click('#gd-prev')
-    many('[data-step="8"]','#gd-next','#gd-explore')
+    many('[data-step="11"]','#gd-next','#gd-explore')
     fill('#gd-search input','zzzz')
     check('Nenhuma' in loc('#gd-list').inner_text(),'Busca vazia')
     fill('#gd-search input','frequencia')
@@ -435,8 +436,11 @@ def conversao():
     click('[data-m=consolidada]')
     field='[data-in=gbVal][data-id=lucas]'
     fill(field,'8,2')
+    click('gbSalvar')
+    check(p.evaluate(grade)==before,'redigitar a média perdeu as parciais')
+    fill(field,'8,9')
     click('[data-m=parcial]')
-    check(loc(field).input_value()=='8,2','perdeu o rascunho')
+    check(loc(field).input_value()=='8,9','perdeu o rascunho')
     seen=[]
     for accept in [False,True]:
         def answer(d):
@@ -445,11 +449,11 @@ def conversao():
         p.once('dialog',answer)
         click('gbSalvar')
         if not accept:check(p.evaluate(grade)==before,'cancelamento alterou notas')
-    check(len(seen)==2 and p.evaluate(grade)['nota_consolidada']==8.2,'conversão')
+    check(len(seen)==2 and p.evaluate(grade)['nota_consolidada']==8.9,'conversão')
     fill(field,'')
     p.once('dialog',lambda d:d.dismiss())
     click('gbSalvar')
-    check(p.evaluate(grade)['nota_consolidada']==8.2,'exclusão indevida')
+    check(p.evaluate(grade)['nota_consolidada']==8.9,'exclusão indevida')
 
 @case
 def autoria():
@@ -492,7 +496,14 @@ def ciclo():
     fill('#fechDzFunciona','Estratégia fictícia de leitura em dupla')
     many('fechConsolidarDossie','#gd-receive')
     check('Estratégia fictícia' in stage() and 'Patrícia' in loc('#gd-who').inner_text(),'troca de regente')
+    check(loc('#gd-tour').get_attribute('aria-pressed')=='true','índice saiu do roteiro')
     many('lido','#gd-next')
+    check(p.url.endswith('#/mural'),'mural da turma')
+    click('#gd-compose')
+    fill('[data-in=muralTexto]','Aviso fictício do 4º B')
+    many('muralPublicar','#gd-feed','#gd-next')
+    check(p.url.endswith('#/portal/mural') and 'Aviso fictício do 4º B' in stage(),'post ausente na família')
+    many('#gd-compose','#gd-feed','#gd-next')
     check(p.url.endswith('#/portal'),'retorno à família')
 
 @case

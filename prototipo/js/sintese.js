@@ -193,7 +193,7 @@
       var profs = uniq(regs.map(function (r) { return r.autora; })).filter(function (p) { return p !== 'carla'; });
       var anos = uniq(regs.map(function (r) { return r.data.slice(0, 4); })).sort();
       var fontes = { n: regs.length, anos: anos, profs: profs.length };
-      var saude = aluno.atencoes.map(function (x) { return x.tipo + ': ' + x.texto; }).join(' ');
+      var saude = aluno.atencoes.map(function (x) { return x.texto.startsWith(x.tipo) ? x.texto : x.tipo + ': ' + x.texto; }).join(' ');
       if (PRE[id] && PRE[id].dossie) {
         var d = U.clone(PRE[id].dossie); d.saude = saude || null; d.fontes = fontes; return d;
       }

@@ -1938,3 +1938,19 @@ details.used summary, details.tbl-details summary { cursor: pointer; font-size: 
   .fech-head-card .fech-kpis:not(.kpis-4) { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .fech-head-card .fech-kpis:not(.kpis-4)>div:last-child { grid-column:1/-1; }
 }
+
+@media(max-width:900px) {
+  .footer .footer-detail { display:none; }
+  .footer { padding-inline:6px; justify-content:space-evenly; gap:6px; }
+}
+
+/* A confirmação não deve encobrir a linha ou o comando seguinte. */
+.screen > .toast-area { position:static; flex:none; order:0; }
+.screen > .toast-area:not(:empty) { padding:4px 10px; background:white; }
+.screen > .toast-area .toast { padding:8px 12px; overflow-wrap:anywhere; box-shadow:none; }
+.wide-toast { max-width:calc(100vw - 32px); right:16px; }
+.post-card { container-type:inline-size; }
+@container (max-width:310px) {
+  .post-doc .doc-info { flex:1 1 60%; }
+  .post-doc > .link { margin-left:auto; padding:6px 10px; background:var(--teal-l); border-radius:8px; }
+}

@@ -1,12 +1,14 @@
 # e-DUC · Plano de Marcelo para o protótipo do P04
 
-## Nova etapa · Guia interativo e revisão das telas
+**[Resultado dos testes de 14/12](07-validacao.md)** · [Changelog](../../CHANGELOG.md)
+
+## Guia interativo e revisão das telas
 
 **[Abrir o Guia-e-DUC.html](../../prototipo/Guia-e-DUC.html)** · [Como usar e reproduzir os testes](../../prototipo/guia/README.md)
 
 ![Primeira etapa com índice, instruções e a turma de Helena](guia-inicio.png)
 
-**[Plano atualizado, ajustes visuais e testes da integração](06-revisao.md)**
+**[Plano de 13/12 e primeira revisão visual](06-revisao.md)**
 
 O roteiro usa o protótipo de `prototipo/`. A [cópia anterior](historico/e-DUC-ensaio.html) está arquivada para comparação. Os três relatórios independentes a seguir descrevem a versão anterior aos ajustes.
 

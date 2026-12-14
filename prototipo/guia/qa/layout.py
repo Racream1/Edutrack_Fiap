@@ -41,7 +41,8 @@ scan=r"""() => {
          if(q.width>2&&(b.right>q.right+ratio||b.left<q.left-ratio))hits.add('largura '+name(container)+' > '+name(el));
          if(q.height>2&&(b.bottom>q.bottom+3||b.top<q.top-3)&&container.matches('button,.btn,.fchip,.tabbar a'))hits.add('altura '+name(container));
        }
-       let host=el.closest('.app-body,.wide-in,.tabbar,.sticky-save,.topbar,.footer,#gd-list,#gd-helpbox,.r-modal,.screen,.lg-wrap');
+       // Textos em listas com rolagem têm sua própria área de pintura.
+       let host=el.closest('.gn-editor .gb-list,.app-body,.wide-in,.tabbar,.sticky-save,.topbar,.footer,#gd-list,#gd-helpbox,.r-modal,.screen,.lg-wrap');
        if(host)texts.push({el,host,b});
     }
  }
@@ -106,9 +107,40 @@ with sync_playwright() as pw:
             click('[data-bim="3"]')
             inspect('ciência')
     click('#gd-tour')
-    for i in range(9):
+    for i in range(12):
         click('[data-step="'+str(i)+'"]')
         inspect('roteiro '+str(i+1))
+    click('[data-step="4"]')
+    click('[data-bim=FINAL]')
+    click('#gd-transfer')
+    click('[data-act=fechConsolidarDossie]')
+    click('#gd-receive')
+    inspect('recebimento')
+    click('[data-act=lido]')
+    inspect('lido')
+    click('#gd-all')
+    click('[data-route=mural]')
+    page.fill('[data-in=muralTexto]', 'Texto comprido para testar a quebra. '+('a'*120))
+    page.locator('[data-kind=document]').first.set_input_files(dict(name='Relatorio'+('longo'*19)+'.txt',mimeType='text/plain',buffer=b'Exemplo'))
+    page.wait_for_selector('.staged-meta')
+    inspect('anexo longo')
+    click('[data-act=muralPublicar]')
+    inspect('mural longo')
+    page.goto((base/'e-DUC_prototipo.html').as_uri())
+    inspect('livre login')
+    for role,user in [('prof','helena'),('gestao','silvia'),('aluno','resp_claudia')]:
+        click('[data-r='+role+']')
+        click('[data-act=lgDemo][data-id='+user+']')
+        if role=='aluno':click('[data-act=lgEscolherAluno][data-id=lucas]')
+        for route in routes:
+            if 'login' in route:continue
+            expected='aluno' if route.startswith('portal') else 'gestao' if route.startswith('gestao') else 'prof'
+            if role!=expected:continue
+            page.evaluate('(s)=>{location.hash="#/"+s}',route)
+            page.wait_for_timeout(55)
+            assert page.url.endswith('#/'+route),page.url
+            inspect('livre '+route)
+        click('#topbar [data-act=sair]')
     browser.close()
 print('Vistas medidas',count,'Erros JS',errors)
 for key,n in issues.items():print(*key,n)

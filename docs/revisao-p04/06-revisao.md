@@ -1,5 +1,7 @@
 # e-DUC · Plano de revisão visual e funcional do P04
 
+> Registro da primeira integração. Veja as [correções posteriores e a verificação de 14/12](07-validacao.md).
+
 **13 de dezembro de 2026** · [Abrir o guia](../../prototipo/Guia-e-DUC.html) · [Navegação livre](../../prototipo/e-DUC_prototipo.html) · [Roteiro e comandos de teste](../../prototipo/guia/README.md)
 
 O projeto existente em `prototipo/` é a base da demonstração. A análise da [reunião](01-reuniao.md) e do [commit 6559a30](02-commit.md) registra a origem das decisões. A atualização já trazia login por perfil, responsáveis individuais, mural, notas, fechamento, dossiê e alertas. Esta revisão integra a orientação e corrige inconsistências nesses fluxos.

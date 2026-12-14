@@ -1,5 +1,7 @@
 # e-DUC — plataforma de gestão do desenvolvimento do aluno
 
+[Changelog](CHANGELOG.md) · [Resultado da revisão do protótipo](docs/revisao-p04/07-validacao.md)
+
 TCC do MBA FIAP (Startup One, Live, 2026). O projeto nasceu como EduTrack e hoje se chama e-DUC.
 Este repositório reúne o material do **Entregável Parcial 04 — Protótipo + Pitch**.
 

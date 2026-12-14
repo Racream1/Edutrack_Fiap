@@ -235,6 +235,7 @@
     var ses = guard.ses;
     var novoContexto = ses ? [ses.role, ses.user.id, ses.aluno && ses.aluno.id].join('/') : '';
     if (novoContexto !== contexto) {
+      document.querySelector('.toast-area')?.replaceChildren();
       E.portal.limpar(); E.mural.limpar(); E.limparDocente(); E.notasUI.limpar();
       E.fechamentoUI.limpar(); E.riscoUI.limpar(); E.limparGestao();
       contexto = novoContexto;
@@ -324,7 +325,7 @@
     t.className = 'toast ' + (tipo || '');
     t.setAttribute('role', 'status');
     t.innerHTML = msg;
-    area.appendChild(t);
+    area.replaceChildren(t);
     setTimeout(function () { t.classList.add('out'); }, 2600);
     setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 3100);
   };

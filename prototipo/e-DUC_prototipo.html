@@ -1953,6 +1953,22 @@ details.used summary, details.tbl-details summary { cursor: pointer; font-size: 
   .fech-head-card .fech-kpis:not(.kpis-4)>div:last-child { grid-column:1/-1; }
 }
 
+@media(max-width:900px) {
+  .footer .footer-detail { display:none; }
+  .footer { padding-inline:6px; justify-content:space-evenly; gap:6px; }
+}
+
+/* A confirmação não deve encobrir a linha ou o comando seguinte. */
+.screen > .toast-area { position:static; flex:none; order:0; }
+.screen > .toast-area:not(:empty) { padding:4px 10px; background:white; }
+.screen > .toast-area .toast { padding:8px 12px; overflow-wrap:anywhere; box-shadow:none; }
+.wide-toast { max-width:calc(100vw - 32px); right:16px; }
+.post-card { container-type:inline-size; }
+@container (max-width:310px) {
+  .post-doc .doc-info { flex:1 1 60%; }
+  .post-doc > .link { margin-left:auto; padding:6px 10px; background:var(--teal-l); border-radius:8px; }
+}
+
 </style>
   <style>
 .perfil-resumo {
@@ -2004,7 +2020,7 @@ details.used summary, details.tbl-details summary { cursor: pointer; font-size: 
   <header class="topbar" id="topbar"></header>
   <div id="stage" class="stage"></div>
   <footer class="footer">
-    <span><b>Protótipo — dados fictícios</b> · Colégio Horizonte é uma escola inventada · e-DUC, TCC MBA FIAP 2026</span>
+    <span><b><span class="footer-detail">Protótipo · </span>Dados fictícios</b><span class="footer-detail"> · Colégio Horizonte · e-DUC, TCC MBA FIAP 2026</span></span>
     <a class="footer-link" href="Guia-e-DUC.html">Guia interativo</a>
     <a href="#/teste" class="footer-link">modo teste</a>
   </footer>
@@ -6671,7 +6687,7 @@ EDUC.SEED = (function () {
       var profs = uniq(regs.map(function (r) { return r.autora; })).filter(function (p) { return p !== 'carla'; });
       var anos = uniq(regs.map(function (r) { return r.data.slice(0, 4); })).sort();
       var fontes = { n: regs.length, anos: anos, profs: profs.length };
-      var saude = aluno.atencoes.map(function (x) { return x.tipo + ': ' + x.texto; }).join(' ');
+      var saude = aluno.atencoes.map(function (x) { return x.texto.startsWith(x.tipo) ? x.texto : x.tipo + ': ' + x.texto; }).join(' ');
       if (PRE[id] && PRE[id].dossie) {
         var d = U.clone(PRE[id].dossie); d.saude = saude || null; d.fontes = fontes; return d;
       }
@@ -12428,6 +12444,7 @@ EDUC.SEED = (function () {
     var ses = guard.ses;
     var novoContexto = ses ? [ses.role, ses.user.id, ses.aluno && ses.aluno.id].join('/') : '';
     if (novoContexto !== contexto) {
+      document.querySelector('.toast-area')?.replaceChildren();
       E.portal.limpar(); E.mural.limpar(); E.limparDocente(); E.notasUI.limpar();
       E.fechamentoUI.limpar(); E.riscoUI.limpar(); E.limparGestao();
       contexto = novoContexto;
@@ -12517,7 +12534,7 @@ EDUC.SEED = (function () {
     t.className = 'toast ' + (tipo || '');
     t.setAttribute('role', 'status');
     t.innerHTML = msg;
-    area.appendChild(t);
+    area.replaceChildren(t);
     setTimeout(function () { t.classList.add('out'); }, 2600);
     setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 3100);
   };

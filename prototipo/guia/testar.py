@@ -30,13 +30,33 @@ def percurso(largura):
     clique('#gd-next')
     destaque('aba Fechamento')
     destaque('Selecione Fechamento Final')
+    expect(pagina.locator('.tal-head')).to_be_in_viewport()
+    clique('#gd-pdf')
     with pagina.expect_download() as pdf:
         destaque('exporte')
     assert pdf.value.path().read_bytes().startswith(b'%PDF')
+    clique('#gd-transfer')
+    clique('[data-act=fechConsolidarDossie]')
+    clique('#gd-receive')
+    expect(pagina.locator('#gd-who')).to_contain_text('Patrícia')
+    expect(pagina.locator('.prof-card')).to_contain_text('Lucas Ferreira')
+    clique('[data-act=lido]')
+    expect(pagina.locator('#gd-helpbox')).to_contain_text('Recebimento confirmado')
+    expect(pagina.locator('[data-step="5"]')).to_have_attribute('aria-current','step')
+    clique('#gd-next')
+    expect(pagina.locator('#gd-crumb')).to_contain_text('Mural da turma')
+    expect(pagina.locator('.post-feed .vis-badge').first).to_be_in_viewport()
+    clique('#gd-next')
+    expect(pagina.locator('#gd-crumb')).to_contain_text('Mural da família')
+    expect(pagina.locator('.post-feed .vis-badge').first).to_be_in_viewport()
     clique('#gd-next')
     destaque('menu inferior')
     destaque('Confirmar leitura')
     expect(pagina.locator('.fech-ciencia')).to_contain_text('Ciente do 3º')
+    clique('#gd-check')
+    expect(pagina.locator('.fech-audit')).to_contain_text('Cláudia')
+    expect(pagina.locator('[data-step="9"]')).to_have_attribute('aria-current','step')
+    clique('#gd-next')
     clique('#gd-next')
     destaque('painel de risco')
     destaque('Valentina')
@@ -57,12 +77,64 @@ def percurso(largura):
     print('Roteiro, PDF e reinício', largura)
 
 
+def somente_avancar():
+    # Nenhuma outra ação do protótipo é necessária para mostrar os conteúdos.
+    expect(pagina.locator('[data-step]')).to_have_count(12)
+    for n in range(12):
+        expect(pagina.locator('#gd-tour')).to_have_attribute('aria-pressed','true')
+        expect(pagina.locator(f'[data-step="{n}"]')).to_have_attribute('aria-current','step')
+        if n==5:
+            expect(pagina.locator('[data-act=fechSelBim][data-bim=FINAL]')).to_have_attribute('aria-pressed','true')
+            expect(pagina.locator('.tal-head')).to_be_in_viewport()
+            expect(pagina.locator('.tal-item').first).to_be_in_viewport()
+        if n in (6,7):
+            expect(pagina.locator('.post-feed .post-card').first).to_be_in_viewport()
+            assert pagina.url.endswith('#/mural' if n==6 else '#/portal/mural')
+        clique('#gd-next')
+    expect(pagina.locator('#gd-end')).to_be_visible()
+    clique('#gd-repeat')
+    if pagina.viewport_size['width']<=1030:
+        clique('#gd-menu')
+    clique('[data-step="5"]')
+    expect(pagina.locator('.tal-head')).to_be_in_viewport()
+    clique('#gd-prev')
+    expect(pagina.locator('[data-act=fechSelBim][data-bim="4"]')).to_have_attribute('aria-pressed','true')
+    expect(pagina.locator('[data-step="4"]')).to_have_attribute('aria-current','step')
+    print('12 etapas apenas avançando',pagina.viewport_size['width'])
+
+
+def celular_compacto():
+    pagina.set_viewport_size(dict(width=320, height=568))
+    pagina.goto(url)
+    clique('#gd-menu')
+    clique('[data-step="5"]')
+    for etapa in (5,6,7):
+        expect(pagina.locator(f'[data-step="{etapa}"]')).to_have_attribute('aria-current','step')
+        expect(pagina.locator('.gd-point')).to_be_in_viewport()
+        assert pagina.locator('#gd-helpbox').evaluate("el=>el.scrollHeight<=el.clientHeight+1"), etapa
+        if etapa==5:
+            clique('#gd-talents')
+            expect(pagina.locator('.tal-item').first).to_be_in_viewport()
+        else:
+            clique('#gd-compose')
+            expect(pagina.locator('.gd-point')).to_be_in_viewport()
+            clique('#gd-feed')
+            expect(pagina.locator('.mural-filters')).to_be_in_viewport()
+        clique('#gd-next')
+    print('Índice, talentos e murais em 320 × 568')
+
+
 def indice():
     clique('#gd-all')
     busca = pagina.locator('#gd-search input')
+    numeros = pagina.locator('#gd-list [data-route] i').all_text_contents()
+    assert numeros == [f'{n:02}' for n in range(1,34)]
     busca.fill('frequencia')
     expect(pagina.locator('#gd-list button')).to_have_count(1)
+    rota = pagina.locator('#gd-list button').get_attribute('data-route')
+    numero = pagina.locator('#gd-list button i').inner_text()
     busca.fill('')
+    expect(pagina.locator(f'[data-route="{rota}"] i')).to_have_text(numero)
     destinos = pagina.locator('[data-route]').evaluate_all('es=>es.map(e=>e.dataset.route)')
     assert len(destinos)==33
     larguras = [360,390,768,1040,1366]
@@ -127,6 +199,9 @@ with sync_playwright() as pw:
         pagina.on('pageerror', lambda e: erros.append(str(e)))
         pagina.set_default_timeout(4500)
         percurso(w)
+        somente_avancar()
+        if w==390:
+            celular_compacto()
         if w==1366:
             indice()
             regressoes()
