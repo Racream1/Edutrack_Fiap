@@ -16,6 +16,21 @@ def roteiro(w, h):
         atual = pagina.locator(f'[data-step="{n}"]')
         expect(atual).to_have_attribute('aria-current', 'step')
         expect(pagina.locator('.gd-point')).to_be_in_viewport()
+        if n >= 10:
+            endereco = 'e-duc.test/#/gestao' + ('/risco' if n==11 else '')
+            expect(pagina.locator('.gd-address span')).to_have_text(endereco)
+            expect(pagina.locator('#gd-web')).to_be_in_viewport(ratio=0.98)
+            antes = pagina.locator('#stage').bounding_box()
+            pagina.click('#gd-expand')
+            expect(pagina.locator('#gd-helpbox')).to_be_hidden()
+            depois = pagina.locator('#stage').bounding_box()
+            assert depois['width']*depois['height'] > antes['width']*antes['height'], (w,h,n)
+            pagina.click('#gd-expand')
+            expect(pagina.locator('#gd-helpbox')).to_be_visible()
+            expect(atual).to_have_attribute('aria-current', 'step')
+            expect(pagina.locator('.gd-point')).to_be_in_viewport()
+        else:
+            expect(pagina.locator('#gd-web')).to_be_hidden()
         if w <= 1030:
             pagina.click('#gd-menu')
             expect(atual).to_be_in_viewport(ratio=0.98)
@@ -27,6 +42,11 @@ def roteiro(w, h):
           const q = s => document.querySelector(s), avisos = [];
           const caixa = q('#gd-helpbox'), avancar = q('#gd-next').getBoundingClientRect();
           const corpo = q('.app-body') || q('#stage');
+          const area = q('#stage').getBoundingClientRect(), ajuda = caixa.getBoundingClientRect();
+          const lateral = innerWidth > 760 || (innerWidth >= 550 && innerHeight <= 500);
+          if (lateral && (ajuda.right > area.left+1 || avancar.right > area.left+1))
+            avisos.push('orientação fora da coluna esquerda');
+          if (!lateral && ajuda.bottom > area.top+1) avisos.push('orientação sobre a tela');
           if (caixa.scrollHeight > caixa.clientHeight+2) avisos.push('rolagem nas instruções');
           if (caixa.scrollWidth > caixa.clientWidth+2) avisos.push('largura das instruções');
           if (corpo.clientHeight < 130) avisos.push('área de conteúdo reduzida');

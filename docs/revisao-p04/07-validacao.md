@@ -41,6 +41,12 @@ Três agentes revisaram separadamente as telas de professor, família e gestão.
 | Mural | A galeria da versão livre não fechava com Esc. Ao abrir o arquivo modular pelo disco, o vídeo substituía a página do mural. | A foto ampliada usa uma janela nativa e devolve o foco à foto escolhida. O vídeo local do index abre em outra aba. Os dois HTMLs para distribuição permitem baixar o vídeo incorporado. |
 | Gestão | As tabelas partiam nomes e datas. O botão Cancelar quebrava e erros de preenchimento ficavam atrás da janela. | As tabelas largas rolam dentro do cartão. O diálogo apresenta a validação junto ao campo e permite sair pelo teclado. A descrição de permissões acompanha as ações disponíveis na simulação. |
 
+### Gestão no guia
+
+Na passagem da leitura da família para o [painel da escola](evidencias/gestao-painel.png), o índice e as instruções mantêm a posição à esquerda em telas largas. A página à direita tem uma barra de endereço simulada e rolagem própria. Em [Acompanhamento](evidencias/gestao-acompanhamento.png), a ficha de Valentina e os filtros permanecem interativos. Os formulários de ação e configuração abrem dentro dessa janela.
+
+O ensaio de 14 tamanhos verifica a posição das instruções, o endereço das duas etapas e o retorno após ampliar a página. Nos celulares em retrato, as instruções ficam acima do conteúdo. O teste de layout verifica as nove rotas de Gestão do índice e os limites dos dois diálogos.
+
 ### Pontos para o próximo ensaio
 
 1. No projetor da apresentação, conferir a leitura do primeiro talento e dos filtros do Mural no fundo da sala. As capturas de navegador não medem distância de leitura.

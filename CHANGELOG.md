@@ -2,6 +2,12 @@
 
 As entradas separam a implementação de Juan da integração local do P04. As datas correspondem ao histórico de desenvolvimento. A publicação do protótipo é uma etapa independente.
 
+## 2026-12-14 · Gestão em uma janela de navegador no guia
+
+- As etapas [11 · Painel da escola](docs/revisao-p04/evidencias/gestao-painel.png) e [12 · Acompanhamento](docs/revisao-p04/evidencias/gestao-acompanhamento.png) mantêm as instruções à esquerda da página nas telas com espaço para duas colunas. Em celulares na vertical, seguem o padrão compacto dos outros perfis.
+- A janela da Gestão exibe um endereço simulado que acompanha a página atual. **Ampliar** recolhe as instruções e **Voltar ao guia** recupera a etapa. O painel, os filtros e as janelas de ação se ajustam à área disponível.
+- O teste de layout verifica as nove telas de Gestão do índice e o espaço dos dois diálogos de risco. O ensaio de navegação verifica a posição das instruções e os controles de ampliação em 14 tamanhos.
+
 ## 2026-12-14 · Segunda revisão visual e funcional
 
 - O guia preserva a etapa ativa ao reabrir o índice e reorganiza a orientação em [celulares na horizontal](docs/revisao-p04/evidencias/guia-paisagem.png).

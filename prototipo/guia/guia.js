@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const E = window.EDUC, $ = s => document.querySelector(s);
   const icons = {
     next:'M4 12h16m-7-7 7 7-7 7', back:'M20 12H4m7-7-7 7 7 7',
+    expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+    collapse:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+    globe:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20 M2 12h20M12 2q-9 10 0 20 9-10 0-20',
     pointer:'M5 4l15 7-7 2-2 7z M14 14l6 6',
     aim:'M12 2v4m0 12v4M2 12h4m12 0h4 M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
     grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -94,6 +97,18 @@ document.addEventListener('DOMContentLoaded', () => {
     <dialog id="gd-end" class="gd"><div>${icon('tick')}</div><h2>Fim do roteiro</h2>
       <p>Você percorreu o caminho entre a sala de aula, a família e a gestão. Qual informação ajudaria a próxima professora de Lucas?</p>
       <button id="gd-explore">Explorar as telas</button><button id="gd-repeat">Voltar ao início</button></dialog>`);
+  // A moldura fica fora da área rolável. As ações usam as telas reais de Gestão.
+  const stage = $('#stage');
+  stage.insertAdjacentHTML('beforebegin',`<div id="gd-frame">
+    <div id="gd-web" class="gd" role="group" aria-label="Navegador simulado">
+      <span class="gd-dots" aria-hidden="true"></span>
+      <div class="gd-address">${icon('globe')}<span></span></div>
+      <button id="gd-expand" aria-controls="gd-frame"></button>
+    </div>
+    <div id="gd-page"></div>
+  </div>`);
+  $('#gd-page').append(stage);
+  $('#gd-expand').onclick=()=>$('#gd-help').click();
   const list = $('#gd-list'), box = $('#gd-helpbox'), search = $('#gd-search input');
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const pathNow = () => location.hash.slice(2);
@@ -103,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let catalogOpen = false, branch = '';
   function drawer(open) {
     body.classList.toggle('gd-open',open);
-    for (const node of [$('#stage'),box,$('#gd-bar')]) node.inert=open;
+    for (const node of [$('#gd-frame'),box,$('#gd-bar')]) node.inert=open;
     $('#gd-menu').setAttribute('aria-expanded', String(open));
     if (open) {
       $('#gd-close').focus();
@@ -192,6 +207,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!help || !el || !el.getClientRects().length) return;
     el.classList.add('gd-point');
     if (focus) el.focus({preventScroll:true});
+    // Exibir também o contexto da ação, inclusive o nome do aluno em risco.
+    const card = el.closest('.gestao .risk-card, .gestao .kpi-card');
+    if (card && card.offsetHeight + 32 <= $('#stage').clientHeight) {
+      card.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+      return;
+    }
     const viewport = el.closest('.app-body');
     const shortInsights = el.matches('.tal-head') && viewport && viewport.clientHeight < 440;
     el.scrollIntoView({block:shortInsights?'start':'center',inline:'nearest',behavior:'instant'});
@@ -201,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const path = pathNow(), ses = E.auth.sessao();
     const role = body.dataset.perfil;
     const name = ses?.user.nome || 'Acessos';
-    const wide = !['aluno','prof'].includes(role);
+    const wide = !['aluno','prof','gestao'].includes(role);
     if (branch==='receive' && path!=='dossie/lucas') branch='';
     if (branch==='audit' && (path!=='aluno/lucas/fechamento' || !$('[data-bim="3"][aria-pressed=true]'))) branch='';
     const annual = path==='aluno/lucas/fechamento' && $('[data-bim=FINAL][aria-pressed=true]');
@@ -217,6 +238,12 @@ document.addEventListener('DOMContentLoaded', () => {
     body.classList.toggle('gd-free',!tour);
     body.classList.toggle('gd-solo',!help);
     $('#gd-help').setAttribute('aria-pressed',String(help));
+    if (role==='gestao') {
+      $('.gd-address span').textContent='e-duc.test/#/'+path;
+      const expand=$('#gd-expand');
+      expand.innerHTML=icon(help?'expand':'collapse')+'<span>'+(help?'Ampliar':'Voltar ao guia')+'</span>';
+      expand.setAttribute('aria-label',help?'Ampliar página da gestão':'Voltar ao guia');
+    }
     $('#gd-who').innerHTML = icon('user')+'<span></span>';
     $('#gd-who span').textContent = name;
     const incoming = branch==='receive';

@@ -25,7 +25,7 @@ with sync_playwright() as pw:
         padding=9
         p.screenshot(path=dest/(name+'.png'),clip=dict(x=box['x']-padding,y=box['y']-padding,
             width=box['width']+padding*2,height=box['height']+padding*2))
-    for step, name in [(5,'insights'),(6,'mural-turma'),(7,'mural-familia')]:
+    for step, name in [(5,'insights'),(6,'mural-turma'),(7,'mural-familia'),(10,'gestao-painel'),(11,'gestao-acompanhamento')]:
         p.click(f'[data-step="{step}"]')
         p.wait_for_timeout(320)
         p.screenshot(path=dest/(name+'.png'))

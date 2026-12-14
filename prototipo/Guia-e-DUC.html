@@ -2359,6 +2359,108 @@ body.gd-wide{grid-template-rows:var(--head) auto minmax(0,1fr);background:#f4f7f
   .gd-copy h2 { display:none; }
 }
 
+/* A Gestão mantém a orientação à esquerda. O painel responde à sua própria largura. */
+@media (min-width:761px) and (min-height:501px) {
+  body[data-perfil="gestao"] {
+    grid-template-columns:var(--rail) clamp(286px,23vw,400px) minmax(0,1fr);
+  }
+  [data-perfil="gestao"] #gd-helpbox { padding-inline:clamp(16px,1.45vw,30px); }
+  [data-perfil="gestao"] .gd-copy h2 { font-size:clamp(27px,2.5vw,40px); }
+}
+#gd-frame,#gd-page { display:contents; }
+#gd-web { display:none; }
+[data-perfil="gestao"] #gd-frame {
+  grid-column:3; grid-row:2; min-width:0; min-height:0; display:flex; flex-direction:column;
+  margin:clamp(12px,2.5vh,26px) 20px clamp(12px,2.5vh,26px) 0;
+  border-radius:15px; border:1px solid #bdcbd5; overflow:hidden;
+  background:#f4f7fa; box-shadow:0 12px 30px -13px #142d4852,0 2px 5px #162c4312;
+}
+[data-perfil="gestao"].gd-solo #gd-frame { grid-column:2/-1; margin-left:16px; }
+[data-perfil="gestao"] #gd-page { display:flex; flex:1; min-height:0; contain:paint; }
+[data-perfil="gestao"] #stage { flex:1; scrollbar-width:thin; scrollbar-color:#afbfce transparent; }
+[data-perfil="gestao"] #gd-web {
+  display:flex; align-items:center; justify-content:space-between; gap:14px; flex:none;
+  background:#e1e8ef; border-bottom:1px solid #c7d3de; padding:8px 14px;
+}
+.gd-dots { width:10px; height:10px; flex:none; margin:0 16px; border-radius:50%; background:#e9b653; box-shadow:-16px 0 #e47975,16px 0 #4db891; }
+.gd-address { min-width:0; flex:1; display:flex; align-items:center; gap:7px; max-width:600px; background:#ffffffed; border-radius:7px; padding:5px 10px; color:#485e74; font:12px/1.5 var(--font); }
+.gd-address span { overflow-wrap:anywhere; min-width:0; }
+.gd-address svg { width:14px; height:14px; color:#587287; }
+#gd-expand { padding:5px 7px; border-radius:6px; font-size:12px; color:#234361; gap:5px; }
+#gd-expand:hover { background:white; }
+#gd-expand svg { width:16px; height:16px; }
+@media (max-width:760px) and (min-height:501px), (max-width:549px) {
+  [data-perfil="gestao"] #gd-frame { grid-column:2; grid-row:3; margin:5px; border-radius:10px; }
+}
+@media (max-width:1030px), (max-height:500px) {
+  [data-perfil="gestao"] #gd-web { gap:8px; padding:4px 8px; }
+  .gd-address { font-size:11px; padding:3px 6px; }
+  #gd-expand span { display:none; }
+  .gd-dots { width:8px; height:8px; margin-inline:14px; }
+  [data-perfil="gestao"].gd-solo #gd-frame { margin:5px; }
+}
+@media (min-width:550px) and (max-height:500px) {
+  [data-perfil="gestao"] #gd-frame { margin:4px 6px 4px 0; border-radius:10px; }
+}
+.wide.gestao { container: painel / inline-size; }
+#gd-page .gestao .r-modal { max-height:100%; scroll-padding-top:68px; }
+#gd-page .rm-head {
+  position:sticky; top:-20px; z-index:2; margin:-20px -22px 12px; padding:12px 18px;
+  background:white; border-bottom:1px solid var(--line);
+}
+#gd-page .wide-toast { max-width:calc(100% - 32px); }
+@container painel (max-width:575px) {
+  .wide.gestao .r-modal-bg { padding:8px; }
+  #gd-page .rm-head { top:-12px; margin:-12px -12px 10px; padding:8px 10px; gap:6px; }
+  #gd-page .rm-head .kicker { display:none; }
+  #gd-page .rm-head h3 { font-size:15px; }
+  .wide.gestao .r-modal { padding:12px; }
+  .rm-grid2,.rm-grid3 { grid-template-columns:minmax(0,1fr); }
+  .rm-foot-r { flex-wrap:wrap; width:100%; }
+  .rm-foot .btn { flex:1 0 auto; padding-inline:12px; }
+  .rm-al-strip { flex-wrap:wrap; }
+  .rm-al-strip > div { flex-basis:165px; }
+  .rm-contatos .fchip { white-space:normal; }
+}
+.gestao .risk-toolbar-r { flex:1 1 494px; min-width:0; }
+.gestao .risk-search { flex:1 1 300px; min-width:0; }
+.gestao .risk-sel { flex:1 1 170px; }
+@container painel (min-width:720px) and (max-width:1050px) {
+  .wide-in { padding:16px; }
+  .g-head { gap:10px; }
+  .g-head h1 { font-size:23px; }
+  .g-head p,.coverage-note { font-size:13px; }
+  .coverage-note { padding:9px 12px; }
+  .wide .kpis:not(.k3) { grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+  .kpi-card { padding:12px; }
+  .kc-lbl { min-height:36px; align-items:flex-start; }
+  .kc-val { font-size:28px; margin-top:4px; }
+  .wide .g-grid2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .wide .card-h { flex-wrap:wrap; }
+}
+.gestao :is(.risk-card,.kpi-card) { scroll-margin-block:16px; }
+@container painel (max-width:1179px) {
+  .g-grid-main,.g-notas-grid { grid-template-columns:minmax(0,1fr); }
+}
+@container painel (max-width:950px) {
+  .g-grid2,.g-aluno,.g-mural { grid-template-columns:minmax(0,1fr); }
+  .gm-side { position:static; }
+  .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@container painel (max-width:719px) {
+  .wide-in { padding:14px 12px 48px; }
+  .wide .card { padding:14px; }
+  .wide :is(.row-between,.card-h) { flex-wrap:wrap; }
+  .wide .kpis.k3 { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .kpi-card { padding:12px; }
+  .subtabs.wide-subtabs { display:grid; grid-template-columns:minmax(0,1fr); width:100%; }
+  .g-head h1 { font-size:23px; }
+  .g-tabs a { padding:6px; font-size:12px; }
+}
+@container painel (max-width:529px) {
+  .wide .kpis,.wide .kpis.k3 { grid-template-columns:minmax(0,1fr); }
+}
+
 </style>
 </head>
 <body data-guia data-perfil="prof">
@@ -13045,6 +13147,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const E = window.EDUC, $ = s => document.querySelector(s);
   const icons = {
     next:'M4 12h16m-7-7 7 7-7 7', back:'M20 12H4m7-7-7 7 7 7',
+    expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+    collapse:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+    globe:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20 M2 12h20M12 2q-9 10 0 20 9-10 0-20',
     pointer:'M5 4l15 7-7 2-2 7z M14 14l6 6',
     aim:'M12 2v4m0 12v4M2 12h4m12 0h4 M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
     grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -13135,6 +13240,18 @@ document.addEventListener('DOMContentLoaded', () => {
     <dialog id="gd-end" class="gd"><div>${icon('tick')}</div><h2>Fim do roteiro</h2>
       <p>Você percorreu o caminho entre a sala de aula, a família e a gestão. Qual informação ajudaria a próxima professora de Lucas?</p>
       <button id="gd-explore">Explorar as telas</button><button id="gd-repeat">Voltar ao início</button></dialog>`);
+  // A moldura fica fora da área rolável. As ações usam as telas reais de Gestão.
+  const stage = $('#stage');
+  stage.insertAdjacentHTML('beforebegin',`<div id="gd-frame">
+    <div id="gd-web" class="gd" role="group" aria-label="Navegador simulado">
+      <span class="gd-dots" aria-hidden="true"></span>
+      <div class="gd-address">${icon('globe')}<span></span></div>
+      <button id="gd-expand" aria-controls="gd-frame"></button>
+    </div>
+    <div id="gd-page"></div>
+  </div>`);
+  $('#gd-page').append(stage);
+  $('#gd-expand').onclick=()=>$('#gd-help').click();
   const list = $('#gd-list'), box = $('#gd-helpbox'), search = $('#gd-search input');
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const pathNow = () => location.hash.slice(2);
@@ -13144,7 +13261,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let catalogOpen = false, branch = '';
   function drawer(open) {
     body.classList.toggle('gd-open',open);
-    for (const node of [$('#stage'),box,$('#gd-bar')]) node.inert=open;
+    for (const node of [$('#gd-frame'),box,$('#gd-bar')]) node.inert=open;
     $('#gd-menu').setAttribute('aria-expanded', String(open));
     if (open) {
       $('#gd-close').focus();
@@ -13233,6 +13350,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!help || !el || !el.getClientRects().length) return;
     el.classList.add('gd-point');
     if (focus) el.focus({preventScroll:true});
+    // Exibir também o contexto da ação, inclusive o nome do aluno em risco.
+    const card = el.closest('.gestao .risk-card, .gestao .kpi-card');
+    if (card && card.offsetHeight + 32 <= $('#stage').clientHeight) {
+      card.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+      return;
+    }
     const viewport = el.closest('.app-body');
     const shortInsights = el.matches('.tal-head') && viewport && viewport.clientHeight < 440;
     el.scrollIntoView({block:shortInsights?'start':'center',inline:'nearest',behavior:'instant'});
@@ -13242,7 +13365,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const path = pathNow(), ses = E.auth.sessao();
     const role = body.dataset.perfil;
     const name = ses?.user.nome || 'Acessos';
-    const wide = !['aluno','prof'].includes(role);
+    const wide = !['aluno','prof','gestao'].includes(role);
     if (branch==='receive' && path!=='dossie/lucas') branch='';
     if (branch==='audit' && (path!=='aluno/lucas/fechamento' || !$('[data-bim="3"][aria-pressed=true]'))) branch='';
     const annual = path==='aluno/lucas/fechamento' && $('[data-bim=FINAL][aria-pressed=true]');
@@ -13258,6 +13381,12 @@ document.addEventListener('DOMContentLoaded', () => {
     body.classList.toggle('gd-free',!tour);
     body.classList.toggle('gd-solo',!help);
     $('#gd-help').setAttribute('aria-pressed',String(help));
+    if (role==='gestao') {
+      $('.gd-address span').textContent='e-duc.test/#/'+path;
+      const expand=$('#gd-expand');
+      expand.innerHTML=icon(help?'expand':'collapse')+'<span>'+(help?'Ampliar':'Voltar ao guia')+'</span>';
+      expand.setAttribute('aria-label',help?'Ampliar página da gestão':'Voltar ao guia');
+    }
     $('#gd-who').innerHTML = icon('user')+'<span></span>';
     $('#gd-who span').textContent = name;
     const incoming = branch==='receive';

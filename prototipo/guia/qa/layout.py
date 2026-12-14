@@ -57,7 +57,7 @@ scan=r"""() => {
         hits.add('sobreposição '+name(t.el)+' / '+name(o.el));
    }
  }
- for(const el of root.querySelectorAll('#stage,.app-body,.wide,.wide-in,.r-modal,.phone,.screen,.tabbar,.sticky-save,.card,.pres-row,.gd-controls,.g-head,.g-tabs,.fech-kpis,.subtabs,.scope-box,.lg-card')){
+ for(const el of root.querySelectorAll('#gd-frame,#gd-web,#stage,.app-body,.wide,.wide-in,.r-modal,.phone,.screen,.tabbar,.sticky-save,.card,.pres-row,.gd-controls,.g-head,.g-tabs,.fech-kpis,.subtabs,.scope-box,.lg-card')){
    if(el.clientWidth && el.scrollWidth>el.clientWidth+2)hits.add('excesso '+name(el));
  }
  return [...hits];
@@ -69,6 +69,8 @@ def inspect(label):
     for w,h in sizes:
         page.set_viewport_size(dict(width=w,height=h))
         page.evaluate('document.documentElement.offsetWidth')
+        if label in ('riscoAbrirAcao','riscoAbrirConfig'):
+            assert page.locator('.r-modal-bg').bounding_box() == page.locator('#gd-page').bounding_box(), (label,w,h)
         for issue in page.evaluate(scan):
             issues[(label,w,h,issue)]+=1
         count+=1
@@ -89,6 +91,9 @@ with sync_playwright() as pw:
     routes=page.locator('[data-route]').evaluate_all('es=>es.map(e=>e.dataset.route)')
     for route in routes:
         click('[data-route="'+route+'"]')
+        if route.startswith('gestao'):
+            assert page.locator('.gd-address span').inner_text()=='e-duc.test/#/'+route
+            assert page.locator('#gd-web').is_visible()
         inspect(route)
         if route=='gestao/risco':
             for btn in ('riscoAbrirAcao','riscoAbrirConfig'):
