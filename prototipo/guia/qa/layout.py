@@ -63,14 +63,14 @@ scan=r"""() => {
  return [...hits];
 }"""
 count=0
-widths=[320,360,390,768,1040,1366]
+sizes=[(320,568),(360,740),(390,844),(568,320),(768,820),(844,390),(1040,820),(1366,768)]
 def inspect(label):
     global count
-    for w in widths:
-        page.set_viewport_size(dict(width=w,height=740 if w<768 else 820))
+    for w,h in sizes:
+        page.set_viewport_size(dict(width=w,height=h))
         page.evaluate('document.documentElement.offsetWidth')
         for issue in page.evaluate(scan):
-            issues[(label,issue)]+=1
+            issues[(label,w,h,issue)]+=1
         count+=1
     page.set_viewport_size(dict(width=1366,height=820))
 
@@ -95,6 +95,11 @@ with sync_playwright() as pw:
                 click('[data-act='+btn+']')
                 inspect(btn)
                 click('.r-modal-bg button[aria-label=Fechar]')
+        if route=='registrar':
+            click('.atile[data-id=lucas]')
+            click('[data-act=dim][data-k=apr]')
+            click('[data-act=detalhe]')
+            inspect('marcadores detalhados')
         if route=='presenca':
             click('.pres-dates summary')
             inspect('calendário')

@@ -1271,20 +1271,29 @@ details.used summary, details.tbl-details summary { cursor: pointer; font-size: 
 .g-mural .post-gallery.multi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* Lightbox modal para fotos */
+.lightbox:not([open]) { display: none; }
+.lightbox::backdrop { background: transparent; }
 .lightbox {
+  border: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; color: inherit;
   position: fixed; inset: 0; z-index: 250; background: rgba(14, 23, 41, .78);
   display: flex; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(3px);
 }
 .lb-box {
-  background: var(--white); border-radius: 16px; max-width: min(860px, 94vw); max-height: 90vh;
+  background: var(--white); border-radius: 16px; max-width: min(860px, 100%); max-height: 100%;
   display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(0, 0, 0, .4);
 }
 .lb-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600;
 }
+.lb-head > span { min-width: 0; overflow-wrap: anywhere; max-height: 22dvh; overflow: auto; }
+@media(max-width:520px) {
+  .lightbox { padding: 10px; }
+  .lb-head { flex-wrap: wrap; gap: 8px; padding: 10px; }
+  .lb-actions { margin-left: auto; }
+}
 .lb-actions { display: flex; align-items: center; gap: 6px; flex: none; }
-.lb-box img { display: block; max-width: 100%; max-height: calc(90vh - 70px); object-fit: contain; background: #0E1729; }
+.lb-box img { display: block; min-height: 0; max-width: 100%; max-height: calc(90vh - 70px); object-fit: contain; background: #0E1729; }
 
 /* ---------- Notas e Avaliações (BNCC · Fundamental I) ---------- */
 .s-crit { background: var(--red-l); color: var(--red-d); }
@@ -1953,4 +1962,119 @@ details.used summary, details.tbl-details summary { cursor: pointer; font-size: 
 @container (max-width:310px) {
   .post-doc .doc-info { flex:1 1 60%; }
   .post-doc > .link { margin-left:auto; padding:6px 10px; background:var(--teal-l); border-radius:8px; }
+}
+
+/* Docente: dimensionar os controles pela área útil da tela, inclusive na moldura. */
+body[data-perfil="prof"] .app-body { container-type:inline-size; }
+body[data-perfil="prof"] .rf-prog { flex-wrap:wrap; gap:6px; }
+body[data-perfil="prof"] .rf-timer { margin-left:auto; }
+body[data-perfil="prof"] :is(.dim-grid,.marc-grid) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+body[data-perfil="prof"] .marc-btn { padding:8px 10px; gap:6px; font-size:15px; }
+body[data-perfil="prof"] :is(.marc-btn,.dim-btn) > span { min-width:0; overflow-wrap:anywhere; }
+body[data-perfil="prof"] .ciclo-steps li {
+  flex-direction:column; padding:8px 4px; gap:5px; text-align:center; overflow-wrap:anywhere;
+}
+body[data-perfil="prof"] .pc-body .mini-chip { white-space:normal; border-radius:10px; }
+body[data-perfil="prof"] :is(#talEdJust,#talNewJust) { min-height:8em; }
+@container (max-width:335px) {
+  body[data-perfil="prof"] .marc-grid.multi { grid-template-columns:1fr; gap:6px; }
+  body[data-perfil="prof"] .marc-grid.multi .marc-btn { min-height:44px; }
+  body[data-perfil="prof"] .dim-btn { padding:10px; }
+  body[data-perfil="prof"] .dim-btn b { font-size:14px; }
+  body[data-perfil="prof"] .pres-row { flex-direction:column; align-items:stretch; }
+  body[data-perfil="prof"] .pres-btns { gap:8px; }
+  body[data-perfil="prof"] .pres-btns .pbtn { flex:1; height:40px; }
+}
+
+/* Acesso e portal da família, inclusive na moldura do guia. */
+body[data-perfil="login"] .lg-err.banner.sens {
+  white-space:normal;
+  flex-wrap:nowrap;
+  align-items:flex-start;
+  overflow-wrap:anywhere;
+  line-height:1.45;
+}
+body[data-perfil="login"] .lg-err span { min-width:0; }
+body[data-perfil="login"] .lg-err .ic { flex:none; }
+body:is([data-perfil="aluno"], [data-perfil="login"]) .footer a[href="#/teste"] { display:none; }
+body[data-perfil="aluno"] .pid-classe { white-space:nowrap; }
+body[data-perfil="aluno"] .pid-switch .fchip { padding-inline:6px; }
+body[data-perfil="aluno"] .bol-card { container-type:inline-size; }
+@container (max-width:475px) {
+  body[data-perfil="aluno"] .bol-card .tbl-wrap::before {
+    content:"Deslize a tabela para ver a média e a situação.";
+    display:block;
+    position:sticky;
+    left:0;
+    font-size:12px;
+    line-height:1.4;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  body[data-perfil="aluno"] .bol-card .boletim-tbl tr:not(.bol-parciais-row) > :first-child {
+    position:sticky;
+    left:0;
+    background-color:var(--white);
+    border-right:1px solid var(--line);
+  }
+  body[data-perfil="aluno"] .bol-card .bol-parciais {
+    position:sticky;
+    left:8px;
+    width:calc(100cqi - 16px);
+  }
+}
+
+/* Gestão: a tabela rola dentro do cartão sem partir nomes e datas em letras. */
+.wide.gestao .tbl-wrap { container-type:inline-size; }
+.wide.gestao .tbl-wrap :is(th,td) { overflow-wrap:normal; word-break:normal; }
+.wide.gestao .g-classes { min-width:760px; }
+.wide.gestao .g-roster { min-width:920px; }
+.wide.gestao .g-access { min-width:700px; }
+.wide.gestao .g-roster .cell-al { min-width:150px; }
+.wide.gestao .g-classes td:nth-child(2) { min-width:116px; }
+.wide.gestao .g-access td:first-child { white-space:nowrap; }
+.wide.gestao .g-access td:nth-child(2) { min-width:125px; }
+.wide.gestao .g-access td:nth-child(4) { overflow-wrap:anywhere; }
+@container (max-width:699px) {
+  .wide.gestao :is(.g-access,.g-roster,.g-classes,.perm-tbl)::before {
+    content:"Deslize para consultar as outras colunas.";
+    display:table-caption;
+    position:sticky;
+    left:0;
+    width:100cqi;
+    color:var(--muted);
+    font-size:12px;
+    padding-bottom:6px;
+  }
+}
+.wide.gestao .r-modal { overscroll-behavior:contain; }
+.wide.gestao #rmAviso { color:#9b2323; font-weight:600; font-size:13px; }
+.wide.gestao #rcAviso { flex-basis:100%; font-size:13px; }
+.wide.gestao #rcAviso:empty { display:none; }
+@media(max-width:480px) {
+  .wide.gestao .r-modal-bg { padding:10px; }
+  .wide.gestao .r-modal { padding:14px; max-height:calc(100dvh - 28px); }
+  .wide.gestao .rm-foot-r { flex-wrap:wrap; width:100%; }
+  .wide.gestao .rm-foot .btn { flex:1 0 auto; overflow-wrap:normal; padding-inline:12px; }
+  .wide.gestao .rm-al-strip { flex-wrap:wrap; }
+  .wide.gestao .rm-al-strip > div { flex-basis:165px; }
+  .wide.gestao .rm-contatos .fchip { white-space:normal; }
+}
+
+/* No boletim docente, a rolagem pertence apenas à tabela. */
+body[data-perfil="prof"] .bol-card .tbl-wrap::before {
+  content:"Deslize a tabela para ver a média e a situação.";
+  display:block;
+  position:sticky;
+  left:0;
+  font-size:12px;
+  line-height:1.4;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+body[data-perfil="prof"] .bol-card .boletim-tbl tr:not(.bol-parciais-row) > :first-child {
+  position:sticky;
+  left:0;
+  background-color:var(--white);
+  border-right:1px solid var(--line);
 }

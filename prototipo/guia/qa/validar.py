@@ -354,6 +354,26 @@ def familia():
     check('login' in p.url,'troca de conta')
 
 @case
+def rascunhos():
+    route('portal/chat')
+    fill('#compTxt','Consulta sobre a atividade')
+    click('[data-t=justificativa]')
+    check(not loc('#compTxt').input_value(),'mensagem no campo de justificativa')
+    fill('#compData','2026-12-01')
+    fill('#compTxt','Exemplo de ausência')
+    fill('#compData','2026-12-02')
+    check(not loc('#compTxt').input_value(),'justificativa de outra data')
+    fill('#compData','2026-12-01')
+    check(loc('#compTxt').input_value()=='Exemplo de ausência','perdeu a justificativa')
+    click('[data-t=mensagem]')
+    check(loc('#compTxt').input_value()=='Consulta sobre a atividade','perdeu a mensagem')
+    route('registrar')
+    many('.atile[data-id=lucas]','[data-k=apr]','detalhe','ditado')
+    many('trocarAluno','.atile:not([data-id=lucas])','[data-k=apr]','detalhe')
+    p.wait_for_timeout(1200)
+    check(not loc('#rfNota').input_value(),'ditado de outro aluno')
+
+@case
 def mural():
     route('mural')
     each('muralFiltroScope')

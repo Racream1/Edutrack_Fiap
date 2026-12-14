@@ -216,15 +216,33 @@
       ditado: function (el) {
         tap();
         if (el.classList.contains('rec')) return;
+        // O texto pertence a este campo e a este aluno, mesmo se a tela mudar durante o ditado.
+        var registro = RF, ta = document.getElementById('rfNota');
+        if (!ta) return;
         el.classList.add('rec');
         var hint = document.getElementById('micHint'); if (hint) hint.textContent = 'Ouvindo…';
         var frase = DITADO[RF.sel[0]] || DITADO[RF.dim];
+        var anterior = ta.value;
+        function continuar() {
+          if (registro !== RF || !ta.isConnected) return false;
+          if (ta.value === anterior) return true;
+          el.classList.remove('rec');
+          if (hint) hint.textContent = 'Ditado pausado para edição.';
+          return false;
+        }
         setTimeout(function () {
-          var ta = document.getElementById('rfNota'); if (!ta) return;
+          if (!continuar()) return;
           var base = ta.value ? ta.value.replace(/\s*$/, ' ') : '', i = 0;
           var it = setInterval(function () {
-            i += 2; ta.value = base + frase.slice(0, i); RF.nota = ta.value;
-            if (i >= frase.length) { clearInterval(it); el.classList.remove('rec'); RF.ditado = true; if (hint) hint.textContent = 'Texto ditado — revise se quiser.'; }
+            if (!continuar()) { clearInterval(it); return; }
+            i += 2;
+            anterior = ta.value = registro.nota = (base + frase.slice(0, i)).slice(0, ta.maxLength);
+            if (i >= frase.length || anterior.length >= ta.maxLength) {
+              clearInterval(it);
+              el.classList.remove('rec');
+              registro.ditado = true;
+              if (hint) hint.textContent = anterior.length >= ta.maxLength ? 'Limite de caracteres atingido. Revise o texto.' : 'Texto ditado — revise se quiser.';
+            }
           }, 25);
         }, 900);
       },
@@ -821,7 +839,7 @@
         b += '<div class="pres-btns" role="group" aria-label="Presença de ' + U.esc(a.nome) + '">';
         ['P', 'F', 'A', 'J'].forEach(function (k) {
           var on = it.s === k;
-          b += '<button type="button" class="pbtn pbtn-' + k + (on ? ' on' : '') + '" data-act="setPres" data-id="' + a.id + '" data-s="' + k + '" aria-pressed="' + on + '" title="' + E.PRES_STATUS[k].nome + '">' + k + '</button>';
+          b += '<button type="button" class="pbtn pbtn-' + k + (on ? ' on' : '') + '" data-act="setPres" data-id="' + a.id + '" data-s="' + k + '" aria-pressed="' + on + '" aria-label="' + U.esc(E.PRES_STATUS[k].nome + ' · ' + a.nome) + '" title="' + E.PRES_STATUS[k].nome + '">' + k + '</button>';
         });
         b += '</div></div>';
         if (isExc) {

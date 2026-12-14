@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div id="gd-bar" class="gd">
       <button id="gd-menu" aria-label="Abrir índice" aria-controls="gd-index">${icon('menu')}</button>
       <div id="gd-crumb"></div>
-      <button id="gd-help" title="Mostrar ou ocultar instruções">${icon('hide')} <span>Instruções</span></button>
+      <button id="gd-help" aria-label="Instruções" title="Mostrar ou ocultar instruções">${icon('hide')} <span>Instruções</span></button>
       <button id="gd-who" title="Sair e escolher outra conta" aria-label="Trocar perfil"></button>
     </div>
     <section class="gd" id="gd-helpbox" aria-label="Instruções da tela"></section>
@@ -105,7 +105,10 @@ document.addEventListener('DOMContentLoaded', () => {
     body.classList.toggle('gd-open',open);
     for (const node of [$('#stage'),box,$('#gd-bar')]) node.inert=open;
     $('#gd-menu').setAttribute('aria-expanded', String(open));
-    if (open) $('#gd-close').focus();
+    if (open) {
+      $('#gd-close').focus();
+      list.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+    }
   }
   matchMedia('(max-width:1030px)').addEventListener('change',()=>drawer(false));
   function menu(scroll = true) {
@@ -396,10 +399,10 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#gd-repeat').onclick=()=>{$('#gd-end').close();jump(0);};
   let returnTo='';
   document.addEventListener('click',e=>{
-    const opener=e.target.closest('[data-act=riscoAbrirAcao],[data-act=riscoAbrirConfig],[data-act=muralZoom]');
+    const opener=e.target.closest('[data-act=riscoAbrirAcao],[data-act=riscoAbrirConfig]');
     if (opener) returnTo='[data-act="'+opener.dataset.act+'"]'+(opener.dataset.id?'[data-id="'+CSS.escape(opener.dataset.id)+'"]':'');
   },true);
-  const modalSelector='#stage [role=dialog]';
+  const modalSelector='#stage [role=dialog]:not(dialog)';
   let wasOpen=false;
   new MutationObserver(()=>{
     const dialog=$(modalSelector);
@@ -423,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (e.key==='Escape') {
       if (body.classList.contains('gd-open')) $('#gd-close').click();
-      else $('.r-modal button[data-act=riscoFecharModal],.r-modal button[data-act=riscoFecharConfig],button[data-act=muralCloseZoom]')?.click();
+      else $('.r-modal button[data-act=riscoFecharModal],.r-modal button[data-act=riscoFecharConfig]')?.click();
     }
   });
   jump(0);

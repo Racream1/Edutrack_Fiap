@@ -11,15 +11,20 @@
     chatFiltro: 'todos',
     compTipo: 'mensagem',
     compData: S.HOJE,
-    compTexto: '',
+    rascunhos: {},
     homeTexto: ''
   };
 
   E.portal = {
     limpar: function () {
-      portalUI = { email: '', pin: '1234', erroLogin: '', chatFiltro: 'todos', compTipo: 'mensagem', compData: S.HOJE, compTexto: '', homeTexto: '' };
+      portalUI = { email: '', pin: '1234', erroLogin: '', chatFiltro: 'todos', compTipo: 'mensagem', compData: S.HOJE, rascunhos: {}, homeTexto: '' };
     }
   };
+
+  // Cada ausência tem seu próprio rascunho. Trocar de aluno ou de conta limpa todos.
+  function chaveRascunho() {
+    return portalUI.compTipo === 'justificativa' ? 'falta-' + portalUI.compData : 'mensagem';
+  }
 
   function exigirSessao() {
     var ses = E.auth.atual();
@@ -43,7 +48,7 @@
     h += '<div class="pid-resp">' +
       '<div class="pid-resp-info">' + U.icon('shield', 'ic-xs') +
       '<div><b>' + U.esc(resp.nome) + ' · ' + U.esc(vinc.parentesco) + '</b></div></div>' +
-      '<button type="button" class="btn ghost sm" data-act="portalTrocarResp">' + U.icon('logout', 'ic-xs') + 'Trocar</button>' +
+      '<button type="button" class="btn ghost sm" data-act="portalTrocarResp" aria-label="Trocar responsável">' + U.icon('logout', 'ic-xs') + 'Trocar</button>' +
       '</div>';
 
     if (ses.alunosVinculados.length > 1) {
@@ -52,7 +57,7 @@
         var on = x.aluno.id === al.id;
         var t = Q.turma(x.aluno.turma);
         h += '<button type="button" class="fchip' + (on ? ' on' : '') + '" data-act="portalSelAluno" data-id="' + x.aluno.id + '" aria-pressed="' + on + '">' +
-          U.esc(U.primeiro(x.aluno.nome)) + ' · ' + U.esc(t ? t.nome : x.aluno.turma) + '</button>';
+          '<span>' + U.esc(U.primeiro(x.aluno.nome)) + ' · <span class="pid-classe">' + U.esc(t ? t.nome : x.aluno.turma) + '</span></span></button>';
       });
       h += '</div></div>';
     }
@@ -187,8 +192,8 @@
 
       // Resumo rápido do aluno
       b += '<div class="stat-row portal-stats">' +
-        '<div><b>' + ints.length + '</b><span>interações</span></div>' +
-        '<div><b class="' + (naoLidos ? 't-att-txt' : '') + '">' + naoLidos + '</b><span>avisos novos</span></div>' +
+        '<div><b>' + ints.length + '</b><span>' + (ints.length === 1 ? 'interação' : 'interações') + '</span></div>' +
+        '<div><b class="' + (naoLidos ? 't-att-txt' : '') + '">' + naoLidos + '</b><span>' + (naoLidos === 1 ? 'aviso novo' : 'avisos novos') + '</span></div>' +
         '<div><b>' + (pa && pa.dias ? Math.round(pa.taxa * 100) + '%' : '—') + '</b><span>frequência</span></div>' +
         '</div>';
 
@@ -216,7 +221,7 @@
         (bolResumo.disciplinasAbaixo ? ' · ' + U.plural(bolResumo.disciplinasAbaixo, 'disciplina abaixo da média', 'disciplinas abaixo da média') : ' · todas as disciplinas na média') +
         '</span></span>' + U.icon('chev', 'chev') + '</a>';
 
-      // Resumo de frequência (para 4º B)
+      // A tela de frequência também orienta as famílias sem chamadas registradas.
       if (pa && pa.dias) {
         var faltasPend = pa.hist.filter(function (h) { return h.s === 'F'; });
         b += '<section class="card"><div class="card-h"><h3>' + U.icon('calendar') + 'Frequência registrada</h3><a class="link sm" href="#/portal/frequencia">Ver detalhes</a></div>' +
@@ -228,6 +233,8 @@
             '<span><b>Falta em ' + U.dataCurta(faltasPend[0].data) + '</b> — enviar justificativa assinada</span>' + U.icon('chev') + '</button>';
         }
         b += '</section>';
+      } else {
+        b += '<a class="pres-banner" href="#/portal/frequencia"><span class="pb-ic">' + U.icon('calendar') + '</span><span class="pb-txt"><b>Frequência</b><small>Sem chamadas registradas</small></span>' + U.icon('chev', 'chev') + '</a>';
       }
 
       // Chat / Comunicados recentes + envio rápido com assinatura automática
@@ -297,6 +304,7 @@
       irJustificar: function (el) {
         portalUI.compTipo = 'justificativa';
         portalUI.compData = el.getAttribute('data-d') || S.HOJE;
+        portalUI.abrirJustificativa = true;
         E.app.go('#/portal/chat');
       },
       portalEntrarForm: function () { V.portalLogin.on.portalEntrarForm(); },
@@ -312,6 +320,12 @@
   /* ================= 3. Chat, Comunicados e Justificativas ================= */
   V.portalChat = {
     perfil: 'aluno', tab: 'chat',
+    mount: function (stage) {
+      if (!portalUI.abrirJustificativa) return;
+      portalUI.abrirJustificativa = false;
+      stage.querySelector('#chatComposer').scrollIntoView({ block: 'start' });
+      stage.querySelector('#compTxt').focus({ preventScroll: true });
+    },
     render: function () {
       var ses = exigirSessao();
       if (!ses) return V.portalLogin.render();
@@ -346,10 +360,10 @@
         '<button type="button" data-act="compTipo" data-t="justificativa" class="' + (isJust ? 'on' : '') + '">Justificativa de falta</button></div>';
       if (isJust) {
         b += '<label class="lbl" for="compData">Data da ausência</label>' +
-          '<input id="compData" type="date" class="inp" value="' + U.esc(portalUI.compData) + '" data-chg="compData">';
+          '<input id="compData" type="date" class="inp" required max="' + S.HOJE + '" value="' + U.esc(portalUI.compData) + '" data-chg="compData">';
       }
       b += '<label class="lbl" for="compTxt">' + (isJust ? 'Motivo / justificativa' : 'Mensagem') + '</label>' +
-        '<textarea id="compTxt" class="inp-ta" rows="3" maxlength="400" data-in="compTxt" placeholder="' + (isJust ? 'Ex.: Consulta médica pela manhã; levaremos o atestado.' : 'Escreva para a professora ou coordenação...') + '">' + U.esc(portalUI.compTexto) + '</textarea>' +
+        '<textarea id="compTxt" class="inp-ta" rows="3" maxlength="400" data-in="compTxt" placeholder="' + (isJust ? 'Ex.: Consulta médica pela manhã; levaremos o atestado.' : 'Escreva para a professora ou coordenação...') + '">' + U.esc(portalUI.rascunhos[chaveRascunho()] || '') + '</textarea>' +
         '<div class="sig-preview">' + U.icon('shield', 'ic-xs') + '<span>Assinatura automática: <b>Enviado por: ' + U.esc(ses.assinatura) + '</b></span></div>' +
         '<button type="button" class="btn primary block" data-act="enviarChat">' + U.icon('send') + (isJust ? 'Enviar justificativa assinada' : 'Enviar mensagem assinada') + '</button></section>';
 
@@ -372,13 +386,21 @@
       confirmarLeitura: function (el) { V.portalHome.on.confirmarLeitura(el); },
       chatFiltro: function (el) { portalUI.chatFiltro = el.getAttribute('data-f'); E.app.render({ keepScroll: true }); },
       compTipo: function (el) { portalUI.compTipo = el.getAttribute('data-t'); E.app.render({ keepScroll: true }); },
-      compData: function (el) { if (el.value) portalUI.compData = el.value; },
+      compData: function (el) {
+        portalUI.compData = el.value;
+        document.getElementById('compTxt').value = portalUI.rascunhos[chaveRascunho()] || '';
+      },
       enviarChat: function () {
-        var r = E.auth.enviarInteracao(portalUI.compTipo, portalUI.compTexto, { data_ref: portalUI.compData });
+        if (portalUI.compTipo === 'justificativa' && !portalUI.compData) {
+          E.app.toast(U.icon('alert') + ' Informe a data da ausência.');
+          return;
+        }
+        var chave = chaveRascunho();
+        var r = E.auth.enviarInteracao(portalUI.compTipo, portalUI.rascunhos[chave], { data_ref: portalUI.compData });
         if (!r.ok) { E.app.toast(U.icon('alert') + ' ' + r.erro); return; }
-        portalUI.compTexto = '';
+        delete portalUI.rascunhos[chave];
         var msg = r.item.tipo === 'justificativa'
-          ? 'Justificativa registrada e chamada atualizada (' + r.item.responsavel_nome + ').'
+          ? 'Justificativa registrada em nome de ' + r.item.responsavel_nome + '.'
           : 'Mensagem enviada como ' + r.item.responsavel_nome + ' (' + r.item.parentesco + ').';
         E.app.toast(U.icon('check') + ' ' + msg);
         E.app.render({ keepScroll: true });
@@ -387,7 +409,7 @@
       portalEntrarRapido: function (el) { V.portalLogin.on.portalEntrarRapido(el); }
     },
     input: {
-      compTxt: function (el) { portalUI.compTexto = el.value; },
+      compTxt: function (el) { portalUI.rascunhos[chaveRascunho()] = el.value; },
       plEmail: function (el) { V.portalLogin.input.plEmail(el); },
       plPin: function (el) { V.portalLogin.input.plPin(el); }
     }
@@ -410,7 +432,7 @@
         var pa = Q.resumoPresencaAluno(al.id);
         var pct = Math.round(pa.taxa * 100);
         b += '<section class="card sum"><div class="sum-row"><div><div class="kpi">' + pct + '%</div><div class="kpi-lbl">frequência registrada</div></div>' +
-          '<div class="sum-side"><b>' + pa.presentes + '</b> presenças · <b>' + pa.faltas + '</b> faltas<br><span class="muted">' + pa.atrasos + ' atrasos · ' + pa.justificadas + ' justificadas</span></div></div>' +
+          '<div class="sum-side"><b>' + pa.presentes + '</b> ' + (pa.presentes === 1 ? 'presença' : 'presenças') + ' · <b>' + pa.faltas + '</b> ' + (pa.faltas === 1 ? 'falta' : 'faltas') + '<br><span class="muted">' + U.plural(pa.atrasos, 'atraso', 'atrasos') + ' · ' + U.plural(pa.justificadas, 'justificada', 'justificadas') + '</span></div></div>' +
           E.charts.barra(pa.taxa, pct < 85 ? 'amber' : 'teal') + '</section>';
 
         b += '<h3 class="sec-title">Histórico de chamadas</h3><ul class="alist">';
@@ -431,9 +453,9 @@
         body: b,
         explain: {
           passo: 'Agir',
-          hip: ['Integração em tempo real', 'justificativas enviadas pelo responsável atualizam a chamada da professora com autoria registrada.'],
+          hip: ['Comunicação com a escola', 'a justificativa fica associada à data e ao responsável que a enviou.'],
           titulo: 'Frequência e justificativas',
-          texto: 'Ao justificar uma falta, o sistema grava o <b>ID e nome do responsável</b> na justificativa e atualiza automaticamente o status do aluno na chamada do 4º ano B para <b>Justificada (J)</b>.'
+          texto: 'Quando a escola já registrou uma falta na data escolhida, ela passa a <b>Justificada (J)</b>. Sem uma falta nessa data, o aviso fica apenas no chat.'
         }
       };
     },

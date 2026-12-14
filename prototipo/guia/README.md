@@ -7,7 +7,7 @@ O HTML reúne o protótipo existente, as instruções e os recursos do ensaio. A
 ## Como apresentar
 
 - **Roteiro** mantém as 12 etapas à esquerda, inclusive ao trocar de perfil durante a entrega e a confirmação de leitura. O contorno laranja marca a ação sugerida. **Localizar na tela** traz o elemento de volta. O botão de avanço mostra os insights e os dois murais mesmo sem fazer registros, publicar ou confirmar uma leitura.
-- **Telas** abre 33 atalhos no mesmo menu. Os números ficam estáveis durante a busca. Selecione **Roteiro** para voltar à etapa em que parou. A lista inclui variantes como perfil, boletim e fechamento do mesmo aluno, além das rotas de entrega e recebimento da turma. O item Escolha de aluno abre o login da família. Selecione Cláudia para ver os dois filhos. O menu recolhe em janelas de até 1030 px.
+- **Telas** abre 33 atalhos no mesmo menu. Os números ficam estáveis durante a busca. Selecione **Roteiro** para voltar à etapa em que parou. A lista inclui variantes como perfil, boletim e fechamento do mesmo aluno, além das rotas de entrega e recebimento da turma. O item Escolha de aluno abre o login da família. Selecione Cláudia para ver os dois filhos. O menu recolhe em janelas de até 1030 px. Ao reabrir, o item atual fica visível. Para aproveitar a altura em celulares deitados, a orientação aparece à esquerda das telas de professor e família.
 - **Instruções** oculta ou recupera a orientação. Clique no perfil no alto à direita para sair e escolher outra conta. O roteiro usa Helena, Patrícia, Cláudia com Lucas e Marta. Em **Telas**, os atalhos do portal preservam a sessão da família ativa. Para explorar outro docente ou gestor, prefira os menus do aplicativo após o login.
 - **Reiniciar demonstração** pede confirmação e restaura os exemplos desta cópia. **Voltar ao início** no fim do percurso apenas volta ao primeiro passo e preserva a sessão. Se a leitura já estiver confirmada, o roteiro mostra o registro existente.
 
@@ -50,6 +50,7 @@ python prototipo/guia/testar.py
 python prototipo/guia/qa/validar.py
 python prototipo/guia/qa/alunos.py
 python prototipo/guia/qa/layout.py
+python prototipo/guia/qa/proporcoes.py
 python prototipo/guia/qa/visual.py
 ```
 

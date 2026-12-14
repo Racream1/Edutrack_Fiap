@@ -2,7 +2,15 @@
 
 As entradas separam a implementação de Juan da integração local do P04. As datas correspondem ao histórico de desenvolvimento. A publicação do protótipo é uma etapa independente.
 
-## [Não lançado] — 2026-12-14
+## 2026-12-14 · Segunda revisão visual e funcional
+
+- O guia preserva a etapa ativa ao reabrir o índice e reorganiza a orientação em [celulares na horizontal](docs/revisao-p04/evidencias/guia-paisagem.png).
+- Registro detalhado, chamada, transição, boletins e tabelas da gestão se ajustam à área disponível. A validação de ações de risco aparece dentro do diálogo.
+- O ditado simulado para ao trocar de registro. A família mantém rascunhos separados por mensagem e data da falta. A troca de perfil limpa os campos de entrada.
+- O mural devolve o foco ao fechar a foto. No index aberto pelo disco, o vídeo abre em outra aba. No guia e na versão livre empacotada, o botão baixa o arquivo.
+- [Revisão por perfil e limites dos testes](docs/revisao-p04/07-validacao.md) com 21 cenários, 704 medições e ensaio das 12 etapas em 14 tamanhos.
+
+## 2026-12-14 · Guia publicado em [d82be8e](https://github.com/Racream1/Edutrack_Fiap/commit/d82be8e)
 
 ### Índice e roteiro da apresentação
 

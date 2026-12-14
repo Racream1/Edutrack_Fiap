@@ -28,14 +28,34 @@ A referência remota de `jsouzabr/e-duc` apontava para `6559a30` durante a revis
 5. Avance ao portal e abra **Fechamento**. Cláudia consulta uma devolutiva já publicada do 3º bimestre. Confirme e escolha **Ver na escola**. A família não recebe o documento interno da transição.
 6. Selecione **Voltar à família**, abra a gestão e consulte as faltas de Valentina. Salve uma ação fictícia e mostre o histórico.
 
+## Nova revisão após a publicação de d82be8e
+
+Três agentes revisaram separadamente as telas de professor, família e gestão. Cada frente incluiu 320 × 568, 390 × 844, 768 × 1024 e 1366 × 768. A integração conferiu também a navegação por teclado, a galeria e a apresentação com o celular na horizontal. As correções abaixo foram aplicadas sobre a versão enviada em [d82be8e](https://github.com/Racream1/Edutrack_Fiap/commit/d82be8e).
+
+| Área | Como o problema aparecia | Ajuste e conferência |
+|---|---|---|
+| Guia | Em 568 × 320 sobravam 57 px de conteúdo em várias etapas. Em 844 × 390 o botão para avançar saía da área visível. | [Instruções ao lado da tela](evidencias/guia-paisagem.png) nas janelas horizontais baixas. O índice aberto pelo menu volta à etapa atual. O teste confere a área de leitura e o centro do botão de avanço. |
+| Professor | O registro detalhado excedia a largura em 48 px a 320 px. Alertas invadiam a [chamada](evidencias/chamada-celular.png) e os indicadores de transição se sobrepunham. | Marcadores e ações se reorganizam conforme a largura interna. A chamada identifica aluno e estado em cada botão. A ficha mantém os quatro bimestres e o final. |
+| Ditado | Trocar de aluno durante a simulação podia inserir o texto na ficha seguinte ou continuar a escrever depois de sair. | O ditado verifica o registro, o campo e a edição manual. Testada a troca de aluno durante o ditado. |
+| Login e família | A mensagem de erro ficava cortada. Uma justificativa podia herdar texto de outra data ou de uma mensagem à escola. | O erro quebra linha e a mudança de perfil limpa os campos. Cada data tem seu rascunho. O teste alterna tipo e data e confere o conteúdo recuperado. |
+| Mural | A galeria da versão livre não fechava com Esc. Ao abrir o arquivo modular pelo disco, o vídeo substituía a página do mural. | A foto ampliada usa uma janela nativa e devolve o foco à foto escolhida. O vídeo local do index abre em outra aba. Os dois HTMLs para distribuição permitem baixar o vídeo incorporado. |
+| Gestão | As tabelas partiam nomes e datas. O botão Cancelar quebrava e erros de preenchimento ficavam atrás da janela. | As tabelas largas rolam dentro do cartão. O diálogo apresenta a validação junto ao campo e permite sair pelo teclado. A descrição de permissões acompanha as ações disponíveis na simulação. |
+
+### Pontos para o próximo ensaio
+
+1. No projetor da apresentação, conferir a leitura do primeiro talento e dos filtros do Mural no fundo da sala. As capturas de navegador não medem distância de leitura.
+2. Em aparelhos físicos, verificar o teclado virtual na justificativa e na tratativa, testar o gesto de rolagem lateral no boletim e conferir os downloads de PDF e vídeo.
+3. Reservar um ensaio com docentes para avaliar a linguagem das sugestões automáticas e o tempo necessário para conferir as evidências antes da transição.
+
 ## Cobertura observada
 
 | Execução no Chromium offline | Resultado |
 |---|---|
 | [Roteiro guiado](../../prototipo/guia/testar.py) | 12 etapas em 390 e 1366 px, tanto pelo botão de avanço quanto pelo fluxo com PDF, entrega à próxima professora, retorno à escola e reinício. 33 atalhos medidos em cinco larguras. Menu, talentos e murais também testados em 320 × 568 px. |
-| [Fluxos](../../prototipo/guia/qa/validar.py) | 20 cenários aprovados. 552 ações instrumentadas. Foram registrados 140 de 144 nomes de eventos declarados literalmente. Os quatro restantes pertencem ao formulário antigo redirecionado para o login unificado. |
+| [Fluxos](../../prototipo/guia/qa/validar.py) | 21 cenários aprovados. 570 ações instrumentadas. Foram registrados 140 de 144 nomes de eventos declarados literalmente. Os quatro restantes pertencem ao formulário antigo redirecionado para o login unificado. |
 | [Fichas](../../prototipo/guia/qa/alunos.py) | 48 alunos do 4º A e 4º B, quatro abas e 240 seleções de período no total, em 360 px. |
-| [Inspeção de layout](../../prototipo/guia/qa/layout.py) | 87 estados das versões guiada e livre em 320, 360, 390, 768, 1040 e 1366 px. As 522 medições concluíram sem erro JavaScript ou corte, excesso de largura e sobreposição detectados pelos critérios do script. |
+| [Inspeção de layout](../../prototipo/guia/qa/layout.py) | 88 estados das versões guiada e livre em 320 × 568, 360 × 740, 390 × 844, 568 × 320, 768 × 820, 844 × 390, 1040 × 820 e 1366 × 768. As 704 medições concluíram sem erro JavaScript ou corte, excesso de largura e sobreposição detectados pelos critérios do script. |
+| [Proporções e navegação](../../prototipo/guia/qa/proporcoes.py) | 12 etapas em 14 tamanhos, de 320 × 568 até 1920 × 1080, incluindo quatro celulares na horizontal. 12 verificações da galeria por Esc e pelo botão de fechar. |
 | [Capturas](../../prototipo/guia/qa/visual.py) | [Professor](evidencias/telas-1.png) · [Família e gestão](evidencias/telas-2.png) · [Gestão e transição](evidencias/telas-3.png) · [Anexos](evidencias/anexos.png) · [Chamada](evidencias/chamada-celular.png) |
 
-O total de ações inclui cliques, preenchimentos e seleções de opções. As medições verificam limites de elementos e interseções de textos em áreas comparáveis. Não representam 522 telas distintas nem cobrem todas as combinações possíveis. A demonstração usa dados locais, perfis de teste e duas turmas detalhadas. Validação em aparelho físico, projeção, outros navegadores, tecnologias assistivas e uso com professores reais continua em aberto.
+O total de ações inclui cliques, preenchimentos e seleções de opções. As medições verificam limites de elementos e interseções de textos em áreas comparáveis. Não representam 704 telas distintas nem cobrem todas as combinações possíveis. A demonstração usa dados locais, perfis de teste e duas turmas detalhadas. Validação em aparelho físico, projeção, outros navegadores, tecnologias assistivas e uso com professores reais continua em aberto.

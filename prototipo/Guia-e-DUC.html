@@ -1285,20 +1285,29 @@ details.used summary, details.tbl-details summary { cursor: pointer; font-size: 
 .g-mural .post-gallery.multi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* Lightbox modal para fotos */
+.lightbox:not([open]) { display: none; }
+.lightbox::backdrop { background: transparent; }
 .lightbox {
+  border: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; color: inherit;
   position: fixed; inset: 0; z-index: 250; background: rgba(14, 23, 41, .78);
   display: flex; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(3px);
 }
 .lb-box {
-  background: var(--white); border-radius: 16px; max-width: min(860px, 94vw); max-height: 90vh;
+  background: var(--white); border-radius: 16px; max-width: min(860px, 100%); max-height: 100%;
   display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(0, 0, 0, .4);
 }
 .lb-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600;
 }
+.lb-head > span { min-width: 0; overflow-wrap: anywhere; max-height: 22dvh; overflow: auto; }
+@media(max-width:520px) {
+  .lightbox { padding: 10px; }
+  .lb-head { flex-wrap: wrap; gap: 8px; padding: 10px; }
+  .lb-actions { margin-left: auto; }
+}
 .lb-actions { display: flex; align-items: center; gap: 6px; flex: none; }
-.lb-box img { display: block; max-width: 100%; max-height: calc(90vh - 70px); object-fit: contain; background: #0E1729; }
+.lb-box img { display: block; min-height: 0; max-width: 100%; max-height: calc(90vh - 70px); object-fit: contain; background: #0E1729; }
 
 /* ---------- Notas e Avaliações (BNCC · Fundamental I) ---------- */
 .s-crit { background: var(--red-l); color: var(--red-d); }
@@ -1969,6 +1978,121 @@ details.used summary, details.tbl-details summary { cursor: pointer; font-size: 
   .post-doc > .link { margin-left:auto; padding:6px 10px; background:var(--teal-l); border-radius:8px; }
 }
 
+/* Docente: dimensionar os controles pela área útil da tela, inclusive na moldura. */
+body[data-perfil="prof"] .app-body { container-type:inline-size; }
+body[data-perfil="prof"] .rf-prog { flex-wrap:wrap; gap:6px; }
+body[data-perfil="prof"] .rf-timer { margin-left:auto; }
+body[data-perfil="prof"] :is(.dim-grid,.marc-grid) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+body[data-perfil="prof"] .marc-btn { padding:8px 10px; gap:6px; font-size:15px; }
+body[data-perfil="prof"] :is(.marc-btn,.dim-btn) > span { min-width:0; overflow-wrap:anywhere; }
+body[data-perfil="prof"] .ciclo-steps li {
+  flex-direction:column; padding:8px 4px; gap:5px; text-align:center; overflow-wrap:anywhere;
+}
+body[data-perfil="prof"] .pc-body .mini-chip { white-space:normal; border-radius:10px; }
+body[data-perfil="prof"] :is(#talEdJust,#talNewJust) { min-height:8em; }
+@container (max-width:335px) {
+  body[data-perfil="prof"] .marc-grid.multi { grid-template-columns:1fr; gap:6px; }
+  body[data-perfil="prof"] .marc-grid.multi .marc-btn { min-height:44px; }
+  body[data-perfil="prof"] .dim-btn { padding:10px; }
+  body[data-perfil="prof"] .dim-btn b { font-size:14px; }
+  body[data-perfil="prof"] .pres-row { flex-direction:column; align-items:stretch; }
+  body[data-perfil="prof"] .pres-btns { gap:8px; }
+  body[data-perfil="prof"] .pres-btns .pbtn { flex:1; height:40px; }
+}
+
+/* Acesso e portal da família, inclusive na moldura do guia. */
+body[data-perfil="login"] .lg-err.banner.sens {
+  white-space:normal;
+  flex-wrap:nowrap;
+  align-items:flex-start;
+  overflow-wrap:anywhere;
+  line-height:1.45;
+}
+body[data-perfil="login"] .lg-err span { min-width:0; }
+body[data-perfil="login"] .lg-err .ic { flex:none; }
+body:is([data-perfil="aluno"], [data-perfil="login"]) .footer a[href="#/teste"] { display:none; }
+body[data-perfil="aluno"] .pid-classe { white-space:nowrap; }
+body[data-perfil="aluno"] .pid-switch .fchip { padding-inline:6px; }
+body[data-perfil="aluno"] .bol-card { container-type:inline-size; }
+@container (max-width:475px) {
+  body[data-perfil="aluno"] .bol-card .tbl-wrap::before {
+    content:"Deslize a tabela para ver a média e a situação.";
+    display:block;
+    position:sticky;
+    left:0;
+    font-size:12px;
+    line-height:1.4;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  body[data-perfil="aluno"] .bol-card .boletim-tbl tr:not(.bol-parciais-row) > :first-child {
+    position:sticky;
+    left:0;
+    background-color:var(--white);
+    border-right:1px solid var(--line);
+  }
+  body[data-perfil="aluno"] .bol-card .bol-parciais {
+    position:sticky;
+    left:8px;
+    width:calc(100cqi - 16px);
+  }
+}
+
+/* Gestão: a tabela rola dentro do cartão sem partir nomes e datas em letras. */
+.wide.gestao .tbl-wrap { container-type:inline-size; }
+.wide.gestao .tbl-wrap :is(th,td) { overflow-wrap:normal; word-break:normal; }
+.wide.gestao .g-classes { min-width:760px; }
+.wide.gestao .g-roster { min-width:920px; }
+.wide.gestao .g-access { min-width:700px; }
+.wide.gestao .g-roster .cell-al { min-width:150px; }
+.wide.gestao .g-classes td:nth-child(2) { min-width:116px; }
+.wide.gestao .g-access td:first-child { white-space:nowrap; }
+.wide.gestao .g-access td:nth-child(2) { min-width:125px; }
+.wide.gestao .g-access td:nth-child(4) { overflow-wrap:anywhere; }
+@container (max-width:699px) {
+  .wide.gestao :is(.g-access,.g-roster,.g-classes,.perm-tbl)::before {
+    content:"Deslize para consultar as outras colunas.";
+    display:table-caption;
+    position:sticky;
+    left:0;
+    width:100cqi;
+    color:var(--muted);
+    font-size:12px;
+    padding-bottom:6px;
+  }
+}
+.wide.gestao .r-modal { overscroll-behavior:contain; }
+.wide.gestao #rmAviso { color:#9b2323; font-weight:600; font-size:13px; }
+.wide.gestao #rcAviso { flex-basis:100%; font-size:13px; }
+.wide.gestao #rcAviso:empty { display:none; }
+@media(max-width:480px) {
+  .wide.gestao .r-modal-bg { padding:10px; }
+  .wide.gestao .r-modal { padding:14px; max-height:calc(100dvh - 28px); }
+  .wide.gestao .rm-foot-r { flex-wrap:wrap; width:100%; }
+  .wide.gestao .rm-foot .btn { flex:1 0 auto; overflow-wrap:normal; padding-inline:12px; }
+  .wide.gestao .rm-al-strip { flex-wrap:wrap; }
+  .wide.gestao .rm-al-strip > div { flex-basis:165px; }
+  .wide.gestao .rm-contatos .fchip { white-space:normal; }
+}
+
+/* No boletim docente, a rolagem pertence apenas à tabela. */
+body[data-perfil="prof"] .bol-card .tbl-wrap::before {
+  content:"Deslize a tabela para ver a média e a situação.";
+  display:block;
+  position:sticky;
+  left:0;
+  font-size:12px;
+  line-height:1.4;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+body[data-perfil="prof"] .bol-card .boletim-tbl tr:not(.bol-parciais-row) > :first-child {
+  position:sticky;
+  left:0;
+  background-color:var(--white);
+  border-right:1px solid var(--line);
+}
+
 </style>
   <style>
 .perfil-resumo {
@@ -2197,6 +2321,42 @@ body.gd-wide{grid-template-rows:var(--head) auto minmax(0,1fr);background:#f4f7f
 @media(max-width:760px) {
   #gd-crumb strong { font-size:13px; }
   #gd-helpbox .gd-links button { font-size:12px; }
+}
+
+/* No celular deitado, preservar espaço para o conteúdo e para avançar. */
+@media (min-width:550px) and (max-height:500px) {
+  :root { --head:44px; }
+  body:not(.gd-wide) { grid-template-columns:var(--rail) minmax(220px,1fr) minmax(318px,1.2fr); grid-template-rows:var(--head) minmax(0,1fr); }
+  body:not(.gd-wide) #gd-helpbox { display:block; padding:10px 14px; max-height:100%; }
+  body.gd-solo:not(.gd-wide) #gd-helpbox { display:none; }
+  body:not(.gd-wide) #stage { grid-column:3; grid-row:2; }
+  body.gd-solo:not(.gd-wide) #stage { grid-column:2/-1; }
+  .gd-copy p,.gd-wide .gd-copy p,.gd-wide .gd-copy h2,.gd-cursor,.statusbar { display:none; }
+  .gd-copy h2 { font-size:22px; margin-bottom:6px; }
+  .gd-over { margin:0 0 6px; }
+  .gd-instruction { padding:0; margin:0 0 10px; background:none; border:0; box-shadow:none; }
+  .gd-instruction strong { font-size:13px; line-height:1.35; }
+  .gd-links { margin:5px 0 8px; gap:4px 10px; }
+  .gd-links button { margin-top:0; font-size:12px; }
+  .gd-controls { flex-direction:row; gap:7px; }
+  #gd-next,#gd-prev { height:34px; font-size:12px; gap:5px; padding:0 10px; }
+  #gd-prev { width:34px; }
+  .gd-wide #gd-helpbox { padding:6px 12px; gap:2px 8px; }
+  .gd-wide .gd-links { margin:0; }
+  .prof-stage { padding:0; margin:auto; }
+  .phone,.screen { padding:0; border-radius:0; box-shadow:none; }
+  .phone { height:100%; }
+  .app-head { min-height:48px; padding-block:3px; }
+  .tabbar { height:54px; padding-bottom:2px; }
+  .gd-brand,.gd-bottom { padding-block:3px; }
+  .gd-switch { margin-block:2px; }
+  .gd-bottom small { display:none; }
+  #gd-search { margin-top:3px; }
+  #gd-end { padding:16px; }
+  #gd-end div { display:none; }
+}
+@media (max-height:380px) and (min-width:550px) {
+  .gd-copy h2 { display:none; }
 }
 
 </style>
@@ -9501,15 +9661,33 @@ EDUC.SEED = (function () {
       ditado: function (el) {
         tap();
         if (el.classList.contains('rec')) return;
+        // O texto pertence a este campo e a este aluno, mesmo se a tela mudar durante o ditado.
+        var registro = RF, ta = document.getElementById('rfNota');
+        if (!ta) return;
         el.classList.add('rec');
         var hint = document.getElementById('micHint'); if (hint) hint.textContent = 'Ouvindo…';
         var frase = DITADO[RF.sel[0]] || DITADO[RF.dim];
+        var anterior = ta.value;
+        function continuar() {
+          if (registro !== RF || !ta.isConnected) return false;
+          if (ta.value === anterior) return true;
+          el.classList.remove('rec');
+          if (hint) hint.textContent = 'Ditado pausado para edição.';
+          return false;
+        }
         setTimeout(function () {
-          var ta = document.getElementById('rfNota'); if (!ta) return;
+          if (!continuar()) return;
           var base = ta.value ? ta.value.replace(/\s*$/, ' ') : '', i = 0;
           var it = setInterval(function () {
-            i += 2; ta.value = base + frase.slice(0, i); RF.nota = ta.value;
-            if (i >= frase.length) { clearInterval(it); el.classList.remove('rec'); RF.ditado = true; if (hint) hint.textContent = 'Texto ditado — revise se quiser.'; }
+            if (!continuar()) { clearInterval(it); return; }
+            i += 2;
+            anterior = ta.value = registro.nota = (base + frase.slice(0, i)).slice(0, ta.maxLength);
+            if (i >= frase.length || anterior.length >= ta.maxLength) {
+              clearInterval(it);
+              el.classList.remove('rec');
+              registro.ditado = true;
+              if (hint) hint.textContent = anterior.length >= ta.maxLength ? 'Limite de caracteres atingido. Revise o texto.' : 'Texto ditado — revise se quiser.';
+            }
           }, 25);
         }, 900);
       },
@@ -10106,7 +10284,7 @@ EDUC.SEED = (function () {
         b += '<div class="pres-btns" role="group" aria-label="Presença de ' + U.esc(a.nome) + '">';
         ['P', 'F', 'A', 'J'].forEach(function (k) {
           var on = it.s === k;
-          b += '<button type="button" class="pbtn pbtn-' + k + (on ? ' on' : '') + '" data-act="setPres" data-id="' + a.id + '" data-s="' + k + '" aria-pressed="' + on + '" title="' + E.PRES_STATUS[k].nome + '">' + k + '</button>';
+          b += '<button type="button" class="pbtn pbtn-' + k + (on ? ' on' : '') + '" data-act="setPres" data-id="' + a.id + '" data-s="' + k + '" aria-pressed="' + on + '" aria-label="' + U.esc(E.PRES_STATUS[k].nome + ' · ' + a.nome) + '" title="' + E.PRES_STATUS[k].nome + '">' + k + '</button>';
         });
         b += '</div></div>';
         if (isExc) {
@@ -10314,7 +10492,7 @@ EDUC.SEED = (function () {
       b += '</div>';
 
       b += '<div class="g-grid-main">';
-      b += '<section class="card"><div class="card-h"><h3>Por turma</h3><span class="muted sm">clique para ver a turma</span></div><div class="tbl-wrap"><table class="tbl hover"><thead><tr><th>Turma</th><th>Professora</th><th class="num">Registros<br>na semana</th><th>Alunos com registro</th><th class="num">Sinais de<br>atenção</th><th>Fechamento</th><th class="num">Dossiês<br>2027</th></tr></thead><tbody>';
+      b += '<section class="card"><div class="card-h"><h3>Por turma</h3><span class="muted sm">clique para ver a turma</span></div><div class="tbl-wrap"><table class="tbl hover g-classes"><thead><tr><th>Turma</th><th>Professora</th><th class="num">Registros<br>na semana</th><th>Alunos com registro</th><th class="num">Sinais de<br>atenção</th><th>Fechamento</th><th class="num">Dossiês<br>2027</th></tr></thead><tbody>';
       ts.forEach(function (t) {
         var pc = t.comRegistro / t.alunos;
         b += '<tr data-act="go" data-href="#/gestao/turma/' + t.id + '" tabindex="0" role="link" class="' + (!t.regSemana ? 'row-warn' : '') + '">' +
@@ -10358,7 +10536,7 @@ EDUC.SEED = (function () {
         b += '<section class="card"><p>' + U.icon('alert', 'ic-xs') + ' Último registro da turma: <b>' + U.dataBR(t.ultimo) + '</b>.</p><p class="muted">Neste protótipo, a lista de alunos com linha do tempo está disponível apenas para o <a href="#/gestao/turma/4B">4º ano B</a> e o <a href="#/gestao/turma/4A">4º ano A</a>. As demais turmas aparecem só com os números consolidados.</p></section>';
         return { titulo: t.nome, body: b };
       }
-      b += '<section class="card"><div class="card-h"><h3>Alunos</h3><span class="muted sm">clique para abrir a linha do tempo (visão gestão)</span></div><div class="tbl-wrap"><table class="tbl hover"><thead><tr><th>Aluno</th><th class="num">Registros<br>2026</th><th>Último registro</th><th>Sinais de atenção</th><th>Saúde</th>' + (detalhada ? '<th>Frequência</th><th>Fechamento</th><th>Dossiê</th>' : '') + '</tr></thead><tbody>';
+      b += '<section class="card"><div class="card-h"><h3>Alunos</h3><span class="muted sm">clique para abrir a linha do tempo (visão gestão)</span></div><div class="tbl-wrap"><table class="tbl hover g-roster"><thead><tr><th>Aluno</th><th class="num">Registros<br>2026</th><th>Último registro</th><th>Sinais de atenção</th><th>Saúde</th>' + (detalhada ? '<th>Frequência</th><th>Fechamento</th><th>Dossiê</th>' : '') + '</tr></thead><tbody>';
       Q.alunosTurma(id).forEach(function (a) {
         var regs = Q.regsAluno(a.id), r26 = regs.filter(function (r) { return r.data >= '2026'; });
         var s = Q.sinais(a.id);
@@ -10416,7 +10594,7 @@ EDUC.SEED = (function () {
         '<a href="#/gestao/aluno/' + a.id + '/fechamento" class="' + (aba === 'fechamento' ? 'on' : '') + '"' + (aba === 'fechamento' ? ' aria-current="page"' : '') + '>' + U.icon('clip', 'ic-xs') + 'Fechamento por bimestre<i class="st-dot st-' + fStatus + '" title="4º Bimestre: ' + U.esc(fStatus) + '"></i></a>' +
         '</nav>';
 
-      if (aba !== 'notas') b += '<div class="banner sens">' + U.icon('lock') + '<span><b>Este aluno tem ' + U.plural(nSens, 'dado sensível', 'dados sensíveis') + ' de saúde.</b> ' + (masc ? 'Observações, mensagens e dossiê restritos. A abertura fica registrada.' : 'Acesso registrado nesta sessão.') + '</span>' + (masc ? '<button type="button" class="btn sm" data-act="revelar">' + U.icon('eye') + 'Exibir conteúdo restrito</button>' : '<a class="link sm" href="#/gestao/lgpd">Ver registro de acessos</a>') + '</div>';
+      if (aba !== 'notas') b += '<div class="banner sens">' + U.icon('lock') + '<span><b>Este aluno tem ' + U.plural(nSens, 'registro de saúde', 'registros de saúde') + '.</b> ' + (masc ? 'Observações, mensagens e dossiê restritos. A abertura fica registrada.' : 'Acesso registrado nesta sessão.') + '</span>' + (masc ? '<button type="button" class="btn sm" data-act="revelar">' + U.icon('eye') + 'Exibir conteúdo restrito</button>' : '<a class="link sm" href="#/gestao/lgpd">Ver registro de acessos</a>') + '</div>';
       var profs = {}; regs.forEach(function (r) { if (r.autora !== 'carla') profs[r.autora] = 1; });
       var s = Q.sinais(id);
       b += '<div class="g-aluno"><div class="ga-side">';
@@ -10442,7 +10620,7 @@ EDUC.SEED = (function () {
       b += ui.atencoesCard(a, { mascarar: masc });
       var respsAl = Q.responsaveisDoAluno(a.id);
       if (respsAl.length) {
-        b += '<section class="card"><div class="card-h"><h3>' + U.icon('users') + 'Responsáveis vinculados</h3><span class="muted sm">N:N · ' + respsAl.length + '</span></div>' +
+        b += '<section class="card"><div class="card-h"><h3>' + U.icon('users') + 'Responsáveis vinculados</h3><span class="muted sm">Vínculos · ' + respsAl.length + '</span></div>' +
           '<ul class="resp-audit-list">' + respsAl.map(function (x) {
             return '<li><b>' + U.esc(x.responsavel.nome) + '</b> <span class="mini-chip">' + U.esc(x.vinculo.parentesco) + '</span>' +
               '<small><code class="sig-id">' + U.esc(x.responsavel.id) + '</code> · ' + U.esc(x.responsavel.email) + '</small></li>';
@@ -10513,8 +10691,8 @@ EDUC.SEED = (function () {
         ['Registros pedagógicos (aprendizagem, comportamento, socioemocional)', P('ver e registrar · própria turma', 'y'), P('leitura · na passagem'), P('leitura'), P('leitura'), N],
         ['Saúde e atenção ' + '<span class="sens">' + U.icon('lock', 'ic-xs') + 'sensível</span>', P('ver e registrar · própria turma', 'y'), P('leitura · na passagem'), P('oculto; mostrar fica registrado', 'w'), P('oculto; mostrar fica registrado', 'w'), P('informa e atualiza', 'p')],
         ['Família (contatos e combinados)', P('ver e registrar', 'y'), P('leitura'), P('leitura'), P('leitura'), N],
-        ['Devolutiva do período', P('escreve e envia', 'y'), N, P('leitura'), P('leitura'), P('recebe', 'p')],
-        ['Dossiê de passagem', P('prepara', 'y'), P('leitura', 'y'), P('leitura'), P('leitura'), N],
+        ['Devolutiva do período', P('escreve e envia', 'y'), N, P('edita e publica'), P('edita e publica'), P('recebe', 'p')],
+        ['Dossiê de passagem', P('prepara', 'y'), P('leitura', 'y'), P('revisa e consolida'), P('revisa e consolida'), N],
         ['Painel agregado da escola', N, N, Y, Y, N]
       ];
       b += '<section class="card"><div class="card-h"><h3>Quem vê o quê, por perfil</h3></div><div class="tbl-wrap"><table class="tbl perm-tbl"><thead><tr><th>Dado</th><th>Professora regente</th><th>Professora que recebe a turma</th><th>Coordenação</th><th>Direção</th><th>Família</th></tr></thead><tbody>' +
@@ -10523,9 +10701,9 @@ EDUC.SEED = (function () {
       b += '<div class="g-grid2">';
       b += '<section class="card"><div class="card-h"><h3>Base legal e consentimento</h3></div>' +
         '<ul class="blist"><li><b>Dados de crianças</b> são tratados no melhor interesse da criança, com consentimento específico de pelo menos um dos responsáveis, colhido na matrícula (LGPD, art. 14).</li>' +
-        '<li><b>Dados de saúde</b> são dados pessoais sensíveis (LGPD, art. 11): usados só para proteger a criança na escola; nunca entram automaticamente em devolutivas nem em relatórios.</li>' +
+        '<li><b>Dados de saúde</b> são dados pessoais sensíveis (LGPD, art. 11): na demonstração, a via escolar do dossiê pode incluir cuidados. Revise a via familiar e o destinatário antes de compartilhar.</li>' +
         '<li><b>Finalidade única:</b> acompanhamento pedagógico. Sem publicidade e sem compartilhamento com terceiros.</li></ul>' +
-        '<div class="consent"><div class="row-between"><b>Termos de consentimento renovados para 2027</b><span>258 de 266</span></div>' + E.charts.barra(258 / 266, 'teal') +
+        '<div class="consent"><div class="row-between"><b>Termos para 2027 · exemplo do 4º B</b></div>' + E.charts.barra(23 / 24, 'teal') +
         '<div class="row-between sm"><span>4º ano B</span><span>23 de 24 · 1 pendente (lembrete enviado em 28/11)</span></div></div>' +
         '<p class="muted sm">Textos jurídicos ilustrativos do protótipo; a política definitiva será validada com assessoria jurídica.</p></section>';
       b += '<section class="card"><div class="card-h"><h3>Princípios no desenho do produto</h3></div><ul class="plist">' +
@@ -10535,7 +10713,7 @@ EDUC.SEED = (function () {
         '<li>' + U.icon('users') + '<span><b>Acesso por perfil e por turma</b> — cada pessoa vê só o que precisa para o seu papel.</span></li>' +
         '<li>' + U.icon('file') + '<span><b>Direitos do titular</b> — exportação do histórico para os responsáveis e exclusão quando o aluno deixa a escola (prazo de retenção a definir).</span></li></ul></section>';
       b += '</div>';
-      b += '<section class="card"><div class="card-h"><h3>Registro de acessos recentes</h3><span class="muted sm">inclui as ações desta demonstração (professora, gestão e responsáveis)</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Quando</th><th>Quem</th><th>Perfil</th><th>Ação</th><th>Aluno / turma</th></tr></thead><tbody>' +
+      b += '<section class="card"><div class="card-h"><h3>Registro de acessos recentes</h3><span class="muted sm">inclui as ações desta demonstração (professora, gestão e responsáveis)</span></div><div class="tbl-wrap"><table class="tbl g-access"><thead><tr><th>Quando</th><th>Quem</th><th>Perfil</th><th>Ação</th><th>Aluno / turma</th></tr></thead><tbody>' +
         st().acessos.slice(0, 20).map(function (x) {
           var quemHtml = U.esc(x.quem) + (x.responsavel_id ? ' <code class="sig-id">' + U.esc(x.responsavel_id) + '</code>' : '');
           return '<tr class="' + (x.novo ? 'row-new' : '') + (x.negado ? ' row-warn' : '') + '"><td>' + U.dataCurta(x.quando) + ' ' + x.quando.slice(11, 16) + '</td><td>' + quemHtml + '</td><td>' + U.esc(x.perfil) + '</td><td>' + (x.sensivel ? '<span class="sens">' + U.icon('lock', 'ic-xs') + '</span> ' : '') + U.esc(x.acao) + '</td><td>' + U.esc(x.alvo) + '</td></tr>';
@@ -10634,6 +10812,32 @@ EDUC.SEED = (function () {
   }
 
   var rUI = novoUI();
+  // O guia controla seus próprios diálogos. Na página simples, manter o foco no painel aberto.
+  document.addEventListener('keydown', function (ev) {
+    if (document.getElementById('gd-index') || !['Tab', 'Escape'].includes(ev.key)) return;
+    var dialog = document.querySelector('.gestao [role="dialog"]');
+    if (!dialog) return;
+    if (ev.key === 'Escape') {
+      var fechar = dialog.querySelector('button[data-act=riscoFecharConfig],button[data-act=riscoFecharModal],button[data-act=muralCloseZoom]');
+      if (fechar) { ev.preventDefault(); fechar.click(); }
+      return;
+    }
+    var campos = Array.from(dialog.querySelectorAll('button,input,textarea,select,a[href]')).filter(function (el) {
+      return !el.disabled && el.getClientRects().length;
+    });
+    if (!campos.length) return;
+    var primeiro = campos[0], ultimo = campos[campos.length - 1];
+    if (!dialog.contains(document.activeElement) || document.activeElement === (ev.shiftKey ? primeiro : ultimo)) {
+      ev.preventDefault();
+      (ev.shiftKey ? ultimo : primeiro).focus();
+    }
+  });
+
+  function renderDialogo(retorno) {
+    E.app.render({ keepScroll: true });
+    var alvo = document.querySelector(retorno || '.gestao .r-modal .rm-head button');
+    if (alvo) alvo.focus({ preventScroll: true });
+  }
   E.riscoUI = {
     limpar: function () { rUI = novoUI(); },
     abrirAcao: function (alunoId) {
@@ -10689,10 +10893,10 @@ EDUC.SEED = (function () {
     h += '<label class="lbl" for="rmAtendido">Quem atendeu / contato da família</label>' +
       '<input id="rmAtendido" type="text" class="inp" maxlength="100" value="' + U.esc(m.atendido_por) + '" data-in="riscoAcaoAtendido" placeholder="Ex.: Débora Pires (Mãe)">';
 
-    h += '<label class="lbl" for="rmObs">Observação e encaminhamento <span class="req">*obrigatório</span></label>' +
-      '<textarea id="rmObs" class="inp-ta" rows="3" maxlength="500" data-in="riscoAcaoObs" placeholder="Registre o retorno da família, justificativa, combinação de retorno ou data de reunião...">' + U.esc(m.observacao) + '</textarea>';
+    h += '<label class="lbl" for="rmObs">Observação e encaminhamento <span class="req">(obrigatório)</span></label>' +
+      '<textarea id="rmObs" required aria-describedby="rmAviso" class="inp-ta" rows="3" maxlength="500" data-in="riscoAcaoObs" placeholder="Registre o retorno da família, justificativa, combinação de retorno ou data de reunião...">' + U.esc(m.observacao) + '</textarea>';
 
-    h += '<label class="rm-check"><input type="checkbox" data-chg="riscoAcaoSil"' + (m.silenciar ? ' checked' : '') + '>' +
+    h += '<div id="rmAviso" role="alert"></div><label class="rm-check"><input type="checkbox" data-chg="riscoAcaoSil"' + (m.silenciar ? ' checked' : '') + '>' +
       '<span><b>Marcar como Acompanhado / Silenciar Alerta por ' + cfg.diasSilenciamentoPadrao + ' dias</b><small>Remove temporariamente o alerta da fila crítica enquanto a família resolve a pendência (histórico mantido em auditoria).</small></span></label>';
 
     h += '<div class="rm-foot">' +
@@ -10709,14 +10913,14 @@ EDUC.SEED = (function () {
 
     var h = '<div class="r-modal-bg" role="dialog" aria-modal="true" aria-label="Configurar gatilhos de risco" data-act="riscoFecharConfig">';
     h += '<div class="r-modal rm-cfg" data-act="riscoStop">';
-    h += '<div class="rm-head"><div><div class="kicker">Parametrização Determinística · LDB</div><h3>' + U.icon('settings') + 'Configurar Gatilhos de Alerta</h3></div>' +
+    h += '<div class="rm-head"><div><div class="kicker">Regras de acompanhamento</div><h3>' + U.icon('settings') + 'Configurar Gatilhos de Alerta</h3></div>' +
       '<button type="button" class="btn sm ghost" data-act="riscoFecharConfig" aria-label="Fechar">' + U.icon('x', 'ic-xs') + '</button></div>';
 
-    h += '<p class="muted sm" style="margin:0 0 12px">Ajuste os limites objetivos utilizados para classificar alunos em <b>Risco Crítico</b> e <b>Em Atenção</b>. As alterações recalculam o painel imediatamente.</p>';
+    h += '<p class="muted sm" style="margin:0 0 12px">Ajuste os limites objetivos utilizados para classificar alunos em <b>Risco Crítico</b> e <b>Em Atenção</b>. O painel será recalculado ao salvar.</p>';
 
     h += '<div class="rm-cfg-sec crit"><h4>' + U.icon('alert', 'ic-xs') + 'Gatilhos de Nível Crítico (Vermelho)</h4><div class="rm-grid3">';
     h += '<div><label class="lbl" for="rcFaltasSegCrit">Faltas seguidas (F)</label><input id="rcFaltasSegCrit" type="number" min="2" max="10" class="inp" value="' + c.faltasSeguidasCritico + '" data-in="riscoCfg" data-k="faltasSeguidasCritico"><small class="muted">Padrão: 3 seguidas</small></div>';
-    h += '<div><label class="lbl" for="rcFreqMin">Frequência mínima (%)</label><input id="rcFreqMin" type="number" min="50" max="90" class="inp" value="' + c.freqMinimaCritico + '" data-in="riscoCfg" data-k="freqMinimaCritico"><small class="muted">Padrão LDB: 75%</small></div>';
+    h += '<div><label class="lbl" for="rcFreqMin">Frequência mínima (%)</label><input id="rcFreqMin" type="number" min="50" max="90" class="inp" value="' + c.freqMinimaCritico + '" data-in="riscoCfg" data-k="freqMinimaCritico"><small class="muted">Padrão do exemplo: 75%</small></div>';
     h += '<div><label class="lbl" for="rcFaltas30">Faltas em 30 dias</label><input id="rcFaltas30" type="number" min="2" max="20" class="inp" value="' + c.faltas30DiasCritico + '" data-in="riscoCfg" data-k="faltas30DiasCritico"><small class="muted">Padrão: 5 faltas</small></div>';
     h += '</div></div>';
 
@@ -10732,7 +10936,7 @@ EDUC.SEED = (function () {
     h += '</div></div>';
 
     h += '<div class="rm-foot">' +
-      '<button type="button" class="btn ghost" data-act="riscoResetConfig">' + U.icon('reset', 'ic-xs') + 'Restaurar padrão</button>' +
+      '<div id="rcAviso" role="status"></div><button type="button" class="btn ghost" data-act="riscoResetConfig">' + U.icon('reset', 'ic-xs') + 'Restaurar padrão</button>' +
       '<div class="rm-foot-r"><button type="button" class="btn ghost" data-act="riscoFecharConfig">Cancelar</button>' +
       '<button type="button" class="btn primary" data-act="riscoSalvarConfig">' + U.icon('check') + 'Salvar parâmetros</button></div>' +
       '</div>';
@@ -10861,7 +11065,7 @@ EDUC.SEED = (function () {
 
       var b = E.gestaoHead(
         'Atenção & Risco de Evasão',
-        'Monitoramento determinístico de faltas, frequência mínima LDB (' + cfg.freqMinimaCritico + '%) e queda de engajamento · prevenção precoce',
+        'Triagem por faltas, frequência e participação. Verifique o contexto com a equipe pedagógica.',
         'risco'
       );
 
@@ -10877,7 +11081,7 @@ EDUC.SEED = (function () {
         '<button type="button" class="kpi-card rk-btn rk-crit' + (rUI.filtroNivel === 'CRITICO' ? ' on' : '') + '" data-act="riscoFiltro" data-v="CRITICO" aria-pressed="' + (rUI.filtroNivel === 'CRITICO') + '">' +
         '<div class="kc-lbl">' + U.icon('alert', 'ic-xs') + 'Risco Crítico</div>' +
         '<div class="kc-val">' + nCrit + '</div>' +
-        '<div class="kc-sub">Alto risco de evasão · ação imediata</div>' +
+        '<div class="kc-sub">Prioridade para acompanhamento</div>' +
         '</button>' +
         '<button type="button" class="kpi-card rk-btn rk-att' + (rUI.filtroNivel === 'ATENCAO' ? ' on' : '') + '" data-act="riscoFiltro" data-v="ATENCAO" aria-pressed="' + (rUI.filtroNivel === 'ATENCAO') + '">' +
         '<div class="kc-lbl">' + U.icon('bell', 'ic-xs') + 'Em Atenção</div>' +
@@ -10936,11 +11140,12 @@ EDUC.SEED = (function () {
       },
       riscoAbrirAcao: function (el) {
         E.riscoUI.abrirAcao(el.getAttribute('data-id'));
-        E.app.render({ keepScroll: true });
+        renderDialogo();
       },
       riscoFecharModal: function () {
+        var id = rUI.modalAcao.alunoId;
         rUI.modalAcao = null;
-        E.app.render({ keepScroll: true });
+        renderDialogo('[data-act=riscoAbrirAcao][data-id="' + CSS.escape(id) + '"]');
       },
       riscoPickResp: function (el) {
         if (!rUI.modalAcao) return;
@@ -10953,10 +11158,13 @@ EDUC.SEED = (function () {
       riscoSalvarAcao: function () {
         if (!rUI.modalAcao) return;
         var res = E.risco.registrarAcao(rUI.modalAcao.alunoId, rUI.modalAcao);
-        if (!res.ok) { E.app.toast(U.icon('alert') + ' ' + res.erro); return; }
-        rUI.modalAcao = null;
+        if (!res.ok) {
+          document.getElementById('rmAviso').textContent = res.erro;
+          document.getElementById('rmObs').focus();
+          return;
+        }
+        V.riscoGestao.on.riscoFecharModal();
         E.app.toast(U.icon('check') + ' Tratativa registrada e auditada com sucesso.');
-        E.app.render({ keepScroll: true });
       },
       riscoSilenciar: function (el) {
         var id = el.getAttribute('data-id');
@@ -10980,24 +11188,29 @@ EDUC.SEED = (function () {
       riscoAbrirConfig: function () {
         rUI.cfgDraft = E.risco.getConfig();
         rUI.modalConfig = true;
-        E.app.render({ keepScroll: true });
+        renderDialogo();
       },
       riscoFecharConfig: function () {
         rUI.modalConfig = false;
         rUI.cfgDraft = null;
-        E.app.render({ keepScroll: true });
+        renderDialogo('[data-act=riscoAbrirConfig]');
       },
       riscoSalvarConfig: function () {
+        var campos = document.querySelectorAll('.rm-cfg input');
+        for (var i = 0; i < campos.length; i++) {
+          campos[i].required = true;
+          if (!campos[i].reportValidity()) return;
+        }
         var res = E.risco.salvarConfig(rUI.cfgDraft || E.risco.getConfig());
-        rUI.modalConfig = false;
-        rUI.cfgDraft = null;
+        V.riscoGestao.on.riscoFecharConfig();
         E.app.toast(U.icon('check') + ' Gatilhos de risco atualizados (mínimo ' + res.config.freqMinimaCritico + '%).');
-        E.app.render({ keepScroll: true });
       },
       riscoResetConfig: function () {
         rUI.cfgDraft = Object.assign({}, E.risco.DEFAULT_CONFIG);
-        E.app.toast(U.icon('reset') + ' Salve para aplicar os valores padrão.');
-        E.app.render({ keepScroll: true });
+        document.querySelectorAll('.rm-cfg input').forEach(function (campo) {
+          campo.value = rUI.cfgDraft[campo.dataset.k];
+        });
+        document.getElementById('rcAviso').textContent = 'Salve para aplicar os valores padrão.';
       },
       riscoStop: function (el, ev) { if (ev) ev.stopPropagation(); }
     },
@@ -11011,7 +11224,10 @@ EDUC.SEED = (function () {
         input.setSelectionRange(pos, pos);
       },
       riscoAcaoAtendido: function (el) { if (rUI.modalAcao) rUI.modalAcao.atendido_por = el.value; },
-      riscoAcaoObs: function (el) { if (rUI.modalAcao) rUI.modalAcao.observacao = el.value; },
+      riscoAcaoObs: function (el) {
+        if (rUI.modalAcao) rUI.modalAcao.observacao = el.value;
+        document.getElementById('rmAviso').textContent = '';
+      },
       riscoCfg: function (el) {
         if (!rUI.cfgDraft) rUI.cfgDraft = E.risco.getConfig();
         var k = el.getAttribute('data-k');
@@ -11036,15 +11252,20 @@ EDUC.SEED = (function () {
     chatFiltro: 'todos',
     compTipo: 'mensagem',
     compData: S.HOJE,
-    compTexto: '',
+    rascunhos: {},
     homeTexto: ''
   };
 
   E.portal = {
     limpar: function () {
-      portalUI = { email: '', pin: '1234', erroLogin: '', chatFiltro: 'todos', compTipo: 'mensagem', compData: S.HOJE, compTexto: '', homeTexto: '' };
+      portalUI = { email: '', pin: '1234', erroLogin: '', chatFiltro: 'todos', compTipo: 'mensagem', compData: S.HOJE, rascunhos: {}, homeTexto: '' };
     }
   };
+
+  // Cada ausência tem seu próprio rascunho. Trocar de aluno ou de conta limpa todos.
+  function chaveRascunho() {
+    return portalUI.compTipo === 'justificativa' ? 'falta-' + portalUI.compData : 'mensagem';
+  }
 
   function exigirSessao() {
     var ses = E.auth.atual();
@@ -11068,7 +11289,7 @@ EDUC.SEED = (function () {
     h += '<div class="pid-resp">' +
       '<div class="pid-resp-info">' + U.icon('shield', 'ic-xs') +
       '<div><b>' + U.esc(resp.nome) + ' · ' + U.esc(vinc.parentesco) + '</b></div></div>' +
-      '<button type="button" class="btn ghost sm" data-act="portalTrocarResp">' + U.icon('logout', 'ic-xs') + 'Trocar</button>' +
+      '<button type="button" class="btn ghost sm" data-act="portalTrocarResp" aria-label="Trocar responsável">' + U.icon('logout', 'ic-xs') + 'Trocar</button>' +
       '</div>';
 
     if (ses.alunosVinculados.length > 1) {
@@ -11077,7 +11298,7 @@ EDUC.SEED = (function () {
         var on = x.aluno.id === al.id;
         var t = Q.turma(x.aluno.turma);
         h += '<button type="button" class="fchip' + (on ? ' on' : '') + '" data-act="portalSelAluno" data-id="' + x.aluno.id + '" aria-pressed="' + on + '">' +
-          U.esc(U.primeiro(x.aluno.nome)) + ' · ' + U.esc(t ? t.nome : x.aluno.turma) + '</button>';
+          '<span>' + U.esc(U.primeiro(x.aluno.nome)) + ' · <span class="pid-classe">' + U.esc(t ? t.nome : x.aluno.turma) + '</span></span></button>';
       });
       h += '</div></div>';
     }
@@ -11212,8 +11433,8 @@ EDUC.SEED = (function () {
 
       // Resumo rápido do aluno
       b += '<div class="stat-row portal-stats">' +
-        '<div><b>' + ints.length + '</b><span>interações</span></div>' +
-        '<div><b class="' + (naoLidos ? 't-att-txt' : '') + '">' + naoLidos + '</b><span>avisos novos</span></div>' +
+        '<div><b>' + ints.length + '</b><span>' + (ints.length === 1 ? 'interação' : 'interações') + '</span></div>' +
+        '<div><b class="' + (naoLidos ? 't-att-txt' : '') + '">' + naoLidos + '</b><span>' + (naoLidos === 1 ? 'aviso novo' : 'avisos novos') + '</span></div>' +
         '<div><b>' + (pa && pa.dias ? Math.round(pa.taxa * 100) + '%' : '—') + '</b><span>frequência</span></div>' +
         '</div>';
 
@@ -11241,7 +11462,7 @@ EDUC.SEED = (function () {
         (bolResumo.disciplinasAbaixo ? ' · ' + U.plural(bolResumo.disciplinasAbaixo, 'disciplina abaixo da média', 'disciplinas abaixo da média') : ' · todas as disciplinas na média') +
         '</span></span>' + U.icon('chev', 'chev') + '</a>';
 
-      // Resumo de frequência (para 4º B)
+      // A tela de frequência também orienta as famílias sem chamadas registradas.
       if (pa && pa.dias) {
         var faltasPend = pa.hist.filter(function (h) { return h.s === 'F'; });
         b += '<section class="card"><div class="card-h"><h3>' + U.icon('calendar') + 'Frequência registrada</h3><a class="link sm" href="#/portal/frequencia">Ver detalhes</a></div>' +
@@ -11253,6 +11474,8 @@ EDUC.SEED = (function () {
             '<span><b>Falta em ' + U.dataCurta(faltasPend[0].data) + '</b> — enviar justificativa assinada</span>' + U.icon('chev') + '</button>';
         }
         b += '</section>';
+      } else {
+        b += '<a class="pres-banner" href="#/portal/frequencia"><span class="pb-ic">' + U.icon('calendar') + '</span><span class="pb-txt"><b>Frequência</b><small>Sem chamadas registradas</small></span>' + U.icon('chev', 'chev') + '</a>';
       }
 
       // Chat / Comunicados recentes + envio rápido com assinatura automática
@@ -11322,6 +11545,7 @@ EDUC.SEED = (function () {
       irJustificar: function (el) {
         portalUI.compTipo = 'justificativa';
         portalUI.compData = el.getAttribute('data-d') || S.HOJE;
+        portalUI.abrirJustificativa = true;
         E.app.go('#/portal/chat');
       },
       portalEntrarForm: function () { V.portalLogin.on.portalEntrarForm(); },
@@ -11337,6 +11561,12 @@ EDUC.SEED = (function () {
   /* ================= 3. Chat, Comunicados e Justificativas ================= */
   V.portalChat = {
     perfil: 'aluno', tab: 'chat',
+    mount: function (stage) {
+      if (!portalUI.abrirJustificativa) return;
+      portalUI.abrirJustificativa = false;
+      stage.querySelector('#chatComposer').scrollIntoView({ block: 'start' });
+      stage.querySelector('#compTxt').focus({ preventScroll: true });
+    },
     render: function () {
       var ses = exigirSessao();
       if (!ses) return V.portalLogin.render();
@@ -11371,10 +11601,10 @@ EDUC.SEED = (function () {
         '<button type="button" data-act="compTipo" data-t="justificativa" class="' + (isJust ? 'on' : '') + '">Justificativa de falta</button></div>';
       if (isJust) {
         b += '<label class="lbl" for="compData">Data da ausência</label>' +
-          '<input id="compData" type="date" class="inp" value="' + U.esc(portalUI.compData) + '" data-chg="compData">';
+          '<input id="compData" type="date" class="inp" required max="' + S.HOJE + '" value="' + U.esc(portalUI.compData) + '" data-chg="compData">';
       }
       b += '<label class="lbl" for="compTxt">' + (isJust ? 'Motivo / justificativa' : 'Mensagem') + '</label>' +
-        '<textarea id="compTxt" class="inp-ta" rows="3" maxlength="400" data-in="compTxt" placeholder="' + (isJust ? 'Ex.: Consulta médica pela manhã; levaremos o atestado.' : 'Escreva para a professora ou coordenação...') + '">' + U.esc(portalUI.compTexto) + '</textarea>' +
+        '<textarea id="compTxt" class="inp-ta" rows="3" maxlength="400" data-in="compTxt" placeholder="' + (isJust ? 'Ex.: Consulta médica pela manhã; levaremos o atestado.' : 'Escreva para a professora ou coordenação...') + '">' + U.esc(portalUI.rascunhos[chaveRascunho()] || '') + '</textarea>' +
         '<div class="sig-preview">' + U.icon('shield', 'ic-xs') + '<span>Assinatura automática: <b>Enviado por: ' + U.esc(ses.assinatura) + '</b></span></div>' +
         '<button type="button" class="btn primary block" data-act="enviarChat">' + U.icon('send') + (isJust ? 'Enviar justificativa assinada' : 'Enviar mensagem assinada') + '</button></section>';
 
@@ -11397,13 +11627,21 @@ EDUC.SEED = (function () {
       confirmarLeitura: function (el) { V.portalHome.on.confirmarLeitura(el); },
       chatFiltro: function (el) { portalUI.chatFiltro = el.getAttribute('data-f'); E.app.render({ keepScroll: true }); },
       compTipo: function (el) { portalUI.compTipo = el.getAttribute('data-t'); E.app.render({ keepScroll: true }); },
-      compData: function (el) { if (el.value) portalUI.compData = el.value; },
+      compData: function (el) {
+        portalUI.compData = el.value;
+        document.getElementById('compTxt').value = portalUI.rascunhos[chaveRascunho()] || '';
+      },
       enviarChat: function () {
-        var r = E.auth.enviarInteracao(portalUI.compTipo, portalUI.compTexto, { data_ref: portalUI.compData });
+        if (portalUI.compTipo === 'justificativa' && !portalUI.compData) {
+          E.app.toast(U.icon('alert') + ' Informe a data da ausência.');
+          return;
+        }
+        var chave = chaveRascunho();
+        var r = E.auth.enviarInteracao(portalUI.compTipo, portalUI.rascunhos[chave], { data_ref: portalUI.compData });
         if (!r.ok) { E.app.toast(U.icon('alert') + ' ' + r.erro); return; }
-        portalUI.compTexto = '';
+        delete portalUI.rascunhos[chave];
         var msg = r.item.tipo === 'justificativa'
-          ? 'Justificativa registrada e chamada atualizada (' + r.item.responsavel_nome + ').'
+          ? 'Justificativa registrada em nome de ' + r.item.responsavel_nome + '.'
           : 'Mensagem enviada como ' + r.item.responsavel_nome + ' (' + r.item.parentesco + ').';
         E.app.toast(U.icon('check') + ' ' + msg);
         E.app.render({ keepScroll: true });
@@ -11412,7 +11650,7 @@ EDUC.SEED = (function () {
       portalEntrarRapido: function (el) { V.portalLogin.on.portalEntrarRapido(el); }
     },
     input: {
-      compTxt: function (el) { portalUI.compTexto = el.value; },
+      compTxt: function (el) { portalUI.rascunhos[chaveRascunho()] = el.value; },
       plEmail: function (el) { V.portalLogin.input.plEmail(el); },
       plPin: function (el) { V.portalLogin.input.plPin(el); }
     }
@@ -11435,7 +11673,7 @@ EDUC.SEED = (function () {
         var pa = Q.resumoPresencaAluno(al.id);
         var pct = Math.round(pa.taxa * 100);
         b += '<section class="card sum"><div class="sum-row"><div><div class="kpi">' + pct + '%</div><div class="kpi-lbl">frequência registrada</div></div>' +
-          '<div class="sum-side"><b>' + pa.presentes + '</b> presenças · <b>' + pa.faltas + '</b> faltas<br><span class="muted">' + pa.atrasos + ' atrasos · ' + pa.justificadas + ' justificadas</span></div></div>' +
+          '<div class="sum-side"><b>' + pa.presentes + '</b> ' + (pa.presentes === 1 ? 'presença' : 'presenças') + ' · <b>' + pa.faltas + '</b> ' + (pa.faltas === 1 ? 'falta' : 'faltas') + '<br><span class="muted">' + U.plural(pa.atrasos, 'atraso', 'atrasos') + ' · ' + U.plural(pa.justificadas, 'justificada', 'justificadas') + '</span></div></div>' +
           E.charts.barra(pa.taxa, pct < 85 ? 'amber' : 'teal') + '</section>';
 
         b += '<h3 class="sec-title">Histórico de chamadas</h3><ul class="alist">';
@@ -11456,9 +11694,9 @@ EDUC.SEED = (function () {
         body: b,
         explain: {
           passo: 'Agir',
-          hip: ['Integração em tempo real', 'justificativas enviadas pelo responsável atualizam a chamada da professora com autoria registrada.'],
+          hip: ['Comunicação com a escola', 'a justificativa fica associada à data e ao responsável que a enviou.'],
           titulo: 'Frequência e justificativas',
-          texto: 'Ao justificar uma falta, o sistema grava o <b>ID e nome do responsável</b> na justificativa e atualiza automaticamente o status do aluno na chamada do 4º ano B para <b>Justificada (J)</b>.'
+          texto: 'Quando a escola já registrou uma falta na data escolhida, ela passa a <b>Justificada (J)</b>. Sem uma falta nessa data, o aviso fica apenas no chat.'
         }
       };
     },
@@ -11538,7 +11776,6 @@ EDUC.SEED = (function () {
         responsavel: { scope: 'todos', media: 'todos' }
       },
       ultimoParamProf: null,
-      lightbox: null,
       seqTmp: 1
     };
   }
@@ -11805,11 +12042,15 @@ EDUC.SEED = (function () {
         h += '<div class="post-doc"><span class="doc-ext vid">VID</span><div class="doc-info"><b>' + U.esc(vid.file_name) + '</b><small>Vídeo temporário da sessão anterior — envie novamente para reproduzir.</small></div></div>';
         return;
       }
+      // O navegador pode ignorar download entre arquivos locais. Preserve o mural nessa situação.
+      var arquivoLocal = location.protocol === 'file:' && u.indexOf('media/') === 0;
       h += '<div class="post-video">' +
         '<video controls playsinline preload="metadata" src="' + u + '"></video>' +
         '<div class="pv-foot"><span>' + U.icon('video', 'ic-xs') + '<b>' + U.esc(vid.caption || vid.file_name) + '</b>' +
         (vid.file_size ? ' <small>(' + U.bytes(vid.file_size) + ')</small>' : '') + '</span>' +
-        '<a class="link sm" href="' + u + '" download="' + U.esc(vid.file_name) + '">Baixar</a></div></div>';
+        '<a class="link sm" href="' + u + '" ' + (arquivoLocal
+          ? 'target="_blank" rel="noopener" title="Abra o vídeo em outra aba para salvar">Abrir vídeo'
+          : 'download="' + U.esc(vid.file_name) + '">Baixar') + '</a></div></div>';
     });
 
     // Cards de download de documentos
@@ -11829,18 +12070,16 @@ EDUC.SEED = (function () {
   }
 
   /* Lightbox para ampliar imagens da galeria */
-  function renderLightbox() {
-    if (!muralUI.lightbox) return '';
-    var lb = muralUI.lightbox;
+  function renderLightbox(lb) {
     var u = safeUrl(lb.url);
     if (!u) return '';
-    return '<div class="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar imagem" data-act="muralCloseZoom">' +
+    return '<dialog class="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar imagem" data-act="muralCloseZoom">' +
       '<div class="lb-box" data-act="muralStop">' +
       '<div class="lb-head"><span>' + U.esc(lb.title || lb.fileName) + '</span>' +
       '<div class="lb-actions"><a class="btn sm ghost" href="' + u + '" download="' + U.esc(lb.fileName || 'imagem.png') + '">' + U.icon('download', 'ic-xs') + 'Baixar</a>' +
-      '<button type="button" class="btn sm" data-act="muralCloseZoom" aria-label="Fechar">' + U.icon('x', 'ic-xs') + '</button></div></div>' +
+      '<button type="button" class="btn sm" autofocus data-act="muralCloseZoom" aria-label="Fechar">' + U.icon('x', 'ic-xs') + '</button></div></div>' +
       '<img src="' + u + '" alt="' + U.esc(lb.title || lb.fileName) + '">' +
-      '</div></div>';
+      '</div></dialog>';
   }
 
   /* Barra de filtros do feed */
@@ -11944,16 +12183,24 @@ EDUC.SEED = (function () {
           E.app.render({ keepScroll: true });
         },
         muralZoom: function (el) {
-          muralUI.lightbox = {
+          // Manter o feed, a rolagem e o botão de origem ao ampliar a foto.
+          var html = renderLightbox({
             url: el.getAttribute('data-url'),
             title: el.getAttribute('data-title'),
             fileName: el.getAttribute('data-file')
-          };
-          E.app.render({ keepScroll: true });
+          });
+          if (!html) return;
+          var stage = document.getElementById('stage');
+          stage.insertAdjacentHTML('beforeend', html);
+          var dialog = stage.lastElementChild;
+          dialog.addEventListener('close', function () {
+            dialog.remove();
+            if (el.isConnected) el.focus({ preventScroll: true });
+          }, { once: true });
+          dialog.showModal();
         },
-        muralCloseZoom: function () {
-          muralUI.lightbox = null;
-          E.app.render({ keepScroll: true });
+        muralCloseZoom: function (el) {
+          el.closest('dialog').close();
         },
         muralStop: function (el, ev) { if (ev) ev.stopPropagation(); }
       },
@@ -12000,7 +12247,6 @@ EDUC.SEED = (function () {
       } else {
         b += '<div class="post-feed">' + posts.map(renderPostCard).join('') + '</div>';
       }
-      b += renderLightbox();
 
       var alFoco = alunoId ? Q.aluno(alunoId) : null;
       return {
@@ -12041,7 +12287,6 @@ EDUC.SEED = (function () {
       } else {
         b += '<div class="post-feed">' + posts.map(renderPostCard).join('') + '</div>';
       }
-      b += renderLightbox();
 
       return {
         titulo: 'Mural',
@@ -12099,7 +12344,6 @@ EDUC.SEED = (function () {
         b += '<div class="post-feed">' + posts.map(renderPostCard).join('') + '</div>';
       }
       b += '</div></div>';
-      b += renderLightbox();
 
       return { titulo: 'Mural e postagens', body: b };
     },
@@ -12122,7 +12366,7 @@ EDUC.SEED = (function () {
       titulo: 'Professor',
       sub: 'Turma, notas e mural',
       icon: 'users',
-      placeholder: 'helena.duarte@horizontes.edu.br',
+      placeholder: 'helena',
       cta: 'Entrar como Professor',
       dica: 'Acesso ao diário de classe, presença, notas em lote, registros e mural da turma.'
     },
@@ -12131,7 +12375,7 @@ EDUC.SEED = (function () {
       titulo: 'Aluno',
       sub: 'Acesso para Responsáveis',
       icon: 'home',
-      placeholder: 'claudia.ferreira@familia.horizontes.edu.br',
+      placeholder: 'resp_claudia',
       cta: 'Entrar como Responsável',
       dica: 'Utilizado exclusivamente pelos responsáveis legais. Todas as interações registram quem acessou.'
     },
@@ -12140,7 +12384,7 @@ EDUC.SEED = (function () {
       titulo: 'Gestão',
       sub: 'Painel escolar e currículo',
       icon: 'chart',
-      placeholder: 'marta.azevedo@horizontes.edu.br',
+      placeholder: 'marta',
       cta: 'Entrar na Gestão',
       dica: 'Visão geral das turmas, média escolar, disciplinas opcionais, vínculos e auditoria LGPD.'
     }
@@ -12188,9 +12432,9 @@ EDUC.SEED = (function () {
     b += '<section class="login-card login-picker" aria-labelledby="lgPickTitle">';
     b += '<div class="lg-brand"><img class="lg-logo" src="' + (E.LOGO_URL || document.getElementById('marca').href) + '" alt="e-DUC"><span class="lg-school">Colégio Horizonte</span></div>';
 
-    b += '<div class="lg-step-badge">' + U.icon('shield', 'ic-xs') + '<span>Responsável autenticado · <code class="sig-id">' + U.esc(resp.id) + '</code></span></div>';
+    b += '<div class="lg-step-badge">' + U.icon('shield', 'ic-xs') + '<span>Acesso do responsável</span></div>';
     b += '<h1 id="lgPickTitle" class="lg-title">Olá, ' + U.esc(U.primeiro(resp.nome)) + '!</h1>';
-    b += '<p class="lg-sub">Encontramos <b>' + ses.alunosVinculados.length + ' alunos vinculados</b> à sua conta (<b>' + U.esc(resp.nome) + '</b>). Escolha qual perfil deseja abrir agora:</p>';
+    b += '<p class="lg-sub">Escolha qual dos <b>' + ses.alunosVinculados.length + ' alunos</b> vinculados à sua conta você quer acompanhar.</p>';
 
     if (ls.erro) {
       b += '<div class="banner sens lg-err">' + U.icon('alert') + '<span>' + U.esc(ls.erro) + '</span></div>';
@@ -12208,7 +12452,7 @@ EDUC.SEED = (function () {
     b += '</div>';
 
     b += '<div class="lg-audit-note">' + U.icon('shield', 'ic-xs') +
-      '<span>Você poderá alternar entre seus alunos a qualquer momento dentro da sessão, mantendo todas as ações auditadas em seu nome.</span></div>';
+      '<span>Você pode trocar de aluno dentro do portal. As ações ficam registradas em seu nome.</span></div>';
 
     b += '<button type="button" class="btn ghost block" data-act="lgCancelarEscolha">' + U.icon('logout', 'ic-xs') + 'Sair e voltar para o login</button>';
     b += '</section></div>';
@@ -12229,7 +12473,7 @@ EDUC.SEED = (function () {
       '</div>';
 
     b += '<div class="lg-head"><h1 id="lgTitle" class="lg-title">Acesse sua conta</h1>' +
-      '<p class="lg-sub">Selecione seu perfil para entrar no ambiente adequado.</p></div>';
+      '<p class="lg-sub">Escolha o perfil e use uma conta de demonstração abaixo.</p></div>';
 
     // Seletor visual de perfil (3 opções: Professor, Aluno [Responsáveis], Gestão)
     b += '<div class="lg-roles" role="tablist" aria-label="Selecionar perfil de acesso">';
@@ -12341,6 +12585,9 @@ EDUC.SEED = (function () {
         if (!r || r === ls.role) return;
         ls.role = r;
         ls.erro = '';
+        ls.senha = '';
+        ls.ident = '';
+        ls.verSenha = false;
         E.app.render({ keepScroll: true });
       },
       lgToggleSenha: function () {
@@ -12881,7 +13128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div id="gd-bar" class="gd">
       <button id="gd-menu" aria-label="Abrir índice" aria-controls="gd-index">${icon('menu')}</button>
       <div id="gd-crumb"></div>
-      <button id="gd-help" title="Mostrar ou ocultar instruções">${icon('hide')} <span>Instruções</span></button>
+      <button id="gd-help" aria-label="Instruções" title="Mostrar ou ocultar instruções">${icon('hide')} <span>Instruções</span></button>
       <button id="gd-who" title="Sair e escolher outra conta" aria-label="Trocar perfil"></button>
     </div>
     <section class="gd" id="gd-helpbox" aria-label="Instruções da tela"></section>
@@ -12899,7 +13146,10 @@ document.addEventListener('DOMContentLoaded', () => {
     body.classList.toggle('gd-open',open);
     for (const node of [$('#stage'),box,$('#gd-bar')]) node.inert=open;
     $('#gd-menu').setAttribute('aria-expanded', String(open));
-    if (open) $('#gd-close').focus();
+    if (open) {
+      $('#gd-close').focus();
+      list.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+    }
   }
   matchMedia('(max-width:1030px)').addEventListener('change',()=>drawer(false));
   function menu(scroll = true) {
@@ -13190,10 +13440,10 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#gd-repeat').onclick=()=>{$('#gd-end').close();jump(0);};
   let returnTo='';
   document.addEventListener('click',e=>{
-    const opener=e.target.closest('[data-act=riscoAbrirAcao],[data-act=riscoAbrirConfig],[data-act=muralZoom]');
+    const opener=e.target.closest('[data-act=riscoAbrirAcao],[data-act=riscoAbrirConfig]');
     if (opener) returnTo='[data-act="'+opener.dataset.act+'"]'+(opener.dataset.id?'[data-id="'+CSS.escape(opener.dataset.id)+'"]':'');
   },true);
-  const modalSelector='#stage [role=dialog]';
+  const modalSelector='#stage [role=dialog]:not(dialog)';
   let wasOpen=false;
   new MutationObserver(()=>{
     const dialog=$(modalSelector);
@@ -13217,7 +13467,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (e.key==='Escape') {
       if (body.classList.contains('gd-open')) $('#gd-close').click();
-      else $('.r-modal button[data-act=riscoFecharModal],.r-modal button[data-act=riscoFecharConfig],button[data-act=muralCloseZoom]')?.click();
+      else $('.r-modal button[data-act=riscoFecharModal],.r-modal button[data-act=riscoFecharConfig]')?.click();
     }
   });
   jump(0);

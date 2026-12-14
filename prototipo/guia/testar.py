@@ -166,6 +166,9 @@ def regressoes():
     clique('[data-scope=STUDENT_SPECIFIC]')
     expect(pagina.locator('.mural-sel').first).to_be_visible()
     pagina.wait_for_function("document.querySelector('video')?.readyState >= 1")
+    with pagina.expect_download() as video:
+        clique('.pv-foot a[download]')
+    assert video.value.path().read_bytes()==(Path(__file__).resolve().parents[1]/'media/oficina_fracoes_4b.mp4').read_bytes()
     tela('portal/chat')
     pagina.fill('textarea','Exemplo do chat')
     tela('portal/mural')

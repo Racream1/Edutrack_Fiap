@@ -10,7 +10,7 @@
       titulo: 'Professor',
       sub: 'Turma, notas e mural',
       icon: 'users',
-      placeholder: 'helena.duarte@horizontes.edu.br',
+      placeholder: 'helena',
       cta: 'Entrar como Professor',
       dica: 'Acesso ao diário de classe, presença, notas em lote, registros e mural da turma.'
     },
@@ -19,7 +19,7 @@
       titulo: 'Aluno',
       sub: 'Acesso para Responsáveis',
       icon: 'home',
-      placeholder: 'claudia.ferreira@familia.horizontes.edu.br',
+      placeholder: 'resp_claudia',
       cta: 'Entrar como Responsável',
       dica: 'Utilizado exclusivamente pelos responsáveis legais. Todas as interações registram quem acessou.'
     },
@@ -28,7 +28,7 @@
       titulo: 'Gestão',
       sub: 'Painel escolar e currículo',
       icon: 'chart',
-      placeholder: 'marta.azevedo@horizontes.edu.br',
+      placeholder: 'marta',
       cta: 'Entrar na Gestão',
       dica: 'Visão geral das turmas, média escolar, disciplinas opcionais, vínculos e auditoria LGPD.'
     }
@@ -76,9 +76,9 @@
     b += '<section class="login-card login-picker" aria-labelledby="lgPickTitle">';
     b += '<div class="lg-brand"><img class="lg-logo" src="' + (E.LOGO_URL || document.getElementById('marca').href) + '" alt="e-DUC"><span class="lg-school">Colégio Horizonte</span></div>';
 
-    b += '<div class="lg-step-badge">' + U.icon('shield', 'ic-xs') + '<span>Responsável autenticado · <code class="sig-id">' + U.esc(resp.id) + '</code></span></div>';
+    b += '<div class="lg-step-badge">' + U.icon('shield', 'ic-xs') + '<span>Acesso do responsável</span></div>';
     b += '<h1 id="lgPickTitle" class="lg-title">Olá, ' + U.esc(U.primeiro(resp.nome)) + '!</h1>';
-    b += '<p class="lg-sub">Encontramos <b>' + ses.alunosVinculados.length + ' alunos vinculados</b> à sua conta (<b>' + U.esc(resp.nome) + '</b>). Escolha qual perfil deseja abrir agora:</p>';
+    b += '<p class="lg-sub">Escolha qual dos <b>' + ses.alunosVinculados.length + ' alunos</b> vinculados à sua conta você quer acompanhar.</p>';
 
     if (ls.erro) {
       b += '<div class="banner sens lg-err">' + U.icon('alert') + '<span>' + U.esc(ls.erro) + '</span></div>';
@@ -96,7 +96,7 @@
     b += '</div>';
 
     b += '<div class="lg-audit-note">' + U.icon('shield', 'ic-xs') +
-      '<span>Você poderá alternar entre seus alunos a qualquer momento dentro da sessão, mantendo todas as ações auditadas em seu nome.</span></div>';
+      '<span>Você pode trocar de aluno dentro do portal. As ações ficam registradas em seu nome.</span></div>';
 
     b += '<button type="button" class="btn ghost block" data-act="lgCancelarEscolha">' + U.icon('logout', 'ic-xs') + 'Sair e voltar para o login</button>';
     b += '</section></div>';
@@ -117,7 +117,7 @@
       '</div>';
 
     b += '<div class="lg-head"><h1 id="lgTitle" class="lg-title">Acesse sua conta</h1>' +
-      '<p class="lg-sub">Selecione seu perfil para entrar no ambiente adequado.</p></div>';
+      '<p class="lg-sub">Escolha o perfil e use uma conta de demonstração abaixo.</p></div>';
 
     // Seletor visual de perfil (3 opções: Professor, Aluno [Responsáveis], Gestão)
     b += '<div class="lg-roles" role="tablist" aria-label="Selecionar perfil de acesso">';
@@ -229,6 +229,9 @@
         if (!r || r === ls.role) return;
         ls.role = r;
         ls.erro = '';
+        ls.senha = '';
+        ls.ident = '';
+        ls.verSenha = false;
         E.app.render({ keepScroll: true });
       },
       lgToggleSenha: function () {

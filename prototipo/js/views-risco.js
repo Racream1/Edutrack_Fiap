@@ -17,6 +17,32 @@
   }
 
   var rUI = novoUI();
+  // O guia controla seus próprios diálogos. Na página simples, manter o foco no painel aberto.
+  document.addEventListener('keydown', function (ev) {
+    if (document.getElementById('gd-index') || !['Tab', 'Escape'].includes(ev.key)) return;
+    var dialog = document.querySelector('.gestao [role="dialog"]');
+    if (!dialog) return;
+    if (ev.key === 'Escape') {
+      var fechar = dialog.querySelector('button[data-act=riscoFecharConfig],button[data-act=riscoFecharModal],button[data-act=muralCloseZoom]');
+      if (fechar) { ev.preventDefault(); fechar.click(); }
+      return;
+    }
+    var campos = Array.from(dialog.querySelectorAll('button,input,textarea,select,a[href]')).filter(function (el) {
+      return !el.disabled && el.getClientRects().length;
+    });
+    if (!campos.length) return;
+    var primeiro = campos[0], ultimo = campos[campos.length - 1];
+    if (!dialog.contains(document.activeElement) || document.activeElement === (ev.shiftKey ? primeiro : ultimo)) {
+      ev.preventDefault();
+      (ev.shiftKey ? ultimo : primeiro).focus();
+    }
+  });
+
+  function renderDialogo(retorno) {
+    E.app.render({ keepScroll: true });
+    var alvo = document.querySelector(retorno || '.gestao .r-modal .rm-head button');
+    if (alvo) alvo.focus({ preventScroll: true });
+  }
   E.riscoUI = {
     limpar: function () { rUI = novoUI(); },
     abrirAcao: function (alunoId) {
@@ -72,10 +98,10 @@
     h += '<label class="lbl" for="rmAtendido">Quem atendeu / contato da família</label>' +
       '<input id="rmAtendido" type="text" class="inp" maxlength="100" value="' + U.esc(m.atendido_por) + '" data-in="riscoAcaoAtendido" placeholder="Ex.: Débora Pires (Mãe)">';
 
-    h += '<label class="lbl" for="rmObs">Observação e encaminhamento <span class="req">*obrigatório</span></label>' +
-      '<textarea id="rmObs" class="inp-ta" rows="3" maxlength="500" data-in="riscoAcaoObs" placeholder="Registre o retorno da família, justificativa, combinação de retorno ou data de reunião...">' + U.esc(m.observacao) + '</textarea>';
+    h += '<label class="lbl" for="rmObs">Observação e encaminhamento <span class="req">(obrigatório)</span></label>' +
+      '<textarea id="rmObs" required aria-describedby="rmAviso" class="inp-ta" rows="3" maxlength="500" data-in="riscoAcaoObs" placeholder="Registre o retorno da família, justificativa, combinação de retorno ou data de reunião...">' + U.esc(m.observacao) + '</textarea>';
 
-    h += '<label class="rm-check"><input type="checkbox" data-chg="riscoAcaoSil"' + (m.silenciar ? ' checked' : '') + '>' +
+    h += '<div id="rmAviso" role="alert"></div><label class="rm-check"><input type="checkbox" data-chg="riscoAcaoSil"' + (m.silenciar ? ' checked' : '') + '>' +
       '<span><b>Marcar como Acompanhado / Silenciar Alerta por ' + cfg.diasSilenciamentoPadrao + ' dias</b><small>Remove temporariamente o alerta da fila crítica enquanto a família resolve a pendência (histórico mantido em auditoria).</small></span></label>';
 
     h += '<div class="rm-foot">' +
@@ -92,14 +118,14 @@
 
     var h = '<div class="r-modal-bg" role="dialog" aria-modal="true" aria-label="Configurar gatilhos de risco" data-act="riscoFecharConfig">';
     h += '<div class="r-modal rm-cfg" data-act="riscoStop">';
-    h += '<div class="rm-head"><div><div class="kicker">Parametrização Determinística · LDB</div><h3>' + U.icon('settings') + 'Configurar Gatilhos de Alerta</h3></div>' +
+    h += '<div class="rm-head"><div><div class="kicker">Regras de acompanhamento</div><h3>' + U.icon('settings') + 'Configurar Gatilhos de Alerta</h3></div>' +
       '<button type="button" class="btn sm ghost" data-act="riscoFecharConfig" aria-label="Fechar">' + U.icon('x', 'ic-xs') + '</button></div>';
 
-    h += '<p class="muted sm" style="margin:0 0 12px">Ajuste os limites objetivos utilizados para classificar alunos em <b>Risco Crítico</b> e <b>Em Atenção</b>. As alterações recalculam o painel imediatamente.</p>';
+    h += '<p class="muted sm" style="margin:0 0 12px">Ajuste os limites objetivos utilizados para classificar alunos em <b>Risco Crítico</b> e <b>Em Atenção</b>. O painel será recalculado ao salvar.</p>';
 
     h += '<div class="rm-cfg-sec crit"><h4>' + U.icon('alert', 'ic-xs') + 'Gatilhos de Nível Crítico (Vermelho)</h4><div class="rm-grid3">';
     h += '<div><label class="lbl" for="rcFaltasSegCrit">Faltas seguidas (F)</label><input id="rcFaltasSegCrit" type="number" min="2" max="10" class="inp" value="' + c.faltasSeguidasCritico + '" data-in="riscoCfg" data-k="faltasSeguidasCritico"><small class="muted">Padrão: 3 seguidas</small></div>';
-    h += '<div><label class="lbl" for="rcFreqMin">Frequência mínima (%)</label><input id="rcFreqMin" type="number" min="50" max="90" class="inp" value="' + c.freqMinimaCritico + '" data-in="riscoCfg" data-k="freqMinimaCritico"><small class="muted">Padrão LDB: 75%</small></div>';
+    h += '<div><label class="lbl" for="rcFreqMin">Frequência mínima (%)</label><input id="rcFreqMin" type="number" min="50" max="90" class="inp" value="' + c.freqMinimaCritico + '" data-in="riscoCfg" data-k="freqMinimaCritico"><small class="muted">Padrão do exemplo: 75%</small></div>';
     h += '<div><label class="lbl" for="rcFaltas30">Faltas em 30 dias</label><input id="rcFaltas30" type="number" min="2" max="20" class="inp" value="' + c.faltas30DiasCritico + '" data-in="riscoCfg" data-k="faltas30DiasCritico"><small class="muted">Padrão: 5 faltas</small></div>';
     h += '</div></div>';
 
@@ -115,7 +141,7 @@
     h += '</div></div>';
 
     h += '<div class="rm-foot">' +
-      '<button type="button" class="btn ghost" data-act="riscoResetConfig">' + U.icon('reset', 'ic-xs') + 'Restaurar padrão</button>' +
+      '<div id="rcAviso" role="status"></div><button type="button" class="btn ghost" data-act="riscoResetConfig">' + U.icon('reset', 'ic-xs') + 'Restaurar padrão</button>' +
       '<div class="rm-foot-r"><button type="button" class="btn ghost" data-act="riscoFecharConfig">Cancelar</button>' +
       '<button type="button" class="btn primary" data-act="riscoSalvarConfig">' + U.icon('check') + 'Salvar parâmetros</button></div>' +
       '</div>';
@@ -244,7 +270,7 @@
 
       var b = E.gestaoHead(
         'Atenção & Risco de Evasão',
-        'Monitoramento determinístico de faltas, frequência mínima LDB (' + cfg.freqMinimaCritico + '%) e queda de engajamento · prevenção precoce',
+        'Triagem por faltas, frequência e participação. Verifique o contexto com a equipe pedagógica.',
         'risco'
       );
 
@@ -260,7 +286,7 @@
         '<button type="button" class="kpi-card rk-btn rk-crit' + (rUI.filtroNivel === 'CRITICO' ? ' on' : '') + '" data-act="riscoFiltro" data-v="CRITICO" aria-pressed="' + (rUI.filtroNivel === 'CRITICO') + '">' +
         '<div class="kc-lbl">' + U.icon('alert', 'ic-xs') + 'Risco Crítico</div>' +
         '<div class="kc-val">' + nCrit + '</div>' +
-        '<div class="kc-sub">Alto risco de evasão · ação imediata</div>' +
+        '<div class="kc-sub">Prioridade para acompanhamento</div>' +
         '</button>' +
         '<button type="button" class="kpi-card rk-btn rk-att' + (rUI.filtroNivel === 'ATENCAO' ? ' on' : '') + '" data-act="riscoFiltro" data-v="ATENCAO" aria-pressed="' + (rUI.filtroNivel === 'ATENCAO') + '">' +
         '<div class="kc-lbl">' + U.icon('bell', 'ic-xs') + 'Em Atenção</div>' +
@@ -319,11 +345,12 @@
       },
       riscoAbrirAcao: function (el) {
         E.riscoUI.abrirAcao(el.getAttribute('data-id'));
-        E.app.render({ keepScroll: true });
+        renderDialogo();
       },
       riscoFecharModal: function () {
+        var id = rUI.modalAcao.alunoId;
         rUI.modalAcao = null;
-        E.app.render({ keepScroll: true });
+        renderDialogo('[data-act=riscoAbrirAcao][data-id="' + CSS.escape(id) + '"]');
       },
       riscoPickResp: function (el) {
         if (!rUI.modalAcao) return;
@@ -336,10 +363,13 @@
       riscoSalvarAcao: function () {
         if (!rUI.modalAcao) return;
         var res = E.risco.registrarAcao(rUI.modalAcao.alunoId, rUI.modalAcao);
-        if (!res.ok) { E.app.toast(U.icon('alert') + ' ' + res.erro); return; }
-        rUI.modalAcao = null;
+        if (!res.ok) {
+          document.getElementById('rmAviso').textContent = res.erro;
+          document.getElementById('rmObs').focus();
+          return;
+        }
+        V.riscoGestao.on.riscoFecharModal();
         E.app.toast(U.icon('check') + ' Tratativa registrada e auditada com sucesso.');
-        E.app.render({ keepScroll: true });
       },
       riscoSilenciar: function (el) {
         var id = el.getAttribute('data-id');
@@ -363,24 +393,29 @@
       riscoAbrirConfig: function () {
         rUI.cfgDraft = E.risco.getConfig();
         rUI.modalConfig = true;
-        E.app.render({ keepScroll: true });
+        renderDialogo();
       },
       riscoFecharConfig: function () {
         rUI.modalConfig = false;
         rUI.cfgDraft = null;
-        E.app.render({ keepScroll: true });
+        renderDialogo('[data-act=riscoAbrirConfig]');
       },
       riscoSalvarConfig: function () {
+        var campos = document.querySelectorAll('.rm-cfg input');
+        for (var i = 0; i < campos.length; i++) {
+          campos[i].required = true;
+          if (!campos[i].reportValidity()) return;
+        }
         var res = E.risco.salvarConfig(rUI.cfgDraft || E.risco.getConfig());
-        rUI.modalConfig = false;
-        rUI.cfgDraft = null;
+        V.riscoGestao.on.riscoFecharConfig();
         E.app.toast(U.icon('check') + ' Gatilhos de risco atualizados (mínimo ' + res.config.freqMinimaCritico + '%).');
-        E.app.render({ keepScroll: true });
       },
       riscoResetConfig: function () {
         rUI.cfgDraft = Object.assign({}, E.risco.DEFAULT_CONFIG);
-        E.app.toast(U.icon('reset') + ' Salve para aplicar os valores padrão.');
-        E.app.render({ keepScroll: true });
+        document.querySelectorAll('.rm-cfg input').forEach(function (campo) {
+          campo.value = rUI.cfgDraft[campo.dataset.k];
+        });
+        document.getElementById('rcAviso').textContent = 'Salve para aplicar os valores padrão.';
       },
       riscoStop: function (el, ev) { if (ev) ev.stopPropagation(); }
     },
@@ -394,7 +429,10 @@
         input.setSelectionRange(pos, pos);
       },
       riscoAcaoAtendido: function (el) { if (rUI.modalAcao) rUI.modalAcao.atendido_por = el.value; },
-      riscoAcaoObs: function (el) { if (rUI.modalAcao) rUI.modalAcao.observacao = el.value; },
+      riscoAcaoObs: function (el) {
+        if (rUI.modalAcao) rUI.modalAcao.observacao = el.value;
+        document.getElementById('rmAviso').textContent = '';
+      },
       riscoCfg: function (el) {
         if (!rUI.cfgDraft) rUI.cfgDraft = E.risco.getConfig();
         var k = el.getAttribute('data-k');

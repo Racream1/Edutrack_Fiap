@@ -75,7 +75,7 @@
       b += '</div>';
 
       b += '<div class="g-grid-main">';
-      b += '<section class="card"><div class="card-h"><h3>Por turma</h3><span class="muted sm">clique para ver a turma</span></div><div class="tbl-wrap"><table class="tbl hover"><thead><tr><th>Turma</th><th>Professora</th><th class="num">Registros<br>na semana</th><th>Alunos com registro</th><th class="num">Sinais de<br>atenção</th><th>Fechamento</th><th class="num">Dossiês<br>2027</th></tr></thead><tbody>';
+      b += '<section class="card"><div class="card-h"><h3>Por turma</h3><span class="muted sm">clique para ver a turma</span></div><div class="tbl-wrap"><table class="tbl hover g-classes"><thead><tr><th>Turma</th><th>Professora</th><th class="num">Registros<br>na semana</th><th>Alunos com registro</th><th class="num">Sinais de<br>atenção</th><th>Fechamento</th><th class="num">Dossiês<br>2027</th></tr></thead><tbody>';
       ts.forEach(function (t) {
         var pc = t.comRegistro / t.alunos;
         b += '<tr data-act="go" data-href="#/gestao/turma/' + t.id + '" tabindex="0" role="link" class="' + (!t.regSemana ? 'row-warn' : '') + '">' +
@@ -119,7 +119,7 @@
         b += '<section class="card"><p>' + U.icon('alert', 'ic-xs') + ' Último registro da turma: <b>' + U.dataBR(t.ultimo) + '</b>.</p><p class="muted">Neste protótipo, a lista de alunos com linha do tempo está disponível apenas para o <a href="#/gestao/turma/4B">4º ano B</a> e o <a href="#/gestao/turma/4A">4º ano A</a>. As demais turmas aparecem só com os números consolidados.</p></section>';
         return { titulo: t.nome, body: b };
       }
-      b += '<section class="card"><div class="card-h"><h3>Alunos</h3><span class="muted sm">clique para abrir a linha do tempo (visão gestão)</span></div><div class="tbl-wrap"><table class="tbl hover"><thead><tr><th>Aluno</th><th class="num">Registros<br>2026</th><th>Último registro</th><th>Sinais de atenção</th><th>Saúde</th>' + (detalhada ? '<th>Frequência</th><th>Fechamento</th><th>Dossiê</th>' : '') + '</tr></thead><tbody>';
+      b += '<section class="card"><div class="card-h"><h3>Alunos</h3><span class="muted sm">clique para abrir a linha do tempo (visão gestão)</span></div><div class="tbl-wrap"><table class="tbl hover g-roster"><thead><tr><th>Aluno</th><th class="num">Registros<br>2026</th><th>Último registro</th><th>Sinais de atenção</th><th>Saúde</th>' + (detalhada ? '<th>Frequência</th><th>Fechamento</th><th>Dossiê</th>' : '') + '</tr></thead><tbody>';
       Q.alunosTurma(id).forEach(function (a) {
         var regs = Q.regsAluno(a.id), r26 = regs.filter(function (r) { return r.data >= '2026'; });
         var s = Q.sinais(a.id);
@@ -177,7 +177,7 @@
         '<a href="#/gestao/aluno/' + a.id + '/fechamento" class="' + (aba === 'fechamento' ? 'on' : '') + '"' + (aba === 'fechamento' ? ' aria-current="page"' : '') + '>' + U.icon('clip', 'ic-xs') + 'Fechamento por bimestre<i class="st-dot st-' + fStatus + '" title="4º Bimestre: ' + U.esc(fStatus) + '"></i></a>' +
         '</nav>';
 
-      if (aba !== 'notas') b += '<div class="banner sens">' + U.icon('lock') + '<span><b>Este aluno tem ' + U.plural(nSens, 'dado sensível', 'dados sensíveis') + ' de saúde.</b> ' + (masc ? 'Observações, mensagens e dossiê restritos. A abertura fica registrada.' : 'Acesso registrado nesta sessão.') + '</span>' + (masc ? '<button type="button" class="btn sm" data-act="revelar">' + U.icon('eye') + 'Exibir conteúdo restrito</button>' : '<a class="link sm" href="#/gestao/lgpd">Ver registro de acessos</a>') + '</div>';
+      if (aba !== 'notas') b += '<div class="banner sens">' + U.icon('lock') + '<span><b>Este aluno tem ' + U.plural(nSens, 'registro de saúde', 'registros de saúde') + '.</b> ' + (masc ? 'Observações, mensagens e dossiê restritos. A abertura fica registrada.' : 'Acesso registrado nesta sessão.') + '</span>' + (masc ? '<button type="button" class="btn sm" data-act="revelar">' + U.icon('eye') + 'Exibir conteúdo restrito</button>' : '<a class="link sm" href="#/gestao/lgpd">Ver registro de acessos</a>') + '</div>';
       var profs = {}; regs.forEach(function (r) { if (r.autora !== 'carla') profs[r.autora] = 1; });
       var s = Q.sinais(id);
       b += '<div class="g-aluno"><div class="ga-side">';
@@ -203,7 +203,7 @@
       b += ui.atencoesCard(a, { mascarar: masc });
       var respsAl = Q.responsaveisDoAluno(a.id);
       if (respsAl.length) {
-        b += '<section class="card"><div class="card-h"><h3>' + U.icon('users') + 'Responsáveis vinculados</h3><span class="muted sm">N:N · ' + respsAl.length + '</span></div>' +
+        b += '<section class="card"><div class="card-h"><h3>' + U.icon('users') + 'Responsáveis vinculados</h3><span class="muted sm">Vínculos · ' + respsAl.length + '</span></div>' +
           '<ul class="resp-audit-list">' + respsAl.map(function (x) {
             return '<li><b>' + U.esc(x.responsavel.nome) + '</b> <span class="mini-chip">' + U.esc(x.vinculo.parentesco) + '</span>' +
               '<small><code class="sig-id">' + U.esc(x.responsavel.id) + '</code> · ' + U.esc(x.responsavel.email) + '</small></li>';
@@ -274,8 +274,8 @@
         ['Registros pedagógicos (aprendizagem, comportamento, socioemocional)', P('ver e registrar · própria turma', 'y'), P('leitura · na passagem'), P('leitura'), P('leitura'), N],
         ['Saúde e atenção ' + '<span class="sens">' + U.icon('lock', 'ic-xs') + 'sensível</span>', P('ver e registrar · própria turma', 'y'), P('leitura · na passagem'), P('oculto; mostrar fica registrado', 'w'), P('oculto; mostrar fica registrado', 'w'), P('informa e atualiza', 'p')],
         ['Família (contatos e combinados)', P('ver e registrar', 'y'), P('leitura'), P('leitura'), P('leitura'), N],
-        ['Devolutiva do período', P('escreve e envia', 'y'), N, P('leitura'), P('leitura'), P('recebe', 'p')],
-        ['Dossiê de passagem', P('prepara', 'y'), P('leitura', 'y'), P('leitura'), P('leitura'), N],
+        ['Devolutiva do período', P('escreve e envia', 'y'), N, P('edita e publica'), P('edita e publica'), P('recebe', 'p')],
+        ['Dossiê de passagem', P('prepara', 'y'), P('leitura', 'y'), P('revisa e consolida'), P('revisa e consolida'), N],
         ['Painel agregado da escola', N, N, Y, Y, N]
       ];
       b += '<section class="card"><div class="card-h"><h3>Quem vê o quê, por perfil</h3></div><div class="tbl-wrap"><table class="tbl perm-tbl"><thead><tr><th>Dado</th><th>Professora regente</th><th>Professora que recebe a turma</th><th>Coordenação</th><th>Direção</th><th>Família</th></tr></thead><tbody>' +
@@ -284,9 +284,9 @@
       b += '<div class="g-grid2">';
       b += '<section class="card"><div class="card-h"><h3>Base legal e consentimento</h3></div>' +
         '<ul class="blist"><li><b>Dados de crianças</b> são tratados no melhor interesse da criança, com consentimento específico de pelo menos um dos responsáveis, colhido na matrícula (LGPD, art. 14).</li>' +
-        '<li><b>Dados de saúde</b> são dados pessoais sensíveis (LGPD, art. 11): usados só para proteger a criança na escola; nunca entram automaticamente em devolutivas nem em relatórios.</li>' +
+        '<li><b>Dados de saúde</b> são dados pessoais sensíveis (LGPD, art. 11): na demonstração, a via escolar do dossiê pode incluir cuidados. Revise a via familiar e o destinatário antes de compartilhar.</li>' +
         '<li><b>Finalidade única:</b> acompanhamento pedagógico. Sem publicidade e sem compartilhamento com terceiros.</li></ul>' +
-        '<div class="consent"><div class="row-between"><b>Termos de consentimento renovados para 2027</b><span>258 de 266</span></div>' + E.charts.barra(258 / 266, 'teal') +
+        '<div class="consent"><div class="row-between"><b>Termos para 2027 · exemplo do 4º B</b></div>' + E.charts.barra(23 / 24, 'teal') +
         '<div class="row-between sm"><span>4º ano B</span><span>23 de 24 · 1 pendente (lembrete enviado em 28/11)</span></div></div>' +
         '<p class="muted sm">Textos jurídicos ilustrativos do protótipo; a política definitiva será validada com assessoria jurídica.</p></section>';
       b += '<section class="card"><div class="card-h"><h3>Princípios no desenho do produto</h3></div><ul class="plist">' +
@@ -296,7 +296,7 @@
         '<li>' + U.icon('users') + '<span><b>Acesso por perfil e por turma</b> — cada pessoa vê só o que precisa para o seu papel.</span></li>' +
         '<li>' + U.icon('file') + '<span><b>Direitos do titular</b> — exportação do histórico para os responsáveis e exclusão quando o aluno deixa a escola (prazo de retenção a definir).</span></li></ul></section>';
       b += '</div>';
-      b += '<section class="card"><div class="card-h"><h3>Registro de acessos recentes</h3><span class="muted sm">inclui as ações desta demonstração (professora, gestão e responsáveis)</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Quando</th><th>Quem</th><th>Perfil</th><th>Ação</th><th>Aluno / turma</th></tr></thead><tbody>' +
+      b += '<section class="card"><div class="card-h"><h3>Registro de acessos recentes</h3><span class="muted sm">inclui as ações desta demonstração (professora, gestão e responsáveis)</span></div><div class="tbl-wrap"><table class="tbl g-access"><thead><tr><th>Quando</th><th>Quem</th><th>Perfil</th><th>Ação</th><th>Aluno / turma</th></tr></thead><tbody>' +
         st().acessos.slice(0, 20).map(function (x) {
           var quemHtml = U.esc(x.quem) + (x.responsavel_id ? ' <code class="sig-id">' + U.esc(x.responsavel_id) + '</code>' : '');
           return '<tr class="' + (x.novo ? 'row-new' : '') + (x.negado ? ' row-warn' : '') + '"><td>' + U.dataCurta(x.quando) + ' ' + x.quando.slice(11, 16) + '</td><td>' + quemHtml + '</td><td>' + U.esc(x.perfil) + '</td><td>' + (x.sensivel ? '<span class="sens">' + U.icon('lock', 'ic-xs') + '</span> ' : '') + U.esc(x.acao) + '</td><td>' + U.esc(x.alvo) + '</td></tr>';

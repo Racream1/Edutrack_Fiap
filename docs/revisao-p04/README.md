@@ -1,6 +1,6 @@
 # e-DUC · Plano de Marcelo para o protótipo do P04
 
-**[Resultado dos testes de 14/12](07-validacao.md)** · [Changelog](../../CHANGELOG.md)
+**[Revisão por perfil e testes de 14/12](07-validacao.md)** · [Changelog](../../CHANGELOG.md)
 
 ## Guia interativo e revisão das telas
 

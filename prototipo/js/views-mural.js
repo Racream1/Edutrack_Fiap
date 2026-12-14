@@ -17,7 +17,6 @@
         responsavel: { scope: 'todos', media: 'todos' }
       },
       ultimoParamProf: null,
-      lightbox: null,
       seqTmp: 1
     };
   }
@@ -284,11 +283,15 @@
         h += '<div class="post-doc"><span class="doc-ext vid">VID</span><div class="doc-info"><b>' + U.esc(vid.file_name) + '</b><small>Vídeo temporário da sessão anterior — envie novamente para reproduzir.</small></div></div>';
         return;
       }
+      // O navegador pode ignorar download entre arquivos locais. Preserve o mural nessa situação.
+      var arquivoLocal = location.protocol === 'file:' && u.indexOf('media/') === 0;
       h += '<div class="post-video">' +
         '<video controls playsinline preload="metadata" src="' + u + '"></video>' +
         '<div class="pv-foot"><span>' + U.icon('video', 'ic-xs') + '<b>' + U.esc(vid.caption || vid.file_name) + '</b>' +
         (vid.file_size ? ' <small>(' + U.bytes(vid.file_size) + ')</small>' : '') + '</span>' +
-        '<a class="link sm" href="' + u + '" download="' + U.esc(vid.file_name) + '">Baixar</a></div></div>';
+        '<a class="link sm" href="' + u + '" ' + (arquivoLocal
+          ? 'target="_blank" rel="noopener" title="Abra o vídeo em outra aba para salvar">Abrir vídeo'
+          : 'download="' + U.esc(vid.file_name) + '">Baixar') + '</a></div></div>';
     });
 
     // Cards de download de documentos
@@ -308,18 +311,16 @@
   }
 
   /* Lightbox para ampliar imagens da galeria */
-  function renderLightbox() {
-    if (!muralUI.lightbox) return '';
-    var lb = muralUI.lightbox;
+  function renderLightbox(lb) {
     var u = safeUrl(lb.url);
     if (!u) return '';
-    return '<div class="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar imagem" data-act="muralCloseZoom">' +
+    return '<dialog class="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar imagem" data-act="muralCloseZoom">' +
       '<div class="lb-box" data-act="muralStop">' +
       '<div class="lb-head"><span>' + U.esc(lb.title || lb.fileName) + '</span>' +
       '<div class="lb-actions"><a class="btn sm ghost" href="' + u + '" download="' + U.esc(lb.fileName || 'imagem.png') + '">' + U.icon('download', 'ic-xs') + 'Baixar</a>' +
-      '<button type="button" class="btn sm" data-act="muralCloseZoom" aria-label="Fechar">' + U.icon('x', 'ic-xs') + '</button></div></div>' +
+      '<button type="button" class="btn sm" autofocus data-act="muralCloseZoom" aria-label="Fechar">' + U.icon('x', 'ic-xs') + '</button></div></div>' +
       '<img src="' + u + '" alt="' + U.esc(lb.title || lb.fileName) + '">' +
-      '</div></div>';
+      '</div></dialog>';
   }
 
   /* Barra de filtros do feed */
@@ -423,16 +424,24 @@
           E.app.render({ keepScroll: true });
         },
         muralZoom: function (el) {
-          muralUI.lightbox = {
+          // Manter o feed, a rolagem e o botão de origem ao ampliar a foto.
+          var html = renderLightbox({
             url: el.getAttribute('data-url'),
             title: el.getAttribute('data-title'),
             fileName: el.getAttribute('data-file')
-          };
-          E.app.render({ keepScroll: true });
+          });
+          if (!html) return;
+          var stage = document.getElementById('stage');
+          stage.insertAdjacentHTML('beforeend', html);
+          var dialog = stage.lastElementChild;
+          dialog.addEventListener('close', function () {
+            dialog.remove();
+            if (el.isConnected) el.focus({ preventScroll: true });
+          }, { once: true });
+          dialog.showModal();
         },
-        muralCloseZoom: function () {
-          muralUI.lightbox = null;
-          E.app.render({ keepScroll: true });
+        muralCloseZoom: function (el) {
+          el.closest('dialog').close();
         },
         muralStop: function (el, ev) { if (ev) ev.stopPropagation(); }
       },
@@ -479,7 +488,6 @@
       } else {
         b += '<div class="post-feed">' + posts.map(renderPostCard).join('') + '</div>';
       }
-      b += renderLightbox();
 
       var alFoco = alunoId ? Q.aluno(alunoId) : null;
       return {
@@ -520,7 +528,6 @@
       } else {
         b += '<div class="post-feed">' + posts.map(renderPostCard).join('') + '</div>';
       }
-      b += renderLightbox();
 
       return {
         titulo: 'Mural',
@@ -578,7 +585,6 @@
         b += '<div class="post-feed">' + posts.map(renderPostCard).join('') + '</div>';
       }
       b += '</div></div>';
-      b += renderLightbox();
 
       return { titulo: 'Mural e postagens', body: b };
     },
