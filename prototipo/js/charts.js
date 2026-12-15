@@ -6,6 +6,8 @@
   E.SERIE_COR = SERIE_COR;
 
   var C = E.charts = {};
+  /* Em telas estreitas o desenho usa uma área menor, para o texto não encolher junto com o gráfico. */
+  function compacto() { return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 760px)').matches; }
 
   /* Faixa de evolução do aluno: linhas = dimensões, colunas = bimestres */
   C.evolucaoAluno = function (aluno, regs) {
@@ -45,18 +47,20 @@
   /* Linhas: % de registros positivos por dimensão (gestão) */
   C.linhas = function (dados, opt) {
     opt = opt || {};
-    var W = 580, H = 250, m = { t: 16, r: 140, b: 30, l: 40 };
+    var cp = compacto();
+    var W = cp ? 360 : 580, H = cp ? 230 : 250, m = cp ? { t: 14, r: 84, b: 30, l: 40 } : { t: 16, r: 140, b: 30, l: 40 };
     var iw = W - m.l - m.r, ih = H - m.t - m.b;
     var ymin = 40, ymax = 80;
     var n = dados.rotulos.length;
     function x(i) { return m.l + (n === 1 ? iw / 2 : i * iw / (n - 1)); }
     function y(v) { return m.t + ih - (v - ymin) / (ymax - ymin) * ih; }
-    var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + U.esc(opt.aria || 'Gráfico de linhas') + '">';
+    var s = '<svg class="chart' + (cp ? ' compact' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + U.esc(opt.aria || 'Gráfico de linhas') + '">';
     [40, 50, 60, 70, 80].forEach(function (v) {
       s += '<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + y(v) + '" y2="' + y(v) + '" class="grid"/>';
       s += '<text x="' + (m.l - 8) + '" y="' + (y(v) + 4) + '" class="axis" text-anchor="end">' + v + '%</text>';
     });
     dados.rotulos.forEach(function (r, i) {
+      if (cp && (n - 1 - i) % 2) return;
       s += '<text x="' + x(i) + '" y="' + (H - 8) + '" class="axis" text-anchor="middle">' + r + '</text>';
     });
     // rótulos diretos sem colisão
@@ -73,7 +77,7 @@
     });
     fins.forEach(function (f) {
       var last = f.se.valores[n - 1];
-      s += '<text x="' + (x(n - 1) + 10) + '" y="' + (f.y + 4) + '" class="dlabel"><tspan class="dl-val">' + last + '%</tspan> ' + f.se.nome + '</text>';
+      s += '<text x="' + (x(n - 1) + 10) + '" y="' + (f.y + 4) + '" class="dlabel"><tspan class="dl-val">' + last + '%</tspan> ' + (cp ? f.se.nome.slice(0, 4) + '.' : f.se.nome) + '</text>';
     });
     s += '</svg>';
     var leg = '<div class="legend">' + dados.series.map(function (se) {
@@ -85,13 +89,14 @@
   /* Barras: registros por semana (gestão) */
   C.barras = function (serie, opt) {
     opt = opt || {};
-    var W = 560, H = 230, m = { t: 22, r: 12, b: 30, l: 40 };
+    var cp = compacto();
+    var W = cp ? 360 : 560, H = cp ? 210 : 230, m = { t: 22, r: 12, b: 30, l: cp ? 34 : 40 };
     var iw = W - m.l - m.r, ih = H - m.t - m.b;
     var max = Math.max.apply(null, serie.map(function (d) { return d.regs; }));
     var top = Math.ceil(max / 100) * 100;
     var bw = iw / serie.length;
     function y(v) { return m.t + ih - v / top * ih; }
-    var s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + U.esc(opt.aria || 'Gráfico de barras') + '">';
+    var s = '<svg class="chart' + (cp ? ' compact' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + U.esc(opt.aria || 'Gráfico de barras') + '">';
     for (var v = 0; v <= top; v += top / 3) {
       s += '<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + y(v) + '" y2="' + y(v) + '" class="grid"/>';
       s += '<text x="' + (m.l - 8) + '" y="' + (y(v) + 4) + '" class="axis" text-anchor="end">' + Math.round(v) + '</text>';
@@ -103,7 +108,7 @@
       var path = 'M' + x0 + ' ' + (m.t + ih) + 'V' + (y0 + r) + 'Q' + x0 + ' ' + y0 + ' ' + (x0 + r) + ' ' + y0 + 'H' + (x0 + w - r) + 'Q' + (x0 + w) + ' ' + y0 + ' ' + (x0 + w) + ' ' + (y0 + r) + 'V' + (m.t + ih) + 'Z';
       s += '<path d="' + path + '" fill="' + (atual ? '#0E7C7B' : '#C9D3E3') + '"/>';
       s += '<rect x="' + (m.l + i * bw) + '" y="' + m.t + '" width="' + bw + '" height="' + ih + '" fill="transparent" data-tip="' + U.esc('Semana de ' + d.sem + ': ' + d.regs + ' registros' + (atual ? ' (semana atual, parcial)' : '')) + '"/>';
-      s += '<text x="' + (x0 + w / 2) + '" y="' + (H - 8) + '" class="axis' + (atual ? ' strong' : '') + '" text-anchor="middle">' + d.sem + '</text>';
+      if (!cp || !((serie.length - 1 - i) % 2)) s += '<text x="' + (x0 + w / 2) + '" y="' + (H - 8) + '" class="axis' + (atual ? ' strong' : '') + '" text-anchor="middle">' + d.sem + '</text>';
       if (atual) s += '<text x="' + (x0 + w / 2) + '" y="' + (y0 - 6) + '" class="dlabel" text-anchor="middle"><tspan class="dl-val">' + d.regs + '</tspan></text>';
     });
     s += '<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + (m.t + ih) + '" y2="' + (m.t + ih) + '" class="base"/>';

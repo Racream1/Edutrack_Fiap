@@ -2078,3 +2078,83 @@ body[data-perfil="prof"] .bol-card .boletim-tbl tr:not(.bol-parciais-row) > :fir
   background-color:var(--white);
   border-right:1px solid var(--line);
 }
+
+/* ---------- revisão visual de 15/12 ---------- */
+/* Cabeçalho: o botão herdava a borda e o fundo nativos do navegador. */
+.hbtn { border:0; background:transparent; padding:0; cursor:pointer; }
+/* Indicadores: o valor fica na base, mesmo quando o rótulo vizinho quebra em duas linhas. */
+.fech-kpis > div { display:flex; flex-direction:column; justify-content:space-between; }
+/* Números em âmbar sobre fundo claro passam a usar o tom escuro da paleta. */
+.risk-kpis .rk-att .kc-val, .rc-freq.pct-att .rc-freq-val { color:var(--amber-d); }
+.rc-freq.pct-nd { background:var(--gray-l); border-color:var(--line); }
+.rc-freq.pct-nd .rc-freq-val { color:var(--muted); }
+/* Barra inferior: rótulos inativos legíveis e "Registrar" na mesma linha de base dos vizinhos. */
+.tab { color:var(--muted); }
+.tab.on { color:var(--teal-d); }
+.tab-main .tab-ic { height:28px; margin-top:-6px; }
+/* Chips com ícone, anexos e identificadores. */
+.fchip .ic { margin-right:5px; vertical-align:-2px; }
+.upload-btn { white-space:nowrap; padding:0 4px; gap:4px; }
+.sig-id { font-family:ui-monospace, 'Cascadia Mono', Consolas, SFMono-Regular, Menlo, monospace; font-size:11.5px; }
+.doc-info b { overflow-wrap:break-word; word-break:normal; }
+/* Subabas do perfil: o ponto de pendência acompanha o rótulo. */
+.subtabs a .st-dot { margin-left:6px; }
+/* Ações do fechamento e ciência do boletim com respiro entre as linhas. */
+.fech-actions { margin-top:8px; }
+.fech-actions .btn { padding-inline:10px; }
+[data-act=bolConfirmarCiencia] { margin-bottom:8px; }
+/* Textos curtos que quebram: linhas equilibradas, sem palavra sozinha. */
+.seg button, .kc-alert, .card-h h3, .g-head p { text-wrap:balance; }
+.alist:empty { display:none; }
+.chart.compact .axis { font-size:12px; }
+.chart.compact .dlabel { font-size:13px; }
+/* Gestão: as abas ficam sempre abaixo do título, em todas as páginas. */
+.g-head > div:first-child { flex:1 0 100%; }
+.seg.tight [data-act=loteDim] { flex:1 0 calc(50% - 4px); }
+@media (max-width:760px) {
+  .lg-demo-btn { flex-direction:row; align-items:center; }
+  .lg-demo-btn .lgd-main { flex:1; }
+}
+@media (max-width:420px) {
+  .ts-badge .ic { display:none; }
+  .ts-badge { padding:4px 6px; }
+  .btn-logout { padding:6px 7px; }
+}
+
+/* ---------- acessibilidade: contraste, foco e toque (15/12) ---------- */
+/* Anel de foco sólido: o tom translúcido ficava abaixo de 3:1. */
+:focus-visible { outline-color:var(--teal-d); }
+.footer :focus-visible, .ts-badge.ts-gestao:focus-visible { outline-color:#fff; }
+#main:focus { outline:none; }
+html { scroll-padding-top:calc(var(--top) + 8px); scroll-padding-bottom:calc(var(--foot) + 16px); }
+/* Texto claro sobre âmbar e cinza usado como cor de texto. */
+.pbtn-A.on, .ciclo-steps li.cur:not(.done) span, .g-tab-badge { color:var(--navy); }
+.g-tab-badge.crit { color:#fff; background:var(--red-d); }
+.tab-badge, .pbtn-F.on { background:var(--red-d); }
+.pbtn-F.on { border-color:var(--red-d); }
+.fchip b, .steps li, .rf-prog li, .more-btn small, .perm.n { color:var(--muted); }
+.steps li.on, .fchip.on b { color:#fff; }
+.rf-prog li.ok { color:var(--teal-d); }
+/* Estados esmaecidos por opacidade deixavam o texto ilegível. */
+.tal-item.is-muted { opacity:1; }
+.tal-item.is-muted .tal-just { color:var(--muted); }
+.subj-st { opacity:1; font-size:11.5px; }
+.risk-card.is-sil { opacity:1; }
+/* A faixa lateral das mensagens da família perdia a cor para a borda clara. */
+.chat-item.from-fam { border-left-color:var(--teal); }
+/* Contorno dos campos visível sobre o fundo branco. */
+.inp, .search input, .gb-inp { border-color:var(--gray); }
+/* Letras pequenas com piso maior onde há espaço. */
+.risk-pill { font-size:12px; }
+.lgr-txt small { font-size:11.5px; }
+.steps li { font-size:11.5px; }
+/* Alvos de toque mais usados no celular. */
+.lg-pwd-eye { width:40px; height:40px; right:2px; }
+@media (max-width:760px) {
+  .btn-logout { min-height:40px; }
+  .seg button, .g-tabs a { min-height:40px; }
+  .fchip:not(.sm) { line-height:24px; }
+}
+@media (min-width:360px) {
+  .pbtn { width:38px; height:40px; font-size:13px; }
+}

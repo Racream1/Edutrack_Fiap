@@ -542,7 +542,7 @@
         '<div class="tbl-wrap"><table class="tbl hover"><thead><tr><th>Disciplina</th><th class="num">Lançadas</th><th class="num">Média</th><th class="num">Abaixo de ' + N.formatNota(cfg.mediaAprovacao) + '</th></tr></thead><tbody>' +
         ativas.map(function (s) {
           var r = N.resumoTurma(turmaId, s.id, stUi.period);
-          return '<tr data-act="gPickSubj" data-id="' + s.id + '" class="' + (s.id === stUi.subject ? 'row-new' : '') + '">' +
+          return '<tr data-act="gPickSubj" data-id="' + s.id + '" tabindex="0" aria-selected="' + (s.id === stUi.subject) + '" class="' + (s.id === stUi.subject ? 'row-new' : '') + '">' +
             '<td><b>' + U.esc(s.name) + '</b></td>' +
             '<td class="num">' + r.lancados + '/' + r.total + '</td>' +
             '<td class="num">' + pillNota(r.media, N.nivelNota(r.media)) + '</td>' +

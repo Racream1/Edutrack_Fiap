@@ -61,7 +61,7 @@
     var p = nome.split(' ');
     return p.length > 2 && ['Ana', 'João', 'Pedro', 'Maria'].indexOf(p[0]) >= 0 ? p[0] + ' ' + p[1] : p[0];
   };
-  U.iniciais = function (nome) { var p = nome.split(' '); return (p[0][0] + (p[p.length - 1][0] || '')).toUpperCase(); };
+  U.iniciais = function (nome) { var p = nome.split(' ').filter(function (w) { return w && !/[.ªº]$/.test(w); }); if (!p.length) p = nome.split(' '); return (p[0][0] + (p[p.length - 1][0] || '')).toUpperCase(); };
   U.plural = function (n, um, varios) { return n + ' ' + (n === 1 ? um : varios); };
   U.lista = function (arr) {
     if (arr.length <= 1) return arr.join('');

@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Transição de turma', [
       ['passagem','Passagem de turma','Consulte os mesmos dossiês do fechamento final por turma.','a[href="#/passagem/preparar"]'],
       ['passagem/preparar','Preparar dossiês','Veja a situação dos dossiês e abra um aluno.','a[href="#/passagem/preparar/lucas"]'],
-      ['passagem/preparar/lucas','Dossiê de saída','Confira as estratégias e os pontos de atenção para o ano seguinte.','.prof-card'],
+      ['passagem/preparar/lucas','Dossiê de saída','Confira as estratégias e os pontos de atenção para o ano seguinte.','.rf-aluno'],
       ['passagem/2027','Turma de 2027','Explore o cenário de recebimento dos alunos do 4º A.','a[href^="#/dossie/"]'],
       ['dossie/mariana','Dossiê recebido','Leia o resumo entregue pela docente anterior e as pendências.','[data-act=lido]']]],
     ['Avaliação', [['teste','Tempos e testes','O modo teste registra tempos no navegador. Para validação sem ajuda, use a versão sem guia.','[data-act=csv]']]]

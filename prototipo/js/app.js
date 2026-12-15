@@ -264,9 +264,12 @@
     var out = v.render.apply(v, r.params) || {};
     var stage = document.getElementById('stage');
     var scrollEl;
+    // Uma foto ampliada não acompanha a troca de tela (ex.: botão Voltar do navegador).
+    if (mudouRota) stage.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
+    var foco = mudouRota ? null : chaveFoco(stage, document.activeElement);
 
     if (perfil === 'login') {
-      stage.innerHTML = '<div class="login-stage"><div class="login-stage-in">' + out.body + '</div><div class="toast-area wide-toast"></div></div>';
+      stage.innerHTML = '<div class="login-stage"><main class="login-stage-in" id="main" tabindex="-1">' + out.body + '</main><div class="toast-area wide-toast" aria-live="polite"></div></div>';
       if (!opt.keepScroll) window.scrollTo(0, 0);
     } else if (perfil === 'prof' || perfil === 'aluno') {
       var prevBody = stage.querySelector('.app-body');
@@ -274,7 +277,7 @@
       if (!stage.querySelector('.prof-stage')) {
         stage.innerHTML = '<div class="prof-stage"><aside class="explain" aria-label="Sobre esta tela"></aside>' +
           '<div class="phone"><div class="screen"><div class="statusbar"><span>9:41</span><span class="sb-ic"><i></i><i></i><i></i></span></div>' +
-          '<header class="app-head"></header><main class="app-body" id="main"></main><div class="toast-area"></div><nav class="tabbar" aria-label="Navegação"></nav></div></div></div>';
+          '<header class="app-head"></header><main class="app-body" id="main" tabindex="-1"></main><div class="toast-area" aria-live="polite"></div><nav class="tabbar" aria-label="Navegação"></nav></div></div></div>';
       }
       var head = '';
       if (out.back) head += '<a class="hbtn" href="' + out.back + '" aria-label="Voltar">' + U.icon('back') + '</a>';
@@ -300,7 +303,7 @@
       body.scrollTop = opt.keepScroll ? prevScroll : 0;
       scrollEl = body;
     } else {
-      stage.innerHTML = '<div class="wide ' + (perfil === 'apoio' ? 'apoio' : 'gestao') + '"><div class="wide-in">' + out.body + '</div><div class="toast-area wide-toast"></div></div>';
+      stage.innerHTML = '<div class="wide ' + (perfil === 'apoio' ? 'apoio' : 'gestao') + '"><main class="wide-in" id="main" tabindex="-1">' + out.body + '</main><div class="toast-area wide-toast" aria-live="polite"></div></div>';
       if (!opt.keepScroll) window.scrollTo(0, 0);
     }
 
@@ -310,6 +313,9 @@
     var sc = scrollEl ? scrollEl.scrollTop : 0;
     stage.querySelectorAll('textarea.autogrow').forEach(ajustar);
     if (scrollEl) scrollEl.scrollTop = sc;
+    marcarEstados(stage);
+    devolverFoco(stage, foco);
+    reporToast();
 
     if (guard.aviso) {
       app.toast(U.icon('lock') + ' ' + U.esc(guard.aviso));
@@ -318,14 +324,50 @@
 
   function ajustar(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
 
+  /* Teclado: a tela é redesenhada a cada ação. O foco volta ao mesmo controle em vez de cair no início da página. */
+  function chaveFoco(stage, el) {
+    if (!el || !stage.contains(el) || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return null;
+    if (el.id) return { sel: '#' + CSS.escape(el.id), pos: 0, total: 1 };
+    if (!el.hasAttribute('data-act')) return null;
+    var sel = '';
+    Array.prototype.forEach.call(el.attributes, function (a) {
+      if (a.name.indexOf('data-') === 0 && a.name !== 'data-tip') sel += '[' + a.name + '="' + CSS.escape(a.value) + '"]';
+    });
+    var iguais = stage.querySelectorAll(sel);
+    return { sel: sel, pos: Array.prototype.indexOf.call(iguais, el), total: iguais.length };
+  }
+  function devolverFoco(stage, foco) {
+    if (!foco || (document.activeElement && document.activeElement !== document.body)) return;
+    var alvos = stage.querySelectorAll(foco.sel);
+    var alvo = alvos.length === foco.total ? alvos[foco.pos] : null;
+    if (alvo && !alvo.disabled) alvo.focus({ preventScroll: true });
+  }
+  /* Leitores de tela: o item selecionado deixa de depender só da cor. */
+  function marcarEstados(stage) {
+    stage.querySelectorAll('.seg button, button.fchip, button.mpick').forEach(function (b) {
+      if (b.getAttribute('role') === 'tab' || b.hasAttribute('aria-selected') || b.hasAttribute('aria-pressed')) return;
+      b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
+    });
+    stage.querySelectorAll('.g-tabs a.on, .tabbar .tab.on, .subtabs a.on').forEach(function (a) {
+      if (!a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
+    });
+  }
+
+  /* A confirmação é chamada antes de a tela ser redesenhada em vários fluxos. Ela volta à tela nova em vez de sumir. */
+  var toastRecente = null;
+  function reporToast() {
+    if (!toastRecente || toastRecente.el.isConnected || Date.now() - toastRecente.criado > 600) return;
+    var area = document.querySelector('.toast-area');
+    if (area) area.replaceChildren(toastRecente.el);
+  }
   app.toast = function (msg, tipo) {
     var area = document.querySelector('.toast-area');
-    if (!area) return;
     var t = document.createElement('div');
     t.className = 'toast ' + (tipo || '');
     t.setAttribute('role', 'status');
     t.innerHTML = msg;
-    area.replaceChildren(t);
+    toastRecente = { el: t, criado: Date.now() };
+    if (area) area.replaceChildren(t);
     setTimeout(function () { t.classList.add('out'); }, 2600);
     setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 3100);
   };
@@ -360,6 +402,12 @@
     E.store.load();
     E.charts.initTooltip();
     document.addEventListener('click', function (e) {
+      if (e.target.closest('a.skip')) {
+        e.preventDefault();
+        var principal = document.getElementById('main');
+        if (principal) principal.focus();
+        return;
+      }
       var el = e.target.closest('[data-act]');
       if (!el) return;
       var act = el.getAttribute('data-act');

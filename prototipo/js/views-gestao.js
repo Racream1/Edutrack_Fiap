@@ -59,7 +59,7 @@
       b += '<p class="coverage-note">4º A e 4º B com dados individuais. As demais turmas têm totais ilustrativos.</p>';
       b += '<div class="kpis">';
       b += '<div class="kpi-card"><div class="kc-lbl">' + U.icon('users', 'ic-xs') + 'Adoção na semana</div><div class="kc-val">' + Math.round(ativas.length / ts.length * 100) + '%</div><div class="kc-sub">' + ativas.length + ' de ' + ts.length + ' professoras registraram</div>' + E.charts.barra(ativas.length / ts.length, 'teal') +
-        (paradas.length ? '<div class="kc-alert">' + U.icon('alert', 'ic-xs') + 'Sem registros: ' + paradas.map(function (t) { return t.nome; }).join(', ') + '</div>' : '') + '</div>';
+        (paradas.length ? '<div class="kc-alert">' + U.icon('alert', 'ic-xs') + 'Sem registros: ' + paradas.map(function (t) { return t.nome.replace(/ /g, '\u00a0'); }).join(', ') + '</div>' : '') + '</div>';
       b += '<div class="kpi-card"><div class="kc-lbl">' + U.icon('file', 'ic-xs') + 'Registros na semana</div><div class="kc-val">' + regs + '</div><div class="kc-sub">' + ativas.length + ' turmas com registros</div><div class="kc-foot">média de ' + U.num(regs / ativas.length, 1) + ' por turma ativa</div></div>';
       var riscoResumo = E.risco && E.risco.resumoEscola ? E.risco.resumoEscola() : { criticos: 0, atencao: 0, ativos: 0 };
       b += '<div class="kpi-card att"><div class="kc-lbl">' + U.icon('alert', 'ic-xs') + 'Sinais de risco e evasão</div><div class="kc-val">' + riscoResumo.ativos + '</div><div class="kc-sub"><b>' + riscoResumo.criticos + '</b> críticos · <b>' + riscoResumo.atencao + '</b> em atenção</div><div class="kc-foot">' + individual.length + ' alunos avaliados · ' + comChamada + ' com chamada</div><a class="kc-link" href="#/gestao/risco">Abrir painel de risco</a></div>';
@@ -324,12 +324,13 @@
     perfil: 'apoio',
     render: function () {
       var log = st().testLog, s = stats(log);
-      var b = '<a class="back-link" href="#/turma">' + U.icon('back', 'ic-xs') + 'Voltar ao protótipo</a>';
+      var sesT = E.auth.sessao(), ehProf = !sesT || sesT.role === 'prof';
+      var b = '<a class="back-link" href="' + (sesT ? E.auth.homePorRole(sesT.role) : '#/turma') + '">' + U.icon('back', 'ic-xs') + 'Voltar ao protótipo</a>';
       b += '<div class="g-head"><div><div class="kicker">Apoio ao teste · H1 (hipótese crítica)</div><h1>Modo teste</h1><p>Tempos de cada registro feito nesta sessão do navegador, para medir se o registro cabe na aula.</p></div></div>';
       b += '<div class="g-grid2 top">';
       b += '<section class="card"><div class="card-h"><h3>Sessão de teste</h3></div><label class="lbl" for="part">Código da participante (opcional)</label><input id="part" class="inp" data-in="part" placeholder="Ex.: P01" value="' + U.esc(st().participante) + '"><p class="hint">Vai junto em cada linha do CSV. Não use nomes reais.</p>' +
         '<ol class="steps-list"><li>Peça à professora para registrar 5 observações sobre alunos diferentes, como faria em aula.</li><li>Não explique a tela antes; observe onde ela hesita.</li><li>Exporte o CSV ao final e zere os tempos antes da próxima participante.</li></ol>' +
-        '<div class="row-btns"><a class="btn primary" href="#/registrar">' + U.icon('plus') + 'Abrir registro rápido</a><button type="button" class="btn" data-act="csv" ' + (log.length ? '' : 'disabled') + '>' + U.icon('download') + 'Exportar CSV</button><button type="button" class="btn ghost" data-act="zerar" ' + (log.length ? '' : 'disabled') + '>' + U.icon('x') + 'Zerar tempos</button></div></section>';
+        '<div class="row-btns">' + (ehProf ? '<a class="btn primary" href="#/registrar">' + U.icon('plus') + 'Abrir registro rápido</a>' : '') + '<button type="button" class="btn" data-act="csv" ' + (log.length ? '' : 'disabled') + '>' + U.icon('download') + 'Exportar CSV</button><button type="button" class="btn ghost" data-act="zerar" ' + (log.length ? '' : 'disabled') + '>' + U.icon('x') + 'Zerar tempos</button></div></section>';
       b += '<section class="card"><div class="card-h"><h3>Resumo (registros individuais)</h3></div>';
       if (!s.n) b += '<p class="empty">Nenhum registro individual nesta sessão ainda. Faça um registro rápido e volte aqui.</p>';
       else b += '<div class="tstats"><div><b>' + s.n + '</b><span>registros</span></div><div><b>' + U.seg(s.media) + ' s</b><span>tempo médio</span></div><div><b>' + U.seg(s.mediana) + ' s</b><span>mediana</span></div><div><b>' + Math.round(s.ate10 * 100) + '%</b><span>em até 10 s</span></div>' +
@@ -359,7 +360,7 @@
         var blob = new Blob(['﻿' + linhas.join('\r\n')], { type: 'text/csv;charset=utf-8' });
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'e-DUC_teste_' + (st().participante || 'sessao').replace(/[^\w-]/g, '') + '_' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.csv';
+        a.download = 'e-DUC_teste_' + (st().participante || 'sessao').replace(/[^\w-]/g, '') + '_' + (function (d) { return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16).replace(/[:T]/g, '-'); })(new Date()) + '.csv';
         document.body.appendChild(a); a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
         E.app.toast(U.icon('download') + ' CSV exportado.');

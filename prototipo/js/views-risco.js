@@ -153,7 +153,7 @@
     var a = av.aluno;
     var tNome = av.turma ? av.turma.nome : a.turma;
     var clsNivel = av.nivel === 'CRITICO' ? 'rc-crit' : (av.nivel === 'ATENCAO' ? 'rc-att' : 'rc-reg');
-    var pctCls = av.metricas.frequenciaPct < E.risco.getConfig().freqMinimaCritico ? 'pct-crit'
+    var pctCls = !av.metricas.dias ? 'pct-nd' : av.metricas.frequenciaPct < E.risco.getConfig().freqMinimaCritico ? 'pct-crit'
       : (av.metricas.frequenciaPct <= E.risco.getConfig().freqAlertaAtencao ? 'pct-att' : 'pct-ok');
     var exp = !!rUI.expandidos[a.id];
     var cfg = E.risco.getConfig();
@@ -258,12 +258,13 @@
       });
 
       // Aplica busca por nome de aluno ou responsável
-      var qBusca = rUI.busca.trim().toLowerCase();
+      var semAcento = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+      var qBusca = semAcento(rUI.busca.trim());
       if (qBusca) {
         filtrados = filtrados.filter(function (x) {
-          var inAl = x.aluno.nome.toLowerCase().indexOf(qBusca) >= 0;
-          var inResp = x.contatos.some(function (c) { return c.nome.toLowerCase().indexOf(qBusca) >= 0; });
-          var inMot = x.motivos.some(function (m) { return m.texto.toLowerCase().indexOf(qBusca) >= 0; });
+          var inAl = semAcento(x.aluno.nome).indexOf(qBusca) >= 0;
+          var inResp = x.contatos.some(function (c) { return semAcento(c.nome).indexOf(qBusca) >= 0; });
+          var inMot = x.motivos.some(function (m) { return semAcento(m.texto).indexOf(qBusca) >= 0; });
           return inAl || inResp || inMot;
         });
       }

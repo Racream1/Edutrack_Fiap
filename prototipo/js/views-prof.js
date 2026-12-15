@@ -514,7 +514,7 @@
           }).join('') + '</div>';
         }
         if (minha) {
-          b += '<div class="prof-reply"><input type="text" class="pres-obs-inp" data-in="profRespTxt" maxlength="280" placeholder="Responder à família pelo canal auditado..." value="' + U.esc(tlFiltro.respTexto) + '">' +
+          b += '<div class="prof-reply"><input type="text" class="pres-obs-inp" data-in="profRespTxt" maxlength="280" placeholder="Responder à família…" aria-label="Responder à família pelo canal auditado" value="' + U.esc(tlFiltro.respTexto) + '">' +
             '<button type="button" class="btn sm primary" data-act="profRespEnviar">' + U.icon('send', 'ic-xs') + 'Enviar</button></div>';
         }
         b += '</section>';
@@ -630,7 +630,7 @@
     perfil: 'prof', tab: 'passagem',
     render: function (id) {
       var a = Q.aluno(id);
-      if (!a || a.turma !== turma()) return { titulo: 'Dossiê indisponível', back: '#/passagem/preparar', body: '' };
+      if (!a || a.turma !== turma()) return { titulo: 'Dossiê indisponível', back: '#/passagem/preparar', body: '<p class="empty">Este aluno não faz parte da sua turma. Volte à lista de dossiês para escolher outro.</p>' };
       var d = dossieDe(id), fechado = pronto(d);
       var b = '<div class="rf-aluno">' + U.avatar(a, 'lg') + '<div><b>' + U.esc(a.nome) + '</b><small>Dossiê para o ' + U.esc(d.meta.destinoTurma) + '</small></div>' + ui.status(fechado ? 'pronto' : 'rascunho') + '</div>';
       b += '<p class="src">' + U.icon('spark', 'ic-xs') + ' Histórico de <b>' + U.plural(d.fontes.n, 'registro', 'registros') + '</b> (' + d.fontes.anos.join(', ') + ').</p>';
@@ -961,7 +961,14 @@
         var dr = presDraft(iso);
         if (dr[id]) {
           dr[id].obs = el.value;
-          presUI.dirty[iso] = true;
+          if (!presUI.dirty[iso]) {
+            presUI.dirty[iso] = true;
+            // Sem redesenhar (o campo perderia o foco): só o selo e o botão passam a indicar a alteração.
+            var selo = document.querySelector('.pres-sum .status');
+            if (selo) { selo.className = 'status s-rev'; selo.textContent = 'Alterado'; }
+            var salvar = document.querySelector('.pres-save [data-act=salvarPres]');
+            if (salvar && /Chamada salva/.test(salvar.textContent)) salvar.lastChild.textContent = 'Salvar alterações';
+          }
         }
       }
     }

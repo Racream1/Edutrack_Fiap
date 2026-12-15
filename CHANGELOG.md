@@ -2,6 +2,36 @@
 
 As entradas separam a implementação de Juan da integração local do P04. As datas correspondem ao histórico de desenvolvimento. A publicação do protótipo é uma etapa independente.
 
+## 2026-12-15 · Revisão visual, de acessibilidade e de cliques
+
+Detalhes, cobertura e itens deixados como estão em [08-revisao-visual.md](docs/revisao-p04/08-revisao-visual.md).
+
+### Corrigido
+
+- **Confirmações que sumiam.** Na Gestão, trocar a média, salvar notas, publicar no mural, acompanhar um alerta e publicar um fechamento não mostravam confirmação nem erro. "Bem-vindo(a)", "Sessão encerrada" e a troca de aluno também não apareciam. A mensagem agora acompanha o redesenho da tela.
+- **Gráficos da Gestão no celular.** Eixos e rótulos passam de cerca de 6 px para cerca de 11 px.
+- **Alinhamento e quebras.** Valores dos indicadores alinhados em Notas e Fechamento. "Documento" em uma linha no Mural. Seta das contas de demonstração à direita do nome. Topo da família sem elementos encostados. Abas da Gestão sempre abaixo do título. "Registrar" alinhado na barra inferior.
+- **Contraste.** Números em âmbar do painel de risco, texto sobre âmbar na chamada e no ciclo do fechamento, rótulos em cinza claro, estados esmaecidos por opacidade e contorno dos campos.
+- **Teclado.** "Pular para o conteúdo" leva ao conteúdo da própria tela. O foco volta ao controle acionado depois de cada ação. Anel de foco visível. As disciplinas da tabela de notas da Gestão entram no percurso por Tab.
+- **Toque.** Botões da chamada com 38 × 40 px. Segmentos e abas da Gestão com 40 px de altura no celular. Botões de avançar e voltar do guia maiores.
+- **Chamada.** Uma observação digitada depois de salvar marca a chamada como alterada.
+- **Modo teste.** Aberto pela Gestão, o retorno leva ao painel da Gestão em vez de "Acesso restrito".
+- **Mural.** A foto ampliada fecha ao trocar de tela. O avatar ignora o título "Prof.ª" e mostra as iniciais do nome.
+- **Risco.** A busca ignora acentos. Frequência sem chamada aparece em caixa neutra.
+- **Guia.** "Localizar na tela" volta a funcionar no Dossiê de saída.
+
+### Alterado
+
+- A marca passou de 2720 × 1530 px (809 KB) para 584 × 328 px (35 KB). Cada HTML de arquivo único caiu de 2,2 MB para 1,2 MB.
+- O nome do CSV do modo teste usa a hora local.
+
+### Organização do repositório
+
+- A transcrição e o resumo da reunião de 11/12 foram para `docs/reuniao-2026-12-11/`.
+- Removidas duas cópias idênticas: `LIVE_Entregavel_Parcial_04.pdf` na raiz, igual a `docs/Guia_FIAP_Entregavel_Parcial_04.pdf`, e `public/assets/aistudio/image_310c95bf.png`, igual a `prototipo/media/logo.png`. `server.js` deixou de servir a pasta `public/`.
+- O [README](README.md) ganhou a seção "Para apresentar", com os links publicados e a ordem do que abrir, e o mapa de pastas atualizado.
+- Criado o `.gitignore`.
+
 ## 2026-12-14 · Gestão em uma janela de navegador no guia
 
 - As etapas [11 · Painel da escola](docs/revisao-p04/evidencias/gestao-painel.png) e [12 · Acompanhamento](docs/revisao-p04/evidencias/gestao-acompanhamento.png) mantêm as instruções à esquerda da página nas telas com espaço para duas colunas. Em celulares na vertical, seguem o padrão compacto dos outros perfis.
