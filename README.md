@@ -19,21 +19,6 @@ Este repositório reúne o material do **Entregável Parcial 04 — Protótipo +
 | 1 | `pitch/e-DUC_Entregavel_Parcial_04_Pitch.pptx` | Pitch deck. O texto de apoio está em `pitch/ROTEIRO_FALA.md`. |
 | 2 | [Guia interativo](prototipo/Guia-e-DUC.html) | Demonstração guiada: professora, família e gestão no mesmo caso. |
 | 3 | [Navegação livre](prototipo/e-DUC_prototipo.html) | Perguntas da banca fora do roteiro, com qualquer conta de exemplo. |
-| 4 | `pitch/BANCA_SIMULADA.md` | Perguntas difíceis e respostas sugeridas. |
-
-## O que entregar no Portal do Aluno
-
-| Item | Arquivo |
-|---|---|
-| Pitch Deck | `pitch/e-DUC_Entregavel_Parcial_04_Pitch.pptx` (ou o `.pdf`) |
-| Protótipo | [Apresentação guiada](prototipo/Guia-e-DUC.html) · [Navegação livre](prototipo/e-DUC_prototipo.html) · [Roteiro e testes](prototipo/README.md) |
-| Evidências de teste (complementar) | `validacao/06_aprendizados_e_decisoes.md` e a planilha preenchidas, depois dos testes |
-
-## Antes de enviar
-1. Aplicar os testes com pessoas reais (`validacao/README.md`) e preencher o slide 14 do deck.
-2. Conferir a receita dos anos 2 e 3 na planilha do P03 (ver `pitch/BANCA_SIMULADA.md`, pergunta sobre a conta da receita).
-3. Colar o link do protótipo publicado no slide 17, que ainda traz "a preencher", e trocar o nome do arquivo citado por `Guia-e-DUC.html`.
-4. Ler `pitch/BANCA_SIMULADA.md` e ensaiar com `pitch/ROTEIRO_FALA.md`.
 
 A situação de cada item do checklist oficial está em `docs/CHECKLIST_P04.md`.
 
