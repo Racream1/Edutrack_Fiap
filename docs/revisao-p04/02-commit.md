@@ -1,16 +1,16 @@
 # 02 · O que mudou no protótipo em 13/12/2026
 
-O commit [6559a30](https://github.com/jsouzabr/e-duc/commit/6559a3053b8b5a6e543f8f2fcc96b84a7b5e09f6), de **jsouzabr**, às 12h50 de Brasília, transforma o fechamento único em quatro bimestres e um fechamento anual. A equipe já pode demonstrar a passagem de ano, a revisão de talentos e a triagem de faltas. Para apresentar à banca, o ponto mais importante é garantir que os três perfis contem a mesma história sobre o mesmo aluno e período.
+O commit [9c21ad2](https://github.com/jsouzabr/e-duc/commit/9c21ad2f7e6119b53f27e0bd51eb25c4b685a3fa), de **jsouzabr**, às 12h50 de Brasília, transforma o fechamento único em quatro bimestres e um fechamento anual. A equipe já pode demonstrar a passagem de ano, a revisão de talentos e a triagem de faltas. Para apresentar à banca, o ponto mais importante é garantir que os três perfis contem a mesma história sobre o mesmo aluno e período.
 
 ## 1. Escopo verificado
 
-Comparação direta com o pai [8854906](https://github.com/jsouzabr/e-duc/commit/8854906) de 12/12. Há **19 arquivos, 5 novos, 14 modificados e nenhum excluído**. O Git contabiliza 8.310 linhas adicionadas e 547 removidas. Descontando a cópia gerada em HTML, são 4.261 adições e 249 remoções em 18 arquivos.
+Comparação direta com o pai [d9df4ad](https://github.com/jsouzabr/e-duc/commit/d9df4ad) de 12/12. Há **19 arquivos, 5 novos, 14 modificados e nenhum excluído**. O Git contabiliza 8.310 linhas adicionadas e 547 removidas. Descontando a cópia gerada em HTML, são 4.261 adições e 249 remoções em 18 arquivos.
 
 O portal, a presença e o mural já existiam. O login, as telas de notas, o componente inicial de fechamento, a identidade visual e o esquema do boletim já estavam na versão de 12/12. A retirada dos três arquivos de construção do pitch também ocorreu em 12/12. O commit de 13/12 não alterou os slides, o roteiro de validação, o README, a publicação pelo GitHub Actions ou os testes automatizados.
 
 ## 2. Inventário completo
 
-Os caminhos partem da raiz do repositório. Nas seções seguintes, os nomes de JavaScript remetem a `prototipo/js/`. As linhas referem-se à versão `6559a30`.
+Os caminhos partem da raiz do repositório. Nas seções seguintes, os nomes de JavaScript remetem a `prototipo/js/`. As linhas referem-se à versão `9c21ad2`.
 
 | Arquivo | Estado | + / − | Mudança observável |
 |---|---|---:|---|
@@ -80,7 +80,7 @@ Os ensaios de lógica usaram Node em memória, com os dados fictícios dos dois 
 
 ## 5. Como conferir novamente
 
-1. Conferir o recorte e os totais com `git diff --name-status 8854906 6559a30`, `git diff --numstat 8854906 6559a30` e `git diff --shortstat 8854906 6559a30 -- . ':!prototipo/e-DUC_prototipo.html'`.
-2. Rodar `git diff --check 8854906 6559a30` e `node --check` em `server.js` e em cada um dos 16 arquivos de `prototipo/js/`. Todos passaram nesta revisão. Os scripts `build` e `lint` sozinhos verificam apenas o servidor.
+1. Conferir o recorte e os totais com `git diff --name-status d9df4ad 9c21ad2`, `git diff --numstat d9df4ad 9c21ad2` e `git diff --shortstat d9df4ad 9c21ad2 -- . ':!prototipo/e-DUC_prototipo.html'`.
+2. Rodar `git diff --check d9df4ad 9c21ad2` e `node --check` em `server.js` e em cada um dos 16 arquivos de `prototipo/js/`. Todos passaram nesta revisão. Os scripts `build` e `lint` sozinhos verificam apenas o servidor.
 3. Comparar em ambiente isolado o estado inicial do commit anterior com o novo. Para reproduzir a migração, carregar `data.js` e `core.js` anteriores, chamar `EDUC.store.load()` e guardar a serialização de `EDUC.store.state`. Carregá-la como valor de `educ_prototipo_v1` na nova versão. Conferir os totais da tabela antes de interagir.
 4. Separar os ensaios de lógica da validação com pessoas. O funcionamento técnico de um alerta ou download não demonstra por si só utilidade pedagógica. Os achados desta seção vêm de código e dados fictícios.

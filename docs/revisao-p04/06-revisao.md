@@ -4,7 +4,7 @@
 
 **13 de dezembro de 2026** · [Abrir o guia](../../prototipo/Guia-e-DUC.html) · [Navegação livre](../../prototipo/e-DUC_prototipo.html) · [Roteiro e comandos de teste](../../prototipo/guia/README.md)
 
-O projeto existente em `prototipo/` é a base da demonstração. A análise da [reunião](01-reuniao.md) e do [commit 6559a30](02-commit.md) registra a origem das decisões. A atualização já trazia login por perfil, responsáveis individuais, mural, notas, fechamento, dossiê e alertas. Esta revisão integra a orientação e corrige inconsistências nesses fluxos.
+O projeto existente em `prototipo/` é a base da demonstração. A análise da [reunião](01-reuniao.md) e do [commit 9c21ad2](02-commit.md) registra a origem das decisões. A atualização já trazia login por perfil, responsáveis individuais, mural, notas, fechamento, dossiê e alertas. Esta revisão integra a orientação e corrige inconsistências nesses fluxos.
 
 ## Plano por etapa
 
@@ -51,6 +51,6 @@ As imagens mostram o primeiro enquadramento de cada entrada, inclusive as rotas 
 | [Fichas](../../prototipo/guia/qa/alunos.py) | 24 alunos de Helena e 24 de Patrícia em 360 px, com 240 seleções de período. Verificação de largura e conteúdo nos principais controles da versão livre. |
 | [Capturas](../../prototipo/guia/qa/visual.py) | Primeira etapa, três cartões de referência, chamada e galeria de rotas, gerados no navegador. |
 
-A contagem de eventos mede tipos de interação registrados. Um mesmo botão pode aparecer para muitas pessoas. As combinações de usuários, anexos, dados persistidos de versões antigas, navegadores e recursos de acessibilidade ainda têm cobertura parcial. As capturas e os testes foram feitos em Chromium, com perfis descartáveis e rede desligada. Não houve validação em aparelho físico. O limite de uso impediu uma nova rodada paralela com os agentes. Os [pareceres independentes anteriores](README.md) serviram como referência para a revisão integrada.
+A contagem de eventos mede tipos de interação registrados. Um mesmo botão pode aparecer para muitas pessoas. As combinações de usuários, anexos, dados persistidos de versões antigas, navegadores e recursos de acessibilidade ainda têm cobertura parcial. As capturas e os testes foram feitos em Chromium, com perfis descartáveis e rede desligada. Não houve validação em aparelho físico. Não houve uma nova rodada de revisões paralelas. Os [pareceres independentes anteriores](README.md) serviram como referência para a revisão integrada.
 
 O protótipo é local. Os controles de acesso, a auditoria e as mensagens são demonstrativos. O histórico fictício tem registros até o início de dezembro de 2026. Quando a semana atual ainda não tem lançamentos, a turma pode abrir com zero registros. Para demonstrar a mudança no indicador, registre a atividade de Lucas e volte à turma.

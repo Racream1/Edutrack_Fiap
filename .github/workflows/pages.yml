@@ -5,7 +5,7 @@ name: Publicar protótipo no GitHub Pages
 
 on:
   push:
-    branches: ["main", "claude/friendly-dirac-qj0ffd"]
+    branches: ["main"]
     paths: ["prototipo/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 

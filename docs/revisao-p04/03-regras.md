@@ -1,6 +1,6 @@
 # 03 · Regras do protótipo e testes de consistência
 
-**Versão avaliada** · `6559a30` de 13/12/2026. Os números de linha abaixo são relativos a `prototipo/js/`. Os nomes de alunos e docentes são fictícios. Os achados descrevem o estado atual, incluindo problemas herdados dos commits anteriores.
+**Versão avaliada** · `9c21ad2` de 13/12/2026. Os números de linha abaixo são relativos a `prototipo/js/`. Os nomes de alunos e docentes são fictícios. Os achados descrevem o estado atual, incluindo problemas herdados dos commits anteriores.
 
 **Método** · Li a especificação, os quatro esquemas de dados e o resumo da reunião de 11/12. Executei os módulos JavaScript originais no Node com armazenamento descartável em memória. Usei as funções de negócio e, onde indicado, os próprios manipuladores de eventos e renderizadores. Esses ensaios verificam o comportamento do código. A apresentação visual no navegador e os testes com usuários exigem verificações próprias.
 

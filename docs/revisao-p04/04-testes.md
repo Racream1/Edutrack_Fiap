@@ -4,7 +4,7 @@
 
 [Plano de trabalho](README.md) · [Cenários e causas no código](03-regras.md) · [Cópia para ensaio](historico/e-DUC-ensaio.html)
 
-Em 13/12/2026, testei a revisão `6559a30` com dados fictícios em contextos descartáveis do Chromium 153.0.8010.12, via Playwright. Usei uma cópia temporária com Express 4.22.3, jsPDF 4.2.1 e AutoTable 5.0.9, versões diretas do arquivo de dependências. Usei npm com scripts de instalação desativados porque o executável local do Bun não estava disponível. Não alterei o ambiente de instalação do projeto. Os testes medem comportamento técnico. A validação com educadores permanece em aberto.
+Em 13/12/2026, testei a revisão `9c21ad2` com dados fictícios em contextos descartáveis do Chromium 153.0.8010.12, via Playwright. Usei uma cópia temporária com Express 4.22.3, jsPDF 4.2.1 e AutoTable 5.0.9, versões diretas do arquivo de dependências. Usei npm com scripts de instalação desativados porque o executável local do Bun não estava disponível. Não alterei o ambiente de instalação do projeto. Os testes medem comportamento técnico. A validação com educadores permanece em aberto.
 
 ## 1. Qual arquivo abrir
 
@@ -39,7 +39,7 @@ Não houve exceção JavaScript não tratada nesse percurso no servidor. Para ge
 | Exportação | Publicar o fechamento final de Lucas e abrir o mesmo período como Cláudia. A via familiar baixou e não continha o termo de alergia pesquisado. Ela incluía nomes de outros responsáveis na trilha de ciência. | Separar os modelos. Revisar destinatários e buscar um marcador inserido apenas em campo interno antes da liberação. A amostra não garante sigilo em todos os casos. |
 | Gestão | Em Sinais de Risco, a base limpa trouxe seis alertas, três críticos e três em atenção. Salvei um acompanhamento fictício de Valentina e o texto reapareceu após recarregar e entrar novamente. | Mostrar o motivo e o próximo passo. O registro simula um contato, sem efetuar chamada ou envio. |
 | Rascunhos, R01 | Escrever sem enviar no chat e no mural de Cláudia, sair e entrar como Débora na mesma aba. Os dois campos carregam texto anterior. | Limpar ou separar por sessão, aluno, destinatário e canal, incluindo seleção de anexos. |
-| Versão anterior | Serializar o estado de uma sessão de `8854906` e carregá-lo na revisão atual. Lucas passou a cinco períodos pendentes e três chamadas, contra três períodos publicados, um em revisão, um pendente e 11 chamadas na base nova. | Não apagar trabalho de usuários. Ensaiar em janela limpa e projetar migração que conserve edições e explicite períodos sem correspondência. |
+| Versão anterior | Serializar o estado de uma sessão de `d9df4ad` e carregá-lo na revisão atual. Lucas passou a cinco períodos pendentes e três chamadas, contra três períodos publicados, um em revisão, um pendente e 11 chamadas na base nova. | Não apagar trabalho de usuários. Ensaiar em janela limpa e projetar migração que conserve edições e explicite períodos sem correspondência. |
 
 ## 4. Teste repetível entregue
 

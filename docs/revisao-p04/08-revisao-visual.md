@@ -6,7 +6,7 @@
 
 ## Como a revisão foi feita
 
-Três frentes independentes sobre o commit `56d0332`, todas no Chromium via Playwright, com dados fictícios e sessões descartáveis.
+Três frentes independentes sobre o commit `c496943`, todas no Chromium via Playwright, com dados fictícios e sessões descartáveis.
 
 | Frente | Alcance |
 |---|---|
@@ -14,7 +14,7 @@ Três frentes independentes sobre o commit `56d0332`, todas no Chromium via Play
 | Acessibilidade e responsivo | Contraste medido em 84 mil textos, alvos de toque, nomes acessíveis, percurso por Tab, largura em 320, 390 e 1366 px. |
 | Clique a clique | 7.690 acionamentos em 8 contas e 2 tamanhos, mais fluxos com conferência do resultado: login, registro, chamada, notas, mural, família, fechamento, dossiê, risco, PDF e guia. |
 
-O teste de cliques não encontrou erro de JavaScript, tela em branco, texto "undefined", link ou imagem quebrados. Todo `data-act` emitido tem tratamento. O detector automático do Impeccable apontou 13 itens. Conferidos no contexto, as oito faixas laterais coloridas indicam origem ou gravidade e têm texto equivalente na mesma peça, por isso foram mantidas.
+O teste de cliques não encontrou erro de JavaScript, tela em branco, texto "undefined", link ou imagem quebrados. Todo `data-act` emitido tem tratamento. A verificação automática de padrões visuais apontou 13 itens. Conferidos no contexto, as oito faixas laterais coloridas indicam origem ou gravidade e têm texto equivalente na mesma peça, por isso foram mantidas.
 
 ## O que foi corrigido
 

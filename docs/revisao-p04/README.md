@@ -24,7 +24,7 @@ Os itens a seguir documentam a decisão original e os resultados da primeira aud
 
 ## Avaliação inicial do projeto
 
-**Revisão de 13 de dezembro de 2026 · versão 6559a30 · decisão recomendada**  
+**Revisão de 13 de dezembro de 2026 · versão 9c21ad2 · decisão recomendada**  
 O protótipo já permite um ensaio interno. Antes de liberar a navegação para a banca, corrigir os fluxos que misturam dados entre pessoas, apagam notas ou apresentam informações contraditórias. A entrega pode ser reduzida a uma demonstração guiada com telas verificadas se esses ajustes não couberem no prazo.
 
 **Fio condutor** — ao receber uma turma, como a professora descobre o que já ajudou cada aluno? Mostrar um registro de Lucas, seu histórico, uma estratégia de aprendizagem, a devolutiva lida pela família e um exemplo de decisão da gestão. O acordo ao final da reunião foi começar pelo Fundamental I. A expansão para os demais anos exige outro modelo de docentes, disciplinas e acompanhamento.
@@ -41,13 +41,13 @@ O protótipo já permite um ensaio interno. Antes de liberar a navegação para 
 | 4. Teste independente | [Navegação, exportação, migração e testes repetíveis](04-testes.md) | 29 rotas em duas larguras, dois perfis de PDF e quatro formas de abrir a aplicação, incluindo o ensaio isolado. |
 | 5. Preparação da apresentação | [Roteiro e alterações recomendadas nos slides](05-roteiro.md) | Sequência para Marcelo gravar e perguntas para revisão pelo grupo. |
 
-Três agentes trabalharam em paralelo nas etapas 1 a 3. A etapa 4 confirmou no navegador os riscos mais relevantes e a etapa 5 usa os caminhos que funcionaram. As prioridades abaixo consolidam os relatórios. Quando uma falha de alcance ou de publicação recebeu prioridades diferentes nas análises, vale o bloqueio indicado aqui para o fluxo afetado.
+As etapas 1 a 3 foram feitas em paralelo. A etapa 4 confirmou no navegador os riscos mais relevantes e a etapa 5 usa os caminhos que funcionaram. As prioridades abaixo consolidam os relatórios. Quando uma falha de alcance ou de publicação recebeu prioridades diferentes nas análises, vale o bloqueio indicado aqui para o fluxo afetado.
 
 ## 2. O que aproveitar e o que ajustar
 
 ### Entrega de Juan confirmada no protótipo
 
-A lista fornecida por Marcelo descreve recursos presentes em `6559a30`, inclusive trabalho de versões anteriores. Manter esses recursos e testar os comportamentos abaixo antes de propor novas telas.
+A lista fornecida por Marcelo descreve recursos presentes em `9c21ad2`, inclusive trabalho de versões anteriores. Manter esses recursos e testar os comportamentos abaixo antes de propor novas telas.
 
 | Área entregue | O que preservar | Verificação restante |
 |---|---|---|

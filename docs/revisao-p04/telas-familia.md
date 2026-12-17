@@ -4,7 +4,7 @@
 
 **Decisão para a apresentação** — manter o fluxo Cláudia → Lucas → Fechamento → 3º bimestre → confirmar ciência. Ele demonstra que uma pessoa vinculada recebeu a devolutiva. Ricardo, pai do mesmo aluno, continua com sua própria leitura pendente. Para mostrar um PDF anual já liberado, usar Débora e Valentina em um segundo exemplo. O fechamento anual de Lucas está pendente na base inicial.
 
-Esta análise se refere à **cópia de ensaio de 6559a30**, anterior ao novo guia. Testei as seis telas do portal, o login unificado e a seleção de aluno em Chromium, com Python e Playwright em sessões descartáveis, rede do navegador desligada e dados fictícios. Inspecionei visualmente as oito telas a 390 × 844, o fechamento a 1366 × 768 e os estados de boletim, ciência, exportação e justificativa. Também medi elementos do fechamento entre 320 e 1280 px de largura. Os resultados descrevem esta simulação local. Não cobrem dispositivos físicos, leitores de tela, outros navegadores ou uso simultâneo em dispositivos diferentes.
+Esta análise se refere à **cópia de ensaio de 9c21ad2**, anterior ao novo guia. Testei as seis telas do portal, o login unificado e a seleção de aluno em Chromium, com Python e Playwright em sessões descartáveis, rede do navegador desligada e dados fictícios. Inspecionei visualmente as oito telas a 390 × 844, o fechamento a 1366 × 768 e os estados de boletim, ciência, exportação e justificativa. Também medi elementos do fechamento entre 320 e 1280 px de largura. Os resultados descrevem esta simulação local. Não cobrem dispositivos físicos, leitores de tela, outros navegadores ou uso simultâneo em dispositivos diferentes.
 
 ## 1. Fluxos para o índice e instruções de clique
 

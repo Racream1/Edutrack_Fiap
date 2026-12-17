@@ -6,7 +6,7 @@
 
 ## Conferência das entregas do Juan
 
-A referência remota de `jsouzabr/e-duc` apontava para `6559a30` durante a revisão. O trabalho local inclui `9400d81` e os ajustes de 14/12. O histórico do [último commit de Juan](02-commit.md) indica o que entrou antes e depois da reunião. A tabela compara os recursos citados pelo grupo e os testes da versão integrada.
+A referência remota de `jsouzabr/e-duc` apontava para `9c21ad2` durante a revisão. O trabalho local inclui `11d599f` e os ajustes de 14/12. O histórico do [último commit de Juan](02-commit.md) indica o que entrou antes e depois da reunião. A tabela compara os recursos citados pelo grupo e os testes da versão integrada.
 
 | Recurso | Verificação e alcance |
 |---|---|
@@ -28,9 +28,9 @@ A referência remota de `jsouzabr/e-duc` apontava para `6559a30` durante a revis
 5. Avance ao portal e abra **Fechamento**. Cláudia consulta uma devolutiva já publicada do 3º bimestre. Confirme e escolha **Ver na escola**. A família não recebe o documento interno da transição.
 6. Selecione **Voltar à família**, abra a gestão e consulte as faltas de Valentina. Salve uma ação fictícia e mostre o histórico.
 
-## Nova revisão após a publicação de d82be8e
+## Nova revisão após a publicação de 8951fa1
 
-Três agentes revisaram separadamente as telas de professor, família e gestão. Cada frente incluiu 320 × 568, 390 × 844, 768 × 1024 e 1366 × 768. A integração conferiu também a navegação por teclado, a galeria e a apresentação com o celular na horizontal. As correções abaixo foram aplicadas sobre a versão enviada em [d82be8e](https://github.com/Racream1/Edutrack_Fiap/commit/d82be8e).
+Três revisões separadas cobriram as telas de professor, família e gestão. Cada frente incluiu 320 × 568, 390 × 844, 768 × 1024 e 1366 × 768. A integração conferiu também a navegação por teclado, a galeria e a apresentação com o celular na horizontal. As correções abaixo foram aplicadas sobre a versão enviada em [8951fa1](https://github.com/Racream1/e-DUC/commit/8951fa1).
 
 | Área | Como o problema aparecia | Ajuste e conferência |
 |---|---|---|

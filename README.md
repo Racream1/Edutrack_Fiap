@@ -10,7 +10,7 @@ Este repositório reúne o material do **Entregável Parcial 04 — Protótipo +
 
 ## Para apresentar
 
-**Online:** [racream1.github.io/Edutrack_Fiap](https://racream1.github.io/Edutrack_Fiap/) (navegação livre) · [Guia interativo](https://racream1.github.io/Edutrack_Fiap/Guia-e-DUC.html) (roteiro de 12 etapas com instruções de clique)
+**Online:** [racream1.github.io/e-DUC](https://racream1.github.io/e-DUC/) (navegação livre) · [Guia interativo](https://racream1.github.io/e-DUC/Guia-e-DUC.html) (roteiro de 12 etapas com instruções de clique)
 
 **Sem internet:** abra `prototipo/Guia-e-DUC.html` com duplo clique. O arquivo é único e não precisa de instalação. O [roteiro de três minutos](prototipo/README.md) indica o que mostrar em cada etapa.
 
@@ -31,9 +31,8 @@ A situação de cada item do checklist oficial está em `docs/CHECKLIST_P04.md`.
 | `validacao/` | Kit de testes: hipóteses H1 a H5, roteiros, ficha de sessão, planilha, termo, convites |
 | `docs/` | Contexto do projeto (P01 a P03), guia oficial do P04, especificação do protótipo, esquemas de dados, checklist |
 | `docs/revisao-p04/` | Revisão do protótipo: decisões da reunião, regras, testes, roteiro, validação por perfil e capturas |
-| `docs/reuniao-2026-12-11/` | Resumo e transcrição da reunião de planejamento do MVP |
 | `PLANO_P04.md` | Plano de execução em etapas |
 | `CHANGELOG.md` | Histórico das alterações |
 | `server.js`, `package.json` | Servidor local opcional (`npm start`). O protótipo também abre direto pelo arquivo. |
 
-Todos os dados do protótipo são fictícios. Nenhum resultado de teste com usuários foi gerado por IA: os campos de resultado estão em branco até o grupo testar.
+Todos os dados do protótipo são fictícios. Nenhum resultado de teste com usuários foi inventado: os campos de resultado estão em branco até o grupo testar.

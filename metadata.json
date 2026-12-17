@@ -1,8 +1,0 @@
-{
-  "name": "e-DUC · Protótipo",
-  "description": "Protótipo navegável do e-DUC, plataforma de gestão do desenvolvimento do aluno.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}

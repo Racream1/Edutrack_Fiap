@@ -17,16 +17,16 @@ Guia oficial: `docs/Guia_FIAP_Entregavel_Parcial_04.pdf` · Contexto do projeto:
 
 ## Etapas
 
-| Etapa | O que é feito | Quem | Critério de pronto |
-|---|---|---|---|
-| **0. Contexto** | Consolidar histórico do projeto e o guia do P04 no repositório | Orquestrador | `docs/CONTEXTO.md` e guia no repo |
-| **1. Especificação** | Definir escopo do protótipo: fluxos, telas, dados fictícios, identidade visual, mapa de funcionalidades-chave | Orquestrador | `docs/ESPEC_PROTOTIPO.md` |
-| **2A. Protótipo** | Construir o protótipo navegável (perfil Professora e perfil Gestão) | Agente | Todos os fluxos da espec navegáveis, sem erros no console |
-| **2B. Kit de validação** | Roteiros de teste com professoras e decisoras, matriz de hipóteses, ficha de registro, modelo de aprendizados | Agente (paralelo à 2A) | Documentos prontos para o grupo aplicar |
-| **3. Verificação do protótipo** | Navegar todos os fluxos, capturar telas, corrigir problemas | Orquestrador | Capturas em `pitch/telas/` |
-| **4. Pitch Deck** | Deck com storytelling, telas do protótipo, matriz de concorrência, números do P03, riscos (LGPD) e apêndice | Agente | `.pptx` e `.pdf`, números iguais aos do P03 |
-| **5. Banca simulada** | Estressar a narrativa: inconsistências e perguntas difíceis, com respostas sugeridas | Agente | `pitch/BANCA_SIMULADA.md` + correções aplicadas |
-| **6. Fechamento** | Revisão final contra o checklist do guia, README de entrega, commit e push | Orquestrador | Checklist preenchido em `docs/CHECKLIST_P04.md` |
+| Etapa | O que é feito | Critério de pronto |
+|---|---|---|
+| **0. Contexto** | Consolidar histórico do projeto e o guia do P04 no repositório | `docs/CONTEXTO.md` e guia no repo |
+| **1. Especificação** | Definir escopo do protótipo: fluxos, telas, dados fictícios, identidade visual, mapa de funcionalidades-chave | `docs/ESPEC_PROTOTIPO.md` |
+| **2A. Protótipo** | Construir o protótipo navegável (perfil Professora e perfil Gestão) | Todos os fluxos da espec navegáveis, sem erros no console |
+| **2B. Kit de validação** | Roteiros de teste com professoras e decisoras, matriz de hipóteses, ficha de registro, modelo de aprendizados | Documentos prontos para o grupo aplicar |
+| **3. Verificação do protótipo** | Navegar todos os fluxos, capturar telas, corrigir problemas | Capturas em `pitch/telas/` |
+| **4. Pitch Deck** | Deck com storytelling, telas do protótipo, matriz de concorrência, números do P03, riscos (LGPD) e apêndice | `.pptx` e `.pdf`, números iguais aos do P03 |
+| **5. Banca simulada** | Estressar a narrativa: inconsistências e perguntas difíceis, com respostas sugeridas | `pitch/BANCA_SIMULADA.md` + correções aplicadas |
+| **6. Fechamento** | Revisão final contra o checklist do guia, README de entrega, commit e push | Checklist preenchido em `docs/CHECKLIST_P04.md` |
 
 **Situação em 06/12/2026:** etapas 0 a 6 concluídas. O que resta depende do grupo e está em `docs/CHECKLIST_P04.md`.
 
@@ -37,7 +37,7 @@ Guia oficial: `docs/Guia_FIAP_Entregavel_Parcial_04.pdf` · Contexto do projeto:
 4. **Protótipo prioriza a proposta de valor** (Registrar → Preservar → Interpretar → Agir); não tenta prototipar tudo.
 5. Dados do protótipo são **fictícios** e identificados como tal.
 
-## O que só o grupo pode fazer (fora do alcance da IA)
+## O que só o grupo pode fazer
 - Aplicar os testes do protótipo com professoras e decisoras reais e registrar os resultados.
 - Entrevistar 5 a 10 decisores (pendência do P02).
 - Preencher os slides de "Validações e aprendizados" com os resultados reais.

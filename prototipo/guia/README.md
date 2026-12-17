@@ -29,7 +29,7 @@ O HTML reúne o protótipo existente, as instruções e os recursos do ensaio. A
 
 ## Fontes compartilhados e camada de orientação
 
-As duas versões usam os mesmos fontes em `prototipo/`, revisados a partir do commit `6559a30`. As regras ficam em [js](../js/) e o visual comum em [css](../css/). [guia.js](guia.js) e [guia.css](guia.css) acrescentam o roteiro e o índice.
+As duas versões usam os mesmos fontes em `prototipo/`, revisados a partir do commit `9c21ad2`. As regras ficam em [js](../js/) e o visual comum em [css](../css/). [guia.js](guia.js) e [guia.css](guia.css) acrescentam o roteiro e o índice.
 
 - O índice, a ajuda e o destaque acompanham a interface por perfil. Ajustei as larguras do painel de gestão e o comportamento do teclado em diálogos. A busca de risco mantém o foco durante a digitação.
 - A cópia usa armazenamento separado por aba. Na troca de conta ou aluno, limpa o estado temporário do portal e do mural. Ao sair de um mural docente para outro, descarta rascunhos. Dentro do formulário, mudar público ou destinatário com conteúdo pede confirmação. O feed familiar filtra os avisos gerais pela turma ou escola.

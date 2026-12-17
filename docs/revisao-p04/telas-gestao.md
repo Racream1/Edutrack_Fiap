@@ -2,7 +2,7 @@
 
 **A melhor demonstração é a decisão da diretora.** Comece pelo painel, abra os sinais de risco e mostre por que a escola procuraria a família de Valentina. Registre um encaminhamento fictício e confira o histórico. Deixe as configurações e o detalhamento de outros alunos disponíveis para exploração.
 
-Inspeção independente do [ensaio offline](historico/e-DUC-ensaio.html), baseado em `6559a30`. Testei as nove rotas de Gestão no Chromium com Playwright, em sessões descartáveis, e examinei visualmente as telas e os diálogos. Os resultados abaixo descrevem a cópia de referência, anterior à camada de orientação. Use apenas dados fictícios. O contato, a ciência e os registros ficam no navegador.
+Inspeção independente do [ensaio offline](historico/e-DUC-ensaio.html), baseado em `9c21ad2`. Testei as nove rotas de Gestão no Chromium com Playwright, em sessões descartáveis, e examinei visualmente as telas e os diálogos. Os resultados abaixo descrevem a cópia de referência, anterior à camada de orientação. Use apenas dados fictícios. O contato, a ciência e os registros ficam no navegador.
 
 ## Roteiro clicável sugerido
 

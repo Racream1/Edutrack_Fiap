@@ -1,6 +1,6 @@
 # Professor · revisão por tarefa e tela
 
-**Escopo** — versão `6559a30`, cópia de [ensaio offline](historico/e-DUC-ensaio.html), antes do guia. Usei o Chromium 153 com Playwright em sessões descartáveis, principalmente a 390 × 820 px e 1366 × 820 px. Examinei a apresentação visual e interagi com as rotas abaixo. Os exemplos têm dados fictícios. Os tempos de automação não medem o desempenho de professoras.
+**Escopo** — versão `9c21ad2`, cópia de [ensaio offline](historico/e-DUC-ensaio.html), antes do guia. Usei o Chromium 153 com Playwright em sessões descartáveis, principalmente a 390 × 820 px e 1366 × 820 px. Examinei a apresentação visual e interagi com as rotas abaixo. Os exemplos têm dados fictícios. Os tempos de automação não medem o desempenho de professoras.
 
 **Decisão de apresentação** — começar com Helena e Lucas, mostrar o registro, localizar a evidência no histórico e abrir o fechamento já publicado do 3º bimestre. Reservar o anual para consulta do dossiê. Evitar enviar mensagens, publicar, trocar turmas ou salvar lotes durante uma demonstração livre até conferir os bloqueios. Para o ensaio com usuários que mede autonomia, ocultar as instruções.
 

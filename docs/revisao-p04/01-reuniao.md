@@ -2,7 +2,7 @@
 
 **Decisão que orienta a demonstração do e-DUC** — acompanhar a progressão de um aluno do Fundamental I, inclusive quando muda de turma ou de professor. A equipe quer que uma pessoa consiga ver o valor desse acompanhamento sem precisar conhecer o sistema. Marcelo ficou com a preparação da demonstração a partir dos ajustes de Juan.
 
-**Leitura e limites** — Foram lidos os 236 blocos de [transcricao.txt](../reuniao-2026-12-11/transcricao.txt), de 00:00:00 a 02:09:00, e o [resumo.txt](../reuniao-2026-12-11/resumo.txt). Os horários abaixo são posições na gravação. Algumas falas de interlocutores diferentes foram reunidas sob o mesmo nome. O texto termina com uma fala incompleta e a lista enviada no grupo não está transcrita. Por isso, o aceite em 02:09:00 não comprova a aprovação de cada funcionalidade debatida.
+**Leitura e limites** — Foram lidos os 236 blocos da transcrição da reunião, de 00:00:00 a 02:09:00, e o resumo. Os dois arquivos ficam com o grupo, fora do repositório público. Os horários abaixo são posições na gravação. Algumas falas de interlocutores diferentes foram reunidas sob o mesmo nome. O texto termina com uma fala incompleta e a lista enviada no grupo não está transcrita. Por isso, o aceite em 02:09:00 não comprova a aprovação de cada funcionalidade debatida.
 
 ## 1. Qual problema a demonstração deve resolver
 

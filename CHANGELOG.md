@@ -2,6 +2,14 @@
 
 As entradas separam a implementação de Juan da integração local do P04. As datas correspondem ao histórico de desenvolvimento. A publicação do protótipo é uma etapa independente.
 
+## 2026-12-17 · Organização para a entrega
+
+- O repositório passou a se chamar `e-DUC`. O protótipo publicado fica em [racream1.github.io/e-DUC](https://racream1.github.io/e-DUC/) e o [guia interativo](https://racream1.github.io/e-DUC/Guia-e-DUC.html) no mesmo endereço. O endereço anterior do site deixou de funcionar.
+- `main` é a única branch e a origem da publicação no GitHub Pages.
+- A transcrição e o resumo da reunião de 11/12 saíram do repositório público e ficam com o grupo. As decisões continuam em [01-reuniao.md](docs/revisao-p04/01-reuniao.md).
+- Removido `metadata.json`, que o protótipo não usa.
+- Os identificadores de commit citados nos documentos acompanham o histórico atual do repositório.
+
 ## 2026-12-15 · Revisão visual, de acessibilidade e de cliques
 
 Detalhes, cobertura e itens deixados como estão em [08-revisao-visual.md](docs/revisao-p04/08-revisao-visual.md).
@@ -28,7 +36,7 @@ Detalhes, cobertura e itens deixados como estão em [08-revisao-visual.md](docs/
 ### Organização do repositório
 
 - A transcrição e o resumo da reunião de 11/12 foram para `docs/reuniao-2026-12-11/`.
-- Removidas duas cópias idênticas: `LIVE_Entregavel_Parcial_04.pdf` na raiz, igual a `docs/Guia_FIAP_Entregavel_Parcial_04.pdf`, e `public/assets/aistudio/image_310c95bf.png`, igual a `prototipo/media/logo.png`. `server.js` deixou de servir a pasta `public/`.
+- Removidas duas cópias idênticas: `LIVE_Entregavel_Parcial_04.pdf` na raiz, igual a `docs/Guia_FIAP_Entregavel_Parcial_04.pdf`, e a cópia da logo em `public/`, igual a `prototipo/media/logo.png`. `server.js` deixou de servir a pasta `public/`.
 - O [README](README.md) ganhou a seção "Para apresentar", com os links publicados e a ordem do que abrir, e o mapa de pastas atualizado.
 - Criado o `.gitignore`.
 
@@ -46,7 +54,7 @@ Detalhes, cobertura e itens deixados como estão em [08-revisao-visual.md](docs/
 - O mural devolve o foco ao fechar a foto. No index aberto pelo disco, o vídeo abre em outra aba. No guia e na versão livre empacotada, o botão baixa o arquivo.
 - [Revisão por perfil e limites dos testes](docs/revisao-p04/07-validacao.md) com 21 cenários, 704 medições e ensaio das 12 etapas em 14 tamanhos.
 
-## 2026-12-14 · Guia publicado em [d82be8e](https://github.com/Racream1/Edutrack_Fiap/commit/d82be8e)
+## 2026-12-14 · Guia publicado em [8951fa1](https://github.com/Racream1/e-DUC/commit/8951fa1)
 
 ### Índice e roteiro da apresentação
 
@@ -77,7 +85,7 @@ Detalhes, cobertura e itens deixados como estão em [08-revisao-visual.md](docs/
 - [Inspeção visual](prototipo/guia/qa/layout.py) em seis larguras de 320 a 1366 px, incluindo diálogos, anexos longos, uso livre, roteiro e recebimento. [Capturas da revisão](docs/revisao-p04/evidencias/) e [relatório dos testes](docs/revisao-p04/07-validacao.md).
 - Restrições do cenário local. Os registros individuais são fictícios e cobrem duas turmas. O ano letivo de exemplo é 2026. Os rascunhos de notas ficam em memória até salvar ou descartar e podem ser perdidos ao recarregar a página. Não houve homologação em aparelhos físicos ou envio de mensagens reais.
 
-## 2026-12-13 · Integração local do P04 · `9400d81`
+## 2026-12-13 · Integração local do P04 · `11d599f`
 
 ### Adicionado
 
@@ -94,18 +102,18 @@ Detalhes, cobertura e itens deixados como estão em [08-revisao-visual.md](docs/
 
 ### Removido
 
-- Imagem redundante `public/assets/aistudio/Gemini_Generated_Image_*.png`. A marca utilizada pelo protótipo está em `prototipo/media/logo.png`.
+- Imagem redundante em `public/`. A marca utilizada pelo protótipo está em `prototipo/media/logo.png`.
 
-## 2026-12-13 · Juan · `6559a30`
+## 2026-12-13 · Juan · `9c21ad2`
 
 - Fechamento por bimestre e final, unificação da passagem no fechamento, sugestões de talentos, geração de PDF e painel de risco com ações de acompanhamento.
 - Ajustes no perfil do aluno, no mural e nos seletores móveis. [Comparação dos 19 arquivos com a versão de 12/12](docs/revisao-p04/02-commit.md).
 
-## 2026-12-12 · Juan · `8854906`
+## 2026-12-12 · Juan · `d9df4ad`
 
 - Identidade visual, autenticação unificada por perfil, diário de notas, boletim e estrutura inicial do fechamento. Ajustes no modelo de dados e nas telas.
 
-## 2026-12-10 · Juan · `e0bcd06`
+## 2026-12-10 · Juan · `085aacb`
 
 - Portal da família, vínculos de responsáveis, mural multimídia e telas de chamada e frequência. Esquemas de perfil do aluno e visibilidade das postagens.
 
